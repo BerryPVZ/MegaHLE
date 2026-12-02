@@ -271,6 +271,29 @@ fn glGetFloatv(env: &mut Environment, pname: GLenum, params: MutPtr<GLfloat>) {
     });
 }
 fn glGetIntegerv(env: &mut Environment, pname: GLenum, params: MutPtr<GLint>) {
+
+    // BTC_FORCE_COMPRESSED_TEXTURE_FORMATS
+    // Cocos2D/CCTexturePVR may check these after GL_EXTENSIONS.
+    // PVRTC constants:
+    // 0x8C00 RGB 2bpp, 0x8C01 RGB 4bpp, 0x8C02 RGBA 2bpp, 0x8C03 RGBA 4bpp.
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        if pname == 0x86A2 {
+            env.mem.write(params, 4);
+            log!("BTC FORCE PVRTC FORMATS: glGetIntegerv(GL_NUM_COMPRESSED_TEXTURE_FORMATS) -> 4");
+            return;
+        }
+
+        if pname == 0x86A3 {
+            let formats: [GLint; 4] = [0x8C00, 0x8C01, 0x8C02, 0x8C03];
+            for i in 0..formats.len() {
+                env.mem.write(params + (i as u32), formats[i]);
+            }
+            log!("BTC FORCE PVRTC FORMATS: glGetIntegerv(GL_COMPRESSED_TEXTURE_FORMATS) -> PVRTC formats");
+            return;
+        }
+    }
+
+
     match pname {
         gles11::NUM_COMPRESSED_TEXTURE_FORMATS => {
             env.mem
@@ -364,6 +387,18 @@ fn glFlush(env: &mut Environment) {
     with_ctx_and_mem(env, |gles, _mem| unsafe { gles.Flush() })
 }
 fn glGetString(env: &mut Environment, name: GLenum) -> ConstPtr<GLubyte> {
+
+    // BTC_FORCE_PVRTC_EXTENSION_STRING
+    // Kobold2D/CCTexturePVR checks the GL extension string before uploading PVRTC.
+    // If PVRTC is not advertised, createGLTexture returns without glCompressedTexImage2D.
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") && name == 0x1f03 {
+        let base = "GL_IMG_texture_compression_pvrtc GL_OES_compressed_paletted_texture GL_OES_texture_npot";
+        let ptr = env.mem.alloc_and_write_cstr(base.as_bytes()).cast_const();
+        log!("BTC FORCE PVRTC EXTENSIONS: glGetString(GL_EXTENSIONS) -> {}", base);
+        return ptr;
+    }
+
+
     // Per Apple's `EAGLContext` / OpenGL ES Programming Guide, the values
     // returned by `glGetString(GL_VERSION)` and `GL_SHADING_LANGUAGE_VERSION`
     // depend on which `kEAGLRenderingAPI` the context was created with:
@@ -433,6 +468,17 @@ fn glAlphaFuncx(env: &mut Environment, func: GLenum, ref_: GLclampx) {
     with_ctx_and_mem(env, |gles, _mem| unsafe { gles.AlphaFuncx(func, ref_) })
 }
 fn glBlendFunc(env: &mut Environment, sfactor: GLenum, dfactor: GLenum) {
+
+    // BTC_TRACE_BLEND_FUNC
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        log!(
+            "BTC BLEND TRACE: glBlendFunc sfactor=0x{:x} dfactor=0x{:x}",
+            sfactor,
+            dfactor
+        );
+    }
+
+
     with_ctx_and_mem(env, |gles, _mem| unsafe {
         gles.BlendFunc(sfactor, dfactor)
     })
@@ -525,7 +571,56 @@ fn glScissor(env: &mut Environment, x: GLint, y: GLint, width: GLsizei, height: 
         gles.Scissor(x, y, width, height)
     })
 }
-fn glViewport(env: &mut Environment, x: GLint, y: GLint, width: GLsizei, height: GLsizei) {
+fn glViewport(env: &mut Environment, mut x: GLint, mut y: GLint, mut width: GLsizei, mut height: GLsizei) {
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && std::env::var("MEGAHLE_BTC_FORCE_IPAD_LANDSCAPE_SURFACE").is_ok()
+    {
+        // BTC_FORCE_GLVIEWPORT_IPAD_LANDSCAPE
+        log!("BTC FORCE GLVIEWPORT: {}x{} -> 1024x768", width, height);
+        x = 0;
+        y = 0;
+        width = 1024;
+        height = 768;
+    }
+
+    // BTC viewport modes.
+    // Sports is a 1024x768 landscape game. The old 640x480 force makes the
+    // scene look wrong because BG_box is positioned around 512,384.
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && std::env::var("MEGAHLE_BTC_FORCE_GLVIEWPORT_1024x768").is_ok()
+        && (
+            (width == 320 && height == 480)
+            || (width == 480 && height == 320)
+            || (width == 640 && height == 480)
+            || (width == 1024 && height == 768)
+            || (width == 768 && height == 1024)
+        )
+    {
+        log!("BTC FORCE GLVIEWPORT: {}x{} -> 1024x768", width, height);
+        x = 0;
+        y = 0;
+        width = 1024;
+        height = 768;
+    }
+
+    // Keep the old 640 path available only when explicitly requested.
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && std::env::var("MEGAHLE_BTC_FORCE_GLVIEWPORT_640x480").is_ok()
+        && (
+            (width == 320 && height == 480)
+            || (width == 480 && height == 320)
+            || (width == 640 && height == 480)
+            || (width == 1024 && height == 768)
+            || (width == 768 && height == 1024)
+        )
+    {
+        log!("BTC FORCE GLVIEWPORT: {}x{} -> 640x480", width, height);
+        x = 0;
+        y = 0;
+        width = 640;
+        height = 480;
+    }
+
     // MegaHLE direct Minion Jump / SheepEscape viewport fix.
     // The app is iPad landscape, but the current path hands GL portrait 768x1024.
     let (x, y, width, height) = if env.bundle.bundle_identifier_opt()
@@ -779,6 +874,19 @@ fn glBufferSubData(
 }
 
 fn glColor4f(env: &mut Environment, red: GLfloat, green: GLfloat, blue: GLfloat, alpha: GLfloat) {
+
+    // BTC_TRACE_COLOR4F
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        log!(
+            "BTC COLOR TRACE: glColor4f red={} green={} blue={} alpha={}",
+            red,
+            green,
+            blue,
+            alpha
+        );
+    }
+
+
     with_ctx_and_mem(env, |gles, _mem| unsafe {
         gles.Color4f(red, green, blue, alpha)
     })
@@ -843,6 +951,77 @@ fn glColorPointer(
     stride: GLsizei,
     pointer: ConstVoidPtr,
 ) {
+
+    // BTC_FORCE_LOCAL_QUAD_COLORS
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && std::env::var("MEGAHLE_BTC_FORCE_LOCAL_UVS").is_ok()
+        && pointer.to_bits() != 0
+        && type_ == 0x1401
+        && size >= 4
+    {
+        let base = pointer.cast::<u8>().cast_mut();
+        let stride_bytes: u32 = if stride > 0 { stride as u32 } else { size as u32 };
+
+        for i in 0..4u32 {
+            let off = i * stride_bytes;
+            env.mem.write(base + off + 0, 255u8);
+            env.mem.write(base + off + 1, 255u8);
+            env.mem.write(base + off + 2, 255u8);
+            env.mem.write(base + off + 3, 255u8);
+        }
+
+        log!("BTC FORCE LOCAL COLORS: wrote opaque white");
+    }
+
+
+
+    // BTC_FORCE_SCREEN_QUAD_COLOR
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && std::env::var("MEGAHLE_BTC_FORCE_SCREEN_QUADS").is_ok()
+        && pointer.to_bits() != 0
+        && type_ == 0x1401
+        && size >= 4
+    {
+        let base = pointer.cast::<u8>().cast_mut();
+        let stride_bytes: u32 = if stride > 0 { stride as u32 } else { size as u32 };
+
+        for i in 0..4u32 {
+            let off = i * stride_bytes;
+            env.mem.write(base + off + 0, 255u8);
+            env.mem.write(base + off + 1, 255u8);
+            env.mem.write(base + off + 2, 255u8);
+            env.mem.write(base + off + 3, 255u8);
+        }
+
+        log!("BTC FORCE SCREEN QUAD: glColorPointer wrote opaque white");
+    }
+
+
+
+    // BTC_TRACE_COLOR_POINTER
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        log!(
+            "BTC ARRAY TRACE: glColorPointer size={} type=0x{:x} stride={} pointer=0x{:08x}",
+            size,
+            type_,
+            stride,
+            pointer.to_bits()
+        );
+
+        if pointer.to_bits() != 0 && size >= 4 && type_ == 0x1401 {
+            let p = pointer.cast::<u8>();
+            let r0: u8 = env.mem.read(p + 0);
+            let g0: u8 = env.mem.read(p + 1);
+            let b0: u8 = env.mem.read(p + 2);
+            let a0: u8 = env.mem.read(p + 3);
+            log!(
+                "BTC ARRAY SAMPLE: color first rgba=({}, {}, {}, {})",
+                r0, g0, b0, a0
+            );
+        }
+    }
+
+
     with_ctx_and_mem(env, |gles, mem| unsafe {
         let pointer =
             translate_pointer_or_offset_to_host(gles, mem, pointer, gles11::ARRAY_BUFFER_BINDING);
@@ -863,6 +1042,99 @@ fn glTexCoordPointer(
     stride: GLsizei,
     pointer: ConstVoidPtr,
 ) {
+
+    // BTC_FORCE_LOCAL_QUAD_UVS
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && std::env::var("MEGAHLE_BTC_FORCE_LOCAL_UVS").is_ok()
+        && pointer.to_bits() != 0
+        && type_ == 0x1406
+        && size >= 2
+    {
+        let base = pointer.cast::<f32>().cast_mut();
+        let stride_floats: u32 = if stride > 0 { (stride as u32) / 4 } else { size as u32 };
+
+        let uvs: [(f32, f32); 4] = [
+            (0.0, 0.0),
+            (1.0, 0.0),
+            (0.0, 1.0),
+            (1.0, 1.0),
+        ];
+
+        for i in 0..4u32 {
+            let off = i * stride_floats;
+            let (u, v) = uvs[i as usize];
+            env.mem.write(base + off + 0, u);
+            env.mem.write(base + off + 1, v);
+        }
+
+        log!("BTC FORCE LOCAL UVS: wrote 0..1 quad UVs");
+    }
+
+
+
+    // BTC_FORCE_SCREEN_QUAD_TEXCOORD
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && std::env::var("MEGAHLE_BTC_FORCE_SCREEN_QUADS").is_ok()
+        && pointer.to_bits() != 0
+        && type_ == 0x1406
+        && size >= 2
+    {
+        let base = pointer.cast::<f32>().cast_mut();
+        let stride_floats: u32 = if stride > 0 { (stride as u32) / 4 } else { size as u32 };
+
+        let uvs: [(f32, f32); 4] = [
+            (0.0, 0.0),
+            (1.0, 0.0),
+            (0.0, 1.0),
+            (1.0, 1.0),
+        ];
+
+        for i in 0..4u32 {
+            let off = i * stride_floats;
+            let (u, v) = uvs[i as usize];
+            env.mem.write(base + off + 0, u);
+            env.mem.write(base + off + 1, v);
+        }
+
+        log!("BTC FORCE SCREEN QUAD: glTexCoordPointer wrote 0..1 UVs");
+    }
+
+
+
+    // BTC_TRACE_TEXCOORD_POINTER
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        log!(
+            "BTC ARRAY TRACE: glTexCoordPointer size={} type=0x{:x} stride={} pointer=0x{:08x}",
+            size,
+            type_,
+            stride,
+            pointer.to_bits()
+        );
+
+        if pointer.to_bits() != 0 && size >= 2 && type_ == 0x1406 {
+            let stride_bytes: u32 = if stride > 0 {
+                stride as u32
+            } else {
+                (size as u32) * 4
+            };
+
+            let b = pointer.cast::<u8>();
+            let p0 = b.cast::<f32>();
+            let p1 = (b + stride_bytes).cast::<f32>();
+
+            let u0: f32 = env.mem.read(p0 + 0);
+            let v0: f32 = env.mem.read(p0 + 1);
+            let u1: f32 = env.mem.read(p1 + 0);
+            let v1: f32 = env.mem.read(p1 + 1);
+
+            log!(
+                "BTC ARRAY STRIDE SAMPLE: texcoord first2=({}, {}) ({}, {}) stride_bytes={}",
+                u0, v0, u1, v1, stride_bytes
+            );
+        }
+    }
+
+
     with_ctx_and_mem(env, |gles, mem| unsafe {
         let pointer =
             translate_pointer_or_offset_to_host(gles, mem, pointer, gles11::ARRAY_BUFFER_BINDING);
@@ -876,6 +1148,160 @@ fn glVertexPointer(
     stride: GLsizei,
     pointer: ConstVoidPtr,
 ) {
+
+    // BTC_FORCE_LOCAL_SIZED_QUAD_VERTEX
+    // Less ugly than full-screen quads: keep Cocos node transforms, but replace broken 0/1-size local quads.
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && std::env::var("MEGAHLE_BTC_FORCE_LOCAL_QUADS").is_ok()
+        && pointer.to_bits() != 0
+        && type_ == 0x1406
+        && size >= 2
+    {
+        let base = pointer.cast::<f32>().cast_mut();
+        let stride_floats: u32 = if stride > 0 { (stride as u32) / 4 } else { size as u32 };
+
+        let w: f32 = std::env::var("MEGAHLE_BTC_FORCE_QUAD_W")
+            .ok()
+            .and_then(|v| v.parse::<f32>().ok())
+            .unwrap_or(96.0);
+
+        let h: f32 = std::env::var("MEGAHLE_BTC_FORCE_QUAD_H")
+            .ok()
+            .and_then(|v| v.parse::<f32>().ok())
+            .unwrap_or(96.0);
+
+        // GL_TRIANGLE_STRIP order: bottom-left, bottom-right, top-left, top-right.
+        let verts: [(f32, f32, f32); 4] = [
+            (0.0, 0.0, 0.0),
+            (w,   0.0, 0.0),
+            (0.0, h,   0.0),
+            (w,   h,   0.0),
+        ];
+
+        for i in 0..4u32 {
+            let off = i * stride_floats;
+            let (x, y, z) = verts[i as usize];
+            env.mem.write(base + off + 0, x);
+            env.mem.write(base + off + 1, y);
+            if size >= 3 {
+                env.mem.write(base + off + 2, z);
+            }
+        }
+
+        log!("BTC FORCE LOCAL QUAD: wrote {}x{} local quad", w, h);
+    }
+
+
+
+    // BTC_FORCE_SCREEN_QUAD_VERTEX
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && std::env::var("MEGAHLE_BTC_FORCE_SCREEN_QUADS").is_ok()
+        && pointer.to_bits() != 0
+        && type_ == 0x1406
+        && size >= 2
+    {
+        let base = pointer.cast::<f32>().cast_mut();
+        let stride_floats: u32 = if stride > 0 { (stride as u32) / 4 } else { size as u32 };
+
+        let w: f32 = std::env::var("MEGAHLE_BTC_SCREEN_QUAD_W")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(1024.0);
+        let h: f32 = std::env::var("MEGAHLE_BTC_SCREEN_QUAD_H")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(768.0);
+
+        let quad_mode = std::env::var("MEGAHLE_BTC_SCREEN_QUAD_MODE")
+            .unwrap_or_else(|_| "orig".to_string());
+
+        let verts: [(f32, f32, f32); 4] = match quad_mode.as_str() {
+            // app's observed strip order, scaled
+            "orig" => [
+                (0.0, h,   0.0),
+                (0.0, 0.0, 0.0),
+                (w,   h,   0.0),
+                (w,   0.0, 0.0),
+            ],
+
+            "flipx" => [
+                (w,   h,   0.0),
+                (w,   0.0, 0.0),
+                (0.0, h,   0.0),
+                (0.0, 0.0, 0.0),
+            ],
+
+            "flipy" => [
+                (0.0, 0.0, 0.0),
+                (0.0, h,   0.0),
+                (w,   0.0, 0.0),
+                (w,   h,   0.0),
+            ],
+
+            "flipxy" | "180" => [
+                (w,   0.0, 0.0),
+                (w,   h,   0.0),
+                (0.0, 0.0, 0.0),
+                (0.0, h,   0.0),
+            ],
+
+            _ => [
+                (0.0, h,   0.0),
+                (0.0, 0.0, 0.0),
+                (w,   h,   0.0),
+                (w,   0.0, 0.0),
+            ],
+        };
+
+        for i in 0..4u32 {
+            let off = i * stride_floats;
+            let (x, y, z) = verts[i as usize];
+            env.mem.write(base + off + 0, x);
+            env.mem.write(base + off + 1, y);
+            if size >= 3 {
+                env.mem.write(base + off + 2, z);
+            }
+        }
+
+        log!("BTC FORCE SCREEN QUAD: glVertexPointer wrote fullscreen {}x{} quad mode={}", w, h, quad_mode);
+    }
+
+
+
+    // BTC_TRACE_VERTEX_POINTER
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        log!(
+            "BTC ARRAY TRACE: glVertexPointer size={} type=0x{:x} stride={} pointer=0x{:08x}",
+            size,
+            type_,
+            stride,
+            pointer.to_bits()
+        );
+
+        if pointer.to_bits() != 0 && size >= 2 && type_ == 0x1406 {
+            let stride_bytes: u32 = if stride > 0 {
+                stride as u32
+            } else {
+                (size as u32) * 4
+            };
+
+            let b = pointer.cast::<u8>();
+            let p0 = b.cast::<f32>();
+            let p1 = (b + stride_bytes).cast::<f32>();
+
+            let x0: f32 = env.mem.read(p0 + 0);
+            let y0: f32 = env.mem.read(p0 + 1);
+            let x1: f32 = env.mem.read(p1 + 0);
+            let y1: f32 = env.mem.read(p1 + 1);
+
+            log!(
+                "BTC ARRAY STRIDE SAMPLE: vertex first2=({}, {}) ({}, {}) stride_bytes={}",
+                x0, y0, x1, y1, stride_bytes
+            );
+        }
+    }
+
+
     with_ctx_and_mem(env, |gles, mem| unsafe {
         let pointer =
             translate_pointer_or_offset_to_host(gles, mem, pointer, gles11::ARRAY_BUFFER_BINDING);
@@ -1236,6 +1662,18 @@ unsafe fn guard_client_vertex_arrays(gles: &mut dyn GLES, mem: &Mem) -> Vec<GLui
 }
 
 fn glDrawArrays(env: &mut Environment, mode: GLenum, first: GLint, count: GLsizei) {
+
+    // BTC_TRACE_DRAWS_ARRAYS_DETAIL
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        log!(
+            "BTC DRAW TRACE: glDrawArrays mode=0x{:x} first={} count={}",
+            mode,
+            first,
+            count
+        );
+    }
+
+
     {
         use std::sync::atomic::{AtomicBool, Ordering};
         static SEEN: AtomicBool = AtomicBool::new(false);
@@ -1263,6 +1701,19 @@ fn glDrawElements(
     type_: GLenum,
     indices: ConstVoidPtr,
 ) {
+
+    // BTC_TRACE_DRAWS_ELEMENTS_DETAIL
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        log!(
+            "BTC DRAW TRACE: glDrawElements mode=0x{:x} count={} type=0x{:x} indices=0x{:08x}",
+            mode,
+            count,
+            type_,
+            indices.to_bits()
+        );
+    }
+
+
     {
         use std::sync::atomic::{AtomicBool, Ordering};
         static SEEN: AtomicBool = AtomicBool::new(false);
@@ -1393,6 +1844,75 @@ fn glOrthof(
     near: GLfloat,
     far: GLfloat,
 ) {
+    let (left, right, bottom, top) =
+        if std::env::var("MEGAHLE_BTC_FORCE_ORTHO_320x480").is_ok() {
+            if std::env::var("MEGAHLE_BTC_ORTHO_LOGGED").is_err() {
+                log!(
+                    "BTC FORCE ORTHO: glOrthof({}, {}, {}, {}, {}, {}) -> glOrthof(0, 320, 480, 0, {}, {})",
+                    left,
+                    right,
+                    bottom,
+                    top,
+                    near,
+                    far,
+                    near,
+                    far
+                );
+                std::env::set_var("MEGAHLE_BTC_ORTHO_LOGGED", "1");
+            }
+
+            (0.0, 320.0, 480.0, 0.0)
+        } else {
+            (left, right, bottom, top)
+        };
+
+    // REAL_BUDDY_FIX glOrthof guard
+    let mut left = left;
+    let mut right = right;
+    let mut bottom = bottom;
+    let mut top = top;
+    let mut near = near;
+    let mut far = far;
+
+    let real_buddy_fix_target =
+        !env.is_app_picker
+        && matches!(
+            env.bundle.bundle_identifier(),
+            "com.chillfleet.buddy" | "com.crustalli.ktbnmhd" | "com.playgendary.bear.adfree"
+        );
+
+    if real_buddy_fix_target {
+        // Buddyman sometimes reaches glOrthof(0,0,0,0,...) because a decoded
+        // config/source object returns nil/0 during startup. A 1x1 fallback is
+        // technically valid but still makes the scene effectively invisible.
+        // For these iPad landscape Buddy/Bear games, use the actual landscape
+        // logical surface instead.
+        if left == right && bottom == top {
+            log!("REAL_BUDDY_FIX glOrthof: zero/equal projection -> forcing 1024x768 landscape ortho");
+            left = 0.0;
+            right = 1024.0;
+            bottom = 768.0;
+            top = 0.0;
+        } else {
+            if left == right {
+                log!("REAL_BUDDY_FIX glOrthof: left == right {}; widening to landscape width", left);
+                left = 0.0;
+                right = 1024.0;
+            }
+            if bottom == top {
+                log!("REAL_BUDDY_FIX glOrthof: bottom == top {}; widening to landscape height", bottom);
+                bottom = 768.0;
+                top = 0.0;
+            }
+        }
+
+        if near == far {
+            log!("REAL_BUDDY_FIX glOrthof: near == far {}; using -1..1", near);
+            near = -1.0;
+            far = 1.0;
+        }
+    }
+
     with_ctx_and_mem(env, |gles, _mem| unsafe {
         gles.Orthof(left, right, bottom, top, near, far)
     });
@@ -1406,6 +1926,33 @@ fn glOrthox(
     near: GLfixed,
     far: GLfixed,
 ) {
+    let (left, right, bottom, top) =
+        if std::env::var("MEGAHLE_BTC_FORCE_ORTHO_320x480").is_ok() {
+            if std::env::var("MEGAHLE_BTC_ORTHOX_LOGGED").is_err() {
+                log!(
+                    "BTC FORCE ORTHOX: glOrthox({}, {}, {}, {}, {}, {}) -> glOrthox(0, 320, 480, 0, {}, {})",
+                    left,
+                    right,
+                    bottom,
+                    top,
+                    near,
+                    far,
+                    near,
+                    far
+                );
+                std::env::set_var("MEGAHLE_BTC_ORTHOX_LOGGED", "1");
+            }
+
+            (
+                (0.0f32 * 65536.0) as GLfixed,
+                (320.0f32 * 65536.0) as GLfixed,
+                (480.0f32 * 65536.0) as GLfixed,
+                (0.0f32 * 65536.0) as GLfixed,
+            )
+        } else {
+            (left, right, bottom, top)
+        };
+
     with_ctx_and_mem(env, |gles, _mem| unsafe {
         gles.Orthox(left, right, bottom, top, near, far)
     });
@@ -1478,6 +2025,13 @@ fn glReadPixels(
     })
 }
 fn glGenTextures(env: &mut Environment, n: GLsizei, textures: MutPtr<GLuint>) {
+
+    // BTC_TRACE_ALL_GLGENTEXTURES
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        log!("BTC GL TRACE: glGenTextures called");
+    }
+
+
     if env
         .framework_state
         .opengles
@@ -1510,6 +2064,13 @@ fn glIsTexture(env: &mut Environment, texture: GLuint) -> GLboolean {
     with_ctx_and_mem(env, |gles, _mem| unsafe { gles.IsTexture(texture) })
 }
 fn glBindTexture(env: &mut Environment, target: GLenum, texture: GLuint) {
+
+    // BTC_TRACE_ALL_GLBINDTEXTURE
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        log!("BTC GL TRACE: glBindTexture called");
+    }
+
+
     with_ctx_and_mem(env, |gles, _mem| unsafe {
         gles.BindTexture(target, texture)
     })
@@ -1711,6 +2272,172 @@ fn glTexImage2D(
     type_: GLenum,
     pixels: ConstVoidPtr,
 ) {
+
+    // BTC_TRACE_ALL_GLTEXIMAGE2D
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        log!(
+            "BTC GL TRACE: glTexImage2D target=0x{:x} level={} internalformat=0x{:x} width={} height={} border={} format=0x{:x} type=0x{:x} pixels=0x{:08x}",
+            target,
+            level,
+            internalformat,
+            width,
+            height,
+            border,
+            format,
+            type_,
+            pixels.to_bits()
+        );
+
+
+        // BTC_FAST_VISIBLE_TEXTURES
+        // Emergency visual mode: make BTC RGBA atlas uploads opaque/checkered.
+        // This turns black/invisible output into visible quads if the draw path works.
+        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+            && std::env::var("MEGAHLE_BTC_FAST_VISIBLE").is_ok()
+            && pixels.to_bits() != 0
+            && width > 0
+            && height > 0
+            && format == 0x1908
+            && type_ == 0x1401
+        {
+            let w = width as u32;
+            let h = height as u32;
+            let total = w.saturating_mul(h);
+            let base = pixels.cast_mut().cast::<u8>();
+
+            let mut i: u32 = 0;
+            while i < total {
+                let x = i % w;
+                let y = i / w;
+                let off = i * 4;
+
+                let checker = (((x / 32) + (y / 32)) & 1) != 0;
+
+                let r: u8 = env.mem.read(base + off + 0);
+                let g: u8 = env.mem.read(base + off + 1);
+                let b: u8 = env.mem.read(base + off + 2);
+
+                // If the decoded pixel is blank/padding, make it obvious.
+                // If it already has color, keep it but force visible alpha.
+                if r == 0 && g == 0 && b == 0 {
+                    env.mem.write(base + off + 0, if checker { 255u8 } else { 40u8 });
+                    env.mem.write(base + off + 1, if checker { 0u8 } else { 40u8 });
+                    env.mem.write(base + off + 2, if checker { 255u8 } else { 40u8 });
+                }
+
+                env.mem.write(base + off + 3, 255u8);
+                i += 1;
+            }
+
+            log!(
+                "BTC FAST VISIBLE: forced opaque/checker texture {}x{} pixels={}",
+                width,
+                height,
+                total
+            );
+        }
+
+        // BTC_SAMPLE_GLTEXIMAGE2D_BYTES
+        if pixels.to_bits() != 0 && width > 0 && height > 0 {
+            let bp = pixels.cast::<u8>();
+            let mut nonzero: u32 = 0;
+            let mut alpha_nonzero: u32 = 0;
+            let mut alpha_zero: u32 = 0;
+
+            // Sample first 4096 bytes max. Enough to tell if the decoded atlas is empty/transparent.
+            let max_bytes: u32 = 4096;
+            let mut i: u32 = 0;
+            while i < max_bytes {
+                let b: u8 = env.mem.read(bp + i);
+                if b != 0 {
+                    nonzero += 1;
+                }
+
+                // For RGBA8888 uploads, every 4th byte is alpha.
+                if format == 0x1908 && type_ == 0x1401 && (i % 4) == 3 {
+                    if b == 0 {
+                        alpha_zero += 1;
+                    } else {
+                        alpha_nonzero += 1;
+                    }
+                }
+
+                i += 1;
+            }
+
+            let b0: u8 = env.mem.read(bp + 0);
+            let b1: u8 = env.mem.read(bp + 1);
+            let b2: u8 = env.mem.read(bp + 2);
+            let b3: u8 = env.mem.read(bp + 3);
+            let b4: u8 = env.mem.read(bp + 4);
+            let b5: u8 = env.mem.read(bp + 5);
+            let b6: u8 = env.mem.read(bp + 6);
+            let b7: u8 = env.mem.read(bp + 7);
+
+            log!(
+                "BTC TEX SAMPLE: {}x{} format=0x{:x} type=0x{:x} first8=[{:02x} {:02x} {:02x} {:02x} {:02x} {:02x} {:02x} {:02x}] nonzero_4096={} alpha_nonzero={} alpha_zero={}",
+                width,
+                height,
+                format,
+                type_,
+                b0, b1, b2, b3, b4, b5, b6, b7,
+                nonzero,
+                alpha_nonzero,
+                alpha_zero
+            );
+
+            // BTC_SCATTER_SAMPLE_GLTEXIMAGE2D_PIXELS
+            if format == 0x1908 && type_ == 0x1401 && width > 0 && height > 0 {
+                let w = width as u32;
+                let h = height as u32;
+                let bpp: u32 = 4;
+
+                let mut sampled: u32 = 0;
+                let mut rgba_nonzero: u32 = 0;
+                let mut alpha_nonzero_scatter: u32 = 0;
+                let mut alpha_zero_scatter: u32 = 0;
+
+                // 8x8 grid through the texture, not just top-left padding.
+                for gy in 0..8u32 {
+                    for gx in 0..8u32 {
+                        let x = if w > 1 { (gx * (w - 1)) / 7 } else { 0 };
+                        let y = if h > 1 { (gy * (h - 1)) / 7 } else { 0 };
+                        let off = ((y * w + x) * bpp) as u32;
+                        let px = pixels.cast::<u8>() + off;
+
+                        let r: u8 = env.mem.read(px + 0);
+                        let g: u8 = env.mem.read(px + 1);
+                        let b: u8 = env.mem.read(px + 2);
+                        let a: u8 = env.mem.read(px + 3);
+
+                        sampled += 1;
+                        if r != 0 || g != 0 || b != 0 || a != 0 {
+                            rgba_nonzero += 1;
+                        }
+                        if a != 0 {
+                            alpha_nonzero_scatter += 1;
+                        } else {
+                            alpha_zero_scatter += 1;
+                        }
+                    }
+                }
+
+                log!(
+                    "BTC TEX SCATTER: {}x{} sampled={} rgba_nonzero={} alpha_nonzero={} alpha_zero={}",
+                    width,
+                    height,
+                    sampled,
+                    rgba_nonzero,
+                    alpha_nonzero_scatter,
+                    alpha_zero_scatter
+                );
+            }
+
+        }
+
+    }
+
+
     {
         use std::sync::atomic::{AtomicBool, Ordering};
         static SEEN: AtomicBool = AtomicBool::new(false);
@@ -1791,6 +2518,13 @@ fn glCompressedTexImage2D(
     image_size: GLsizei,
     data: ConstVoidPtr,
 ) {
+
+    // BTC_TRACE_ALL_GLCOMPRESSEDTEXIMAGE2D
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        log!("BTC GL TRACE: glCompressedTexImage2D called");
+    }
+
+
     {
         use std::sync::atomic::{AtomicBool, Ordering};
         static SEEN: AtomicBool = AtomicBool::new(false);

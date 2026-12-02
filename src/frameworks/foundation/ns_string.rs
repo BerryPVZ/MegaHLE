@@ -1951,6 +1951,16 @@ pub const CLASSES: ClassExports = objc_classes! {
             return nil;
         }
     };
+
+    // BTC_CONFIG_DEBUG_NSSTRING_REAL
+    if path_str.ends_with("config.lua") {
+        let preview_len = bytes.len().min(128);
+        log!("BTC CONFIG DEBUG NSString path={:?} len={} first_bytes={:02x?}",
+             path_str, bytes.len(), &bytes[..preview_len]);
+        log!("BTC CONFIG DEBUG NSString text_preview={:?}",
+             String::from_utf8_lossy(&bytes[..preview_len]));
+    }
+
     let len = bytes.len();
     let encoding = if len > 1 && (bytes[..2] == [0xFE, 0xFF] || bytes[..2] == [0xFF, 0xFE]) {
         NSUTF16StringEncoding
@@ -1981,6 +1991,16 @@ pub const CLASSES: ClassExports = objc_classes! {
             return nil;
         }
     };
+
+    // BTC_CONFIG_DEBUG_NSSTRING_REAL
+    if path_str.ends_with("config.lua") {
+        let preview_len = bytes.len().min(128);
+        log!("BTC CONFIG DEBUG NSString path={:?} len={} first_bytes={:02x?}",
+             path_str, bytes.len(), &bytes[..preview_len]);
+        log!("BTC CONFIG DEBUG NSString text_preview={:?}",
+             String::from_utf8_lossy(&bytes[..preview_len]));
+    }
+
     let host_object = StringHostObject::decode(Cow::Owned(bytes), encoding);
     *env.objc.borrow_mut(this) = host_object;
     this
@@ -2003,6 +2023,16 @@ pub const CLASSES: ClassExports = objc_classes! {
             return nil;
         }
     };
+
+    // BTC_CONFIG_DEBUG_NSSTRING_REAL
+    if path_str.ends_with("config.lua") {
+        let preview_len = bytes.len().min(128);
+        log!("BTC CONFIG DEBUG NSString path={:?} len={} first_bytes={:02x?}",
+             path_str, bytes.len(), &bytes[..preview_len]);
+        log!("BTC CONFIG DEBUG NSString text_preview={:?}",
+             String::from_utf8_lossy(&bytes[..preview_len]));
+    }
+
     let len = bytes.len();
     let encoding = if len > 1 && (bytes[..2] == [0xFE, 0xFF] || bytes[..2] == [0xFF, 0xFE]) {
         NSUTF16StringEncoding

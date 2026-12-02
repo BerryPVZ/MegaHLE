@@ -1,0 +1,483 @@
+src/dyld.rs:18://! This also does normal dynamic linking for libgcc, libstdc++, etc.
+src/dyld.rs:211:/// Make `std::string((const char*)NULL)` construct an empty string instead of
+src/dyld.rs:215:/// short: the char specialisation of libstdc++'s
+src/dyld.rs:216:/// `basic_string::_S_construct<const char*>(beg, end, alloc,
+src/dyld.rs:217:/// forward_iterator_tag)` handles a NULL `beg` by branching to a block that
+src/dyld.rs:218:/// calls `std::__throw_logic_error`. Because touchHLE neuters that helper to a
+src/dyld.rs:220:/// `beg == NULL` and `end - beg == npos`, producing a `memcpy(dest, NULL,
+src/dyld.rs:225:/// `_S_empty_rep()._M_refdata()`. We simply retarget the NULL-pointer branch so
+src/dyld.rs:228:/// The relevant Thumb-2 code (from the bundled `libstdc++.6.0.9.dylib`) is:
+src/dyld.rs:235:///   <dispatch>:cmp r0, #0         ; beg == NULL ?
+src/dyld.rs:237:///              b   <throw>        ; beg == NULL                  <-- patched
+src/dyld.rs:243:/// unexpected libstdc++ build can never be silently mis-patched.
+src/dyld.rs:245:    const SYM: &str = "__ZNSs12_S_constructIPKcEEPcT_S3_RKSaIcESt20forward_iterator_tag";
+src/dyld.rs:280:            "Warning: could not locate std::string _S_construct empty-string \
+src/dyld.rs:281:             block in {}; skipping NULL-construction patch.",
+src/dyld.rs:307:            "Patched libstdc++ std::string _S_construct in {} so \
+src/dyld.rs:308:             std::string((char*)NULL) yields an empty string instead of \
+src/dyld.rs:318:        "Warning: could not locate std::string _S_construct NULL branch in {}; \
+src/dyld.rs:319:         skipping NULL-construction patch.",
+src/dyld.rs:421:        // The `std::__throw_*` helpers in the bundled libstdc++ dylib are
+src/dyld.rs:423:        // has no real unwinder, so a thrown exception inside libstdc++
+src/dyld.rs:428:        //     what():  basic_string::_S_construct NULL not valid
+src/dyld.rs:431:        // Dash 1.0 hitting `std::string(const char*)` with a NULL argument
+src/dyld.rs:433:        // the entry of each `__throw_*` helper. Callers in libstdc++
+src/dyld.rs:436:        // failed state (e.g. `_S_construct` continues with NULL/zero
+src/dyld.rs:440:        // the caller paths in libstdc++ degrade to a no-op or empty
+src/dyld.rs:443:        // historically `std::string(NULL)` would yield an empty string on
+src/dyld.rs:444:        // Apple's libstdc++ as well (and Geometry Dash 1.0 launched on
+src/dyld.rs:482:                    "Patched libstdc++ {} at {:#x} (thumb={}) -> bx lr",
+src/dyld.rs:490:                    "Patched {} libstdc++ std::__throw_* helpers to return \
+src/dyld.rs:492:                     guest C++ code hits soft failures like std::string(NULL)).",
+src/dyld.rs:497:            // `std::string(const char*)` with a NULL argument is constructed
+src/dyld.rs:498:            // via `_S_construct(NULL, NULL + npos)`. libstdc++ detects the NULL
+src/dyld.rs:499:            // pointer and calls `std::__throw_logic_error("basic_string::
+src/dyld.rs:500:            // _S_construct null not valid")`. With the `__throw_*` helpers
+src/dyld.rs:503:            // does `memcpy(rep_data, NULL, npos)` and sets the string length to
+src/dyld.rs:507:            // std::strings from a table that contains a NULL entry under
+src/dyld.rs:511:            // string(NULL)` to behave like an *empty* string. We make that
+src/dyld.rs:512:            // actually happen by retargeting the NULL-pointer branch inside
+src/dyld.rs:513:            // `_S_construct` so it jumps to the function's existing
+src/dyld.rs:748:        // Without this, the isa field of every global/stack block is NULL
+src/dyld.rs:750:        // causing a NULL-page read the first time the ObjC runtime tries to
+src/dyld.rs:776:                // multibyte character byte count. libstdc++ reads
+src/dyld.rs:778:                // is NULL the dereference crashes. Provide a static
+src/dyld.rs:799:                // object in guest memory so isa != NULL. All sites for the
+src/dyld.rs:816:                // type_info object in the app has a NULL vptr, and any call
+src/dyld.rs:929:                // providing a non-NULL value prevents crashes in debuggers.
+src/dyld.rs:959:                // of branching to NULL when an iOS 5+ binary places a
+src/dyld.rs:974:                // value is a NULL function pointer; the real C++ runtime
+src/dyld.rs:975:                // checks for NULL and falls back to abort. Provide a single
+src/dyld.rs:1003:                // only their identity. A small non-NULL allocation satisfies
+src/dyld.rs:1004:                // that contract and prevents NULL-page reads when an app
+src/dyld.rs:1036:                // slot so the linker doesn't leave a NULL pointer behind.
+src/dyld.rs:1170:            // Must be non-null so block->isa != NULL; otherwise the
+src/dyld.rs:1172:            // NULL-page read at 0x0.
+src/dyld.rs:1185:            // NULL the C++ unwinder crashes when any @try block is
+src/dyld.rs:1187:            // sequential NULL-page reads followed by UndefinedInst.
+src/dyld.rs:1191:            // is enough to prevent the NULL dereference.
+src/dyld.rs:1220:            // __mb_cur_max is a pointer-to-int used by libstdc++
+src/dyld.rs:1243:                // Default-NULL global handler pointer.
+src/dyld.rs:1488:        // Prefer guest dylibs (libstdc++.6.dylib, libgcc_s.1.dylib, …) over
+src/dyld.rs:1489:        // host dylib stubs. Apps that bundle their own libstdc++ rely on the
+src/gles/gles1_native.rs:125:/// driver-reported error (NULL string, non-UTF-8 string, missing token);
+src/gles/gles1_native.rs:771:        // POSIX-style guard: a NULL data pointer with image_size==0 is
+src/gles/gles1_native.rs:778:                "Warning: GLES1Native::CompressedTexImage2D: NULL data with \
+src/gles/gles1_native.rs:946:                "Warning: GLES1Native::CompressedTexSubImage2D: NULL data with \
+src/libc/dirent.rs:63:        log!("opendir: non-UTF8 path, returning NULL");
+src/libc/dirent.rs:76:            log!("opendir: directory disappeared, returning NULL");
+src/libc/dirent.rs:98:        log!("readdir: invalid DIR pointer {:?}, returning NULL", dirp);
+src/libc/stdio.rs:108:        // Real Apple libc returns NULL + EINVAL for malformed modes. Match
+src/libc/stdio.rs:111:            "Warning: fopen() called with unexpected/missing mode first character: {:?}; returning NULL.",
+src/libc/stdio.rs:198:        log!("Warning: freopen() with NULL filename (changing mode) is not fully supported, returning NULL.");
+src/libc/stdio.rs:243:        // Ошибка открытия, возвращаем NULL
+src/libc/stdio.rs:559:        log!("fclose(NULL) => EOF");
+src/libc/stdio.rs:717:        log!("remove(NULL) => -1, ENOENT");
+src/libc/stdio.rs:806:        "Warning: ignoring a setbuf() for {:?} with NULL (unbuffered)",
+src/libc/execinfo.rs:60:    // is non-NULL, 4-byte aligned, and strictly greater than the
+src/libc/ifaddrs.rs:19:    /// Next node in the linked list (NULL = end).
+src/libc/ifaddrs.rs:25:    /// Primary address (may be NULL).
+src/libc/ifaddrs.rs:27:    /// Netmask (may be NULL).
+src/libc/ifaddrs.rs:29:    /// Broadcast or point-to-point destination address (may be NULL).
+src/libc/ifaddrs.rs:31:    /// Protocol-specific data (may be NULL).
+src/libc/ifaddrs.rs:44:/// Returns success (0) with an empty interface list (*ifap = NULL).
+src/libc/ifaddrs.rs:49:    // Write NULL into *ifap — an empty linked list means no interfaces.
+src/libc/ifaddrs.rs:101:/// `IF_NAMESIZE` bytes) and returns `ifname`, or NULL on error.
+src/libc/ifaddrs.rs:102:/// Stub: always returns NULL / ENXIO.
+src/libc/ifaddrs.rs:105:        "TODO: if_indextoname({}) – returning NULL (not implemented)",
+src/libc/ifaddrs.rs:124:/// with `if_index == 0` and `if_name == NULL`. Stub: returns NULL / EOPNOTSUPP.
+src/libc/ifaddrs.rs:126:    log!("TODO: if_nameindex() – returning NULL (not implemented)");
+src/libc/asl.rs:18:/// Sentinel non-NULL "client" handle returned by `asl_open`.
+src/libc/netdb.rs:107:    h_aliases: MutPtr<MutPtr<u8>>,   // NULL-terminated alias list
+src/libc/netdb.rs:110:    h_addr_list: MutPtr<MutPtr<u8>>, // NULL-terminated address list
+src/libc/netdb.rs:205:    //   h_addr_list[1] = NULL              (4 bytes)
+src/libc/netdb.rs:206:    //   h_aliases[0]   = NULL              (4 bytes)   (empty alias list)
+src/libc/netdb.rs:214:        + 4   // addr_list[1] (NULL)
+src/libc/netdb.rs:215:        + 4; // aliases[0]  (NULL)
+src/libc/netdb.rs:239:    // Write addr_list: [ptr_to_ip, NULL].
+src/libc/netdb.rs:244:    // Write aliases: [NULL].
+src/libc/netdb.rs:434:        + 4; // aliases[0] = NULL
+src/libc/netdb.rs:740:/// end-of-database (NULL) immediately, matching how `gethostbyname` reports an
+src/libc/netdb.rs:743:    log!("TODO: gethostent() => NULL");
+src/libc/cxxabi.rs:103:// running instead of crashing on a NULL-page indirect call.
+src/libc/cxxabi.rs:261:    log!("Pure virtual function called — vtable slot was NULL. Bypassing.");
+src/libc/cxxabi.rs:289:/// Returns the casted pointer on success, or NULL on failure (the cast
+src/libc/cxxabi.rs:294:/// say "yes this is the right cast", so always returning NULL is the
+src/libc/cxxabi.rs:306:    log_dbg!("__dynamic_cast: returning NULL (RTTI vtables are stubbed)");
+src/libc/pthread/thread.rs:83:/// a special non-NULL pointer value distinct from any valid pointer).
+src/libc/pthread/thread.rs:195:/// values. Returns EINVAL if `attr` is NULL, `stacksize < PTHREAD_STACK_MIN`,
+src/libc/pthread/thread.rs:624:    // If old_set is non-NULL, real POSIX would write the previous mask.
+src/libc/pthread/key.rs:31:    destructor: GuestFunction, // void (*destructor)(void *), may be NULL
+src/libc/time.rs:701:                // Real strptime() returns NULL for this. Don't crash the host.
+src/libc/time.rs:742:                // Unsupported format specifier. Real strptime() returns NULL
+src/libc/mach_o.rs:140:            "Warning: _dyld_get_image_name({}) out of range, returning NULL",
+src/libc/mach_o.rs:188:        log!("Warning: _dyld_register_func_for_add_image(NULL) — ignored");
+src/libc/mach_o.rs:687:    /// Guest pointer to the `NULL`-terminated array returned by
+src/libc/mach_o.rs:766:/// Apple's behaviour. Unknown `cputype` returns `NULL`.
+src/libc/mach_o.rs:774:            "NXGetArchInfoFromCpuType: no entry for cputype={:#x} cpusubtype={:#x}, returning NULL",
+src/libc/mach_o.rs:813:/// Returns a pointer to a contiguous, NULL-terminated array of all known
+src/libc/mach_o.rs:837:    // NULL terminator: all-zero entry signals end of list, matching what
+src/libc/glob.rs:64:    // NULL
+src/libc/glob.rs:73:    // Записываем NULL-терминатор в конец массива
+src/libc/dispatch.rs:228:    //   AND attr == NULL, returns NULL; same null-pass-through
+src/libc/dispatch.rs:590:/// a NULL `context` clears any existing association (Apple documents NULL as
+src/libc/dispatch.rs:613:/// Returns the value previously associated with `key` on `queue`, or NULL.
+src/libc/libkern/task.rs:40:const POLICY_NULL: policy_t = 0;
+src/libc/posix_io.rs:801:            "Warning: getcwd({:?}, {:#x}) failed, returning NULL",
+src/libc/posix_io.rs:812:        log_dbg!("getcwd(NULL, _) => {:?} ({:?})", res, working_directory);
+src/libc/posix_io.rs:819:            "Warning: getcwd({:?}, {:#x}) failed, returning NULL",
+src/libc/dlfcn.rs:46:/// Возвращает дескриптор загруженной библиотеки или NULL в случае отсутствия
+src/libc/dlfcn.rs:49:    // В соответствии со стандартом POSIX, вызов dlopen(NULL) возвращает
+src/libc/dlfcn.rs:61:    // мы прерываем операцию загрузки и возвращаем NULL, не допуская паники
+src/libc/dlfcn.rs:77:    // запрос, возвращая NULL.
+src/libc/dlfcn.rs:82:            "Warning: dlopen() returning NULL for requested but unknown library: {}",
+src/libc/dlfcn.rs:103:    // RTLD_MAIN_ONLY, а также NULL) означают глобальный поиск символа.
+src/libc/dlfcn.rs:109:                log!("Warning: dlsym() returning NULL due to invalid or corrupted handle pointer (possible UAF)");
+src/libc/dlfcn.rs:118:                "Warning: dlsym() returning NULL due to an unknown library handle: {}",
+src/libc/dlfcn.rs:125:    // БЕЗОПАСНОСТЬ: Защита от передачи NULL в качестве имени искомого символа.
+src/libc/dlfcn.rs:127:        log!("Warning: dlsym() called with a NULL symbol pointer");
+src/libc/dlfcn.rs:135:            log!("Warning: dlsym() returning NULL due to invalid symbol string pointer in guest memory");
+src/libc/dlfcn.rs:154:            // POSIX `dlsym(3)`: returning NULL for an unknown symbol is the
+src/libc/dlfcn.rs:164:                "dlsym({}): no host-side implementation, returning NULL",
+src/libc/dlfcn.rs:205:/// `dlerror()` was last called, `dlerror()` returns NULL." Because our
+src/libc/dlfcn.rs:207:/// (they log internally and return NULL/-1 to the guest), the correct
+src/libc/dlfcn.rs:208:/// POSIX-conforming reply is always `NULL`. Without this entry point the
+src/libc/dlfcn.rs:210:/// (notably the iPhone OS port of `libstdc++`'s exception handling) treat
+src/libc/dlfcn.rs:212:/// `strlen()` on. Returning a real `NULL` pointer is unambiguous.
+src/libc/wchar.rs:676:            // Null terminator consumed — set *src to NULL per POSIX.
+src/libc/stdlib.rs:104:        // return either NULL or a unique pointer; we choose unique...
+src/libc/stdlib.rs:115:    // sometimes compute nonsensical allocation sizes due to NULL pointer
+src/libc/stdlib.rs:119:            "TouchHLE::libc::stdlib: malloc({:#x}) refused as out of range — returning NULL",
+src/libc/stdlib.rs:282:    // Главная фишка reallocf: если realloc вернул NULL (не удалось выделить),
+src/libc/stdlib.rs:714:        // POSIX `getenv()` returns NULL for unset variables — this is the
+src/libc/stdlib.rs:721:        log_dbg!("getenv({:?} ({:?})) => NULL (unset)", name, name_str);
+src/libc/stdlib.rs:831:    log_dbg!("=> NULL (not found)");
+src/libc/globals.rs:28:/// NUL-terminated array (`{ NULL }`) which is what newly-spawned
+src/libc/string.rs:25:    // returned. We must NOT panic here — some apps invoke strtok(NULL, ...)
+src/libc/string.rs:26:    // speculatively or after a previous call returned NULL.
+src/libc/mach/host.rs:194:                log_dbg!("clock_get_time: called with MACH_PORT_NULL (0)");
+src/libc/mach/port.rs:13:/// MACH_PORT_NULL indicates the absence of any port or port rights.
+src/libc/mach/port.rs:14:pub const MACH_PORT_NULL: mach_port_name_t = 0;
+src/libc/mach/arm/thread_act.rs:66:        // (Plus 1 is to avoid having MACH_PORT_NULL for the main thread)
+src/libc/mach/arm/thread_act.rs:134:    // address 0 (NULL-PAGE READ), hanging Unity games during startup.
+src/libc/mach/arm/task.rs:50:        // (Plus 1 is to avoid having MACH_PORT_NULL for the main thread)
+src/libc/mach/thread_info.rs:15:use crate::libc::mach::port::{mach_port_t, MACH_PORT_DEAD, MACH_PORT_NULL};
+src/libc/mach/thread_info.rs:84:    if target_act == MACH_PORT_NULL || target_act == MACH_PORT_DEAD {
+src/libc/mach/init.rs:23:    // (Plus 1 is to avoid having MACH_PORT_NULL for the main thread)
+src/libc.rs:65:        // aliases let dlopen succeed instead of returning NULL.
+src/gles/gles2_native.rs:915:                 available on this ES 2.0 driver; returning NULL"
+src/gles/gles3_native.rs:767:                 available on this ES 2.0 driver; returning NULL"
+src/mem.rs:345:    /// Filled with zeros so that reading *(void**)NULL returns NULL.
+src/mem.rs:403:        // Data reads of a NULL pointer (e.g. `*(void**)0`) return NULL.
+src/mem.rs:497:                    "touchHLE::mem: further NULL-PAGE warnings silenced after {} unique sites",
+src/mem.rs:517:            "touchHLE::mem: NULL-PAGE {} at 0x{:08x} (size: 0x{:x}) from {}{} \
+src/mem.rs:785:    /// (for example, an uninitialised `std::string` whose internal length
+src/mem.rs:810:        // Also reject NULL source — real memmove(dest, NULL, n) is UB
+src/mem.rs:814:                "WARNING: memmove from NULL (dest={:#x}, size={:#x}) — skipping",
+src/mem.rs:873:    /// `ptr`, or `0` if `ptr` is `NULL` or doesn't belong to any block
+src/mem/allocator.rs:335:        // неадекватно большой размер. Честно возвращаем NULL (0).
+src/mem/allocator.rs:338:                "Warning: Allocator::alloc: requested size {:#x} overflows after alignment; returning NULL.",
+src/mem/allocator.rs:346:                "Warning: Allocator::alloc: out of memory (could not find a large enough chunk for {:#x} bytes); returning NULL.",
+src/environment.rs:437:                // We use hardcoded slide values for libgcc and libstdc++
+src/environment.rs:444:                    "libstdc++.6.dylib" | "libstdc++.6.0.9.dylib" => 0x3748a000,
+src/audio/symphonia_formats.rs:33:use symphonia::core::codecs::audio::{AudioDecoderOptions, CODEC_ID_NULL_AUDIO};
+src/audio/symphonia_formats.rs:75:            Some(CodecParameters::Audio(a)) if a.codec != CODEC_ID_NULL_AUDIO
+src/audio/openal.rs:54:        // `alcOpenDevice(NULL)` call then fails, and crucially OpenAL Soft has
+src/licenses.rs:147:This distribution of touchHLE includes binaries for the libgcc and libstdc++
+src/dyld.rs:18://! This also does normal dynamic linking for libgcc, libstdc++, etc.
+src/dyld.rs:211:/// Make `std::string((const char*)NULL)` construct an empty string instead of
+src/dyld.rs:215:/// short: the char specialisation of libstdc++'s
+src/dyld.rs:216:/// `basic_string::_S_construct<const char*>(beg, end, alloc,
+src/dyld.rs:217:/// forward_iterator_tag)` handles a NULL `beg` by branching to a block that
+src/dyld.rs:218:/// calls `std::__throw_logic_error`. Because touchHLE neuters that helper to a
+src/dyld.rs:220:/// `beg == NULL` and `end - beg == npos`, producing a `memcpy(dest, NULL,
+src/dyld.rs:225:/// `_S_empty_rep()._M_refdata()`. We simply retarget the NULL-pointer branch so
+src/dyld.rs:228:/// The relevant Thumb-2 code (from the bundled `libstdc++.6.0.9.dylib`) is:
+src/dyld.rs:235:///   <dispatch>:cmp r0, #0         ; beg == NULL ?
+src/dyld.rs:237:///              b   <throw>        ; beg == NULL                  <-- patched
+src/dyld.rs:243:/// unexpected libstdc++ build can never be silently mis-patched.
+src/dyld.rs:245:    const SYM: &str = "__ZNSs12_S_constructIPKcEEPcT_S3_RKSaIcESt20forward_iterator_tag";
+src/dyld.rs:280:            "Warning: could not locate std::string _S_construct empty-string \
+src/dyld.rs:281:             block in {}; skipping NULL-construction patch.",
+src/dyld.rs:307:            "Patched libstdc++ std::string _S_construct in {} so \
+src/dyld.rs:308:             std::string((char*)NULL) yields an empty string instead of \
+src/dyld.rs:318:        "Warning: could not locate std::string _S_construct NULL branch in {}; \
+src/dyld.rs:319:         skipping NULL-construction patch.",
+src/dyld.rs:421:        // The `std::__throw_*` helpers in the bundled libstdc++ dylib are
+src/dyld.rs:423:        // has no real unwinder, so a thrown exception inside libstdc++
+src/dyld.rs:428:        //     what():  basic_string::_S_construct NULL not valid
+src/dyld.rs:431:        // Dash 1.0 hitting `std::string(const char*)` with a NULL argument
+src/dyld.rs:433:        // the entry of each `__throw_*` helper. Callers in libstdc++
+src/dyld.rs:436:        // failed state (e.g. `_S_construct` continues with NULL/zero
+src/dyld.rs:440:        // the caller paths in libstdc++ degrade to a no-op or empty
+src/dyld.rs:443:        // historically `std::string(NULL)` would yield an empty string on
+src/dyld.rs:444:        // Apple's libstdc++ as well (and Geometry Dash 1.0 launched on
+src/dyld.rs:482:                    "Patched libstdc++ {} at {:#x} (thumb={}) -> bx lr",
+src/dyld.rs:490:                    "Patched {} libstdc++ std::__throw_* helpers to return \
+src/dyld.rs:492:                     guest C++ code hits soft failures like std::string(NULL)).",
+src/dyld.rs:497:            // `std::string(const char*)` with a NULL argument is constructed
+src/dyld.rs:498:            // via `_S_construct(NULL, NULL + npos)`. libstdc++ detects the NULL
+src/dyld.rs:499:            // pointer and calls `std::__throw_logic_error("basic_string::
+src/dyld.rs:500:            // _S_construct null not valid")`. With the `__throw_*` helpers
+src/dyld.rs:503:            // does `memcpy(rep_data, NULL, npos)` and sets the string length to
+src/dyld.rs:507:            // std::strings from a table that contains a NULL entry under
+src/dyld.rs:511:            // string(NULL)` to behave like an *empty* string. We make that
+src/dyld.rs:512:            // actually happen by retargeting the NULL-pointer branch inside
+src/dyld.rs:513:            // `_S_construct` so it jumps to the function's existing
+src/dyld.rs:748:        // Without this, the isa field of every global/stack block is NULL
+src/dyld.rs:750:        // causing a NULL-page read the first time the ObjC runtime tries to
+src/dyld.rs:776:                // multibyte character byte count. libstdc++ reads
+src/dyld.rs:778:                // is NULL the dereference crashes. Provide a static
+src/dyld.rs:799:                // object in guest memory so isa != NULL. All sites for the
+src/dyld.rs:816:                // type_info object in the app has a NULL vptr, and any call
+src/dyld.rs:929:                // providing a non-NULL value prevents crashes in debuggers.
+src/dyld.rs:959:                // of branching to NULL when an iOS 5+ binary places a
+src/dyld.rs:974:                // value is a NULL function pointer; the real C++ runtime
+src/dyld.rs:975:                // checks for NULL and falls back to abort. Provide a single
+src/dyld.rs:1003:                // only their identity. A small non-NULL allocation satisfies
+src/dyld.rs:1004:                // that contract and prevents NULL-page reads when an app
+src/dyld.rs:1036:                // slot so the linker doesn't leave a NULL pointer behind.
+src/dyld.rs:1170:            // Must be non-null so block->isa != NULL; otherwise the
+src/dyld.rs:1172:            // NULL-page read at 0x0.
+src/dyld.rs:1185:            // NULL the C++ unwinder crashes when any @try block is
+src/dyld.rs:1187:            // sequential NULL-page reads followed by UndefinedInst.
+src/dyld.rs:1191:            // is enough to prevent the NULL dereference.
+src/dyld.rs:1220:            // __mb_cur_max is a pointer-to-int used by libstdc++
+src/dyld.rs:1243:                // Default-NULL global handler pointer.
+src/dyld.rs:1488:        // Prefer guest dylibs (libstdc++.6.dylib, libgcc_s.1.dylib, …) over
+src/dyld.rs:1489:        // host dylib stubs. Apps that bundle their own libstdc++ rely on the
+src/dyld/dylib_list.rs:105:// instead of a NULL-deref inside `CFStringHash`.
+src/dyld/dylib_list.rs:116:// references don't end up pointing at NULL).
+src/dyld/dylib_list.rs:149:// those slots stay NULL and any guest dictionary key-equality check
+src/dyld/dylib_list.rs:150:// dereferences NULL).
+src/fs.rs:709:                "libstdc++.6.dylib",
+src/fs.rs:710:                FsNode::resource_file(format!("{}/libstdc++.6.0.9.dylib", DYLIBS_DIR)),
+src/fs.rs:713:                "libstdc++.6.0.9.dylib",
+src/fs.rs:714:                FsNode::resource_file(format!("{}/libstdc++.6.0.9.dylib", DYLIBS_DIR)),
+src/objc/classes.rs:575:        // uninitialised/corrupt memory — e.g. a NULL-page read returning all
+src/objc/classes.rs:1396:/// `class_respondsToSelector(cls, NULL)` also returns NO. Mirroring the
+src/objc/classes.rs:1577:    // Refuse to install a NULL IMP — calling it would crash the guest as
+src/objc/classes.rs:1583:            "Warning: class_addMethod({:?}, {:?}, NULL imp, ...) — refusing to install NULL IMP",
+src/objc/classes.rs:1811:/// implemented we return a NULL pointer, which the caller is expected
+src/objc/classes.rs:1910:// the slots NULL and any first-call indirect branch crashes the
+src/objc/classes.rs:2035:/// `objc_getProtocol`. Returns NULL since we never hand out a real
+src/objc/classes.rs:2060:/// > NULL or `bufferLen` is 0, it must just return the total count.
+src/objc/classes.rs:2088:/// `outCount` and return NULL. Apps either skip enumeration or hit a
+src/objc/classes.rs:2107:/// will get a no-op buffer rather than crashing on NULL.
+src/objc/classes.rs:2138:/// returns a NULL-terminated, malloc'd array of `objc_property_t` opaque
+src/objc/classes.rs:2144:/// > If the class declares no properties, the function returns `NULL` and
+src/objc/classes.rs:2177:    // Allocate a NULL-terminated array of `objc_property_t` in guest memory.
+src/objc/classes.rs:2178:    // The Apple manpage doesn't explicitly say it's NULL-terminated, but real
+src/objc/classes.rs:2197:/// > If `cls` declares no instance methods, returns `NULL` and `*outCount` is 0.
+src/objc/classes.rs:2242:/// documented contract is the same NULL-terminated/malloc'd shape as the
+src/objc/classes.rs:2245:/// name), so we return NULL with `*outCount = 0`, which is the documented
+src/objc/classes.rs:2259:/// same shape. We don't model adopted protocols, so return NULL with
+src/objc/classes.rs:2275:/// declared @property, walking the class hierarchy. Returns NULL if
+src/objc/classes.rs:2296:        // proper support for `objc_property_t`, so we prefer to return NULL
+src/objc/classes.rs:2302:        log!("TODO: class_getProperty(UIScreen, scale) -> NULL");
+src/objc/classes.rs:2324:    // Property not found in hierarchy — return NULL (spec-compliant).
+src/frameworks/libsqlite3.rs:568:        SQLITE_OK // finalize on NULL stmt is a no-op per spec
+src/frameworks/libsqlite3.rs:674:    const SQLITE_NULL: i32 = 5;
+src/frameworks/libsqlite3.rs:683:            Some(ColumnValue::Null) | None => SQLITE_NULL,
+src/frameworks/libsqlite3.rs:685:        None => 5, // SQLITE_NULL
+src/frameworks/libsqlite3.rs:779:        // Real SQLite returns a non-NULL pointer to a zero-length blob, but
+src/frameworks/social.rs:16://! [crate::dyld::HostDylib] entry, those constants stay NULL and any
+src/frameworks/social.rs:18://! emulator with a NULL-page read.  This stub satisfies the dependency and
+src/frameworks/avfoundation/av_audio_session.rs:96:// non-NULL NSString with the correct iOS-canonical spelling.
+src/frameworks/avfoundation/av_capture.rs:45:// constant resolves to a distinct, non-NULL NSString.
+src/frameworks/core_text.rs:49:/// are not currently implemented; returning NULL allows callers that check for
+src/frameworks/core_text.rs:60:    log_dbg!("CTFontCreateWithGraphicsFont: returning NULL (not implemented)");
+src/frameworks/core_text.rs:69:/// set on failure. A valid (non-NULL) `CGFont` registers successfully; a NULL
+src/frameworks/core_text.rs:82:        log_dbg!("CTFontManagerRegisterGraphicsFont: NULL font, returning false");
+src/frameworks/core_text.rs:106:/// but returning a valid non-NULL object is critical for apps that assert
+src/frameworks/foundation/ns_string.rs:41:use std::string::FromUtf16Error;
+src/frameworks/foundation/ns_string.rs:825://   * usedLength receives the number of bytes actually written (if non-NULL).
+src/frameworks/foundation/ns_string.rs:827://     (if non-NULL). leftover.length == 0 means the whole range fit.
+src/frameworks/foundation/ns_objc_runtime.rs:39:/// returns NULL for the name lookup. We forward that, returning `nil`
+src/frameworks/foundation/ns_exception.rs:18://! (which produces mysterious NULL-deref crashes later, as seen in the
+src/frameworks/foundation/ns_exception.rs:499:/// `NSSetUncaughtExceptionHandler`, or `NULL` if no handler has been
+src/frameworks/foundation/ns_notification_center.rs:323:                log!("Warning: notification block {:?} has NULL invoke pointer; skipping", block);
+src/frameworks/foundation/ns_property_list_serialization.rs:106:// mutability options), `format` (which may be NULL) receives the detected
+src/frameworks/foundation/ns_property_list_serialization.rs:107:// on-disk format, `error` (which may be NULL) receives an `NSError` describing
+src/frameworks/foundation/ns_array.rs:449:             has NULL invoke pointer; skipping.",
+src/frameworks/foundation/ns_array.rs:897:// Special variant for use by CFArray with NULL callbacks: objects aren't
+src/frameworks/foundation/ns_array.rs:1116:// Apple's runtime aborts with a NULL block call — touchHLE just logs
+src/frameworks/foundation/ns_array.rs:1125:        log!("Warning: -[NSMutableArray sortUsingComparator:] block {:?} has NULL invoke pointer; leaving array unsorted", block);
+src/frameworks/foundation/ns_array.rs:1315:// Special variant for use by CFArray with NULL callbacks: objects aren't
+src/frameworks/foundation/ns_method_signature.rs:60:             (numberOfArguments={}); returning NULL.",
+src/frameworks/foundation/ns_dictionary.rs:672:             at {:?} has NULL invoke pointer; skipping.",
+src/frameworks/foundation/ns_dictionary.rs:1396:// Special variant for use by CFDictionary with NULL callbacks: objects aren't
+src/frameworks/foundation/ns_dictionary.rs:1413:                 value_callbacks is NULL while key_callbacks is set; using default value callbacks."
+src/frameworks/foundation/ns_object.rs:26:pub static mut CANCELLED_PERFORMS: std::vec::Vec<(u32, std::option::Option<std::string::String>)> =
+src/frameworks/foundation/ns_object.rs:30:pub static mut DYNAMIC_KVC_STORAGE: std::vec::Vec<(u32, std::string::String, u32)> =
+src/frameworks/foundation/ns_object.rs:40:// `-[s3eAppDelegate Functor]` fires, eventually loading a NULL function pointer and crashing.
+src/frameworks/foundation/ns_object.rs:45:pub static mut KVO_OBSERVERS: std::vec::Vec<(u32, u32, std::string::String, u32, u32)> =
+src/frameworks/foundation/ns_object.rs:577:        // NULL function pointer and crashing into the guest's null page.
+src/frameworks/foundation/ns_persistent_store_coordinator.rs:239:    // (NSMergePolicy*) constants. We expose unique non-NULL slots so
+src/frameworks/foundation/ns_persistent_store_coordinator.rs:241:    // The stub NSManagedObjectContext accepts any non-NULL id as the
+src/frameworks/audio_toolbox.rs:18:                "Получен параметр NULL {}, возвращаем paramErr в {} на строке {}",
+src/frameworks/accounts.rs:11://! a [`crate::dyld::HostDylib`] entry the slots remain NULL and any
+src/frameworks/accounts.rs:13://! dereferences NULL.
+src/frameworks/common_crypto.rs:1352:// the same `md` pointer (or NULL if `md` is NULL).
+src/frameworks/core_foundation/cf_run_loop_timer.rs:58:        // TODO: handle non-NULL callbacks
+src/frameworks/opengles/gles_guest.rs:2343:            // just allocated and return NULL, matching the GL spec which
+src/frameworks/opengles/gles_guest.rs:2344:            // says glMapBufferOES returns NULL on failure.
+src/frameworks/opengles/gles_guest.rs:2351:        // NULL. Some apps (e.g. ZAS) accidentally re-map without unmapping
+src/frameworks/opengles/gles_guest.rs:4310:/// is NULL unless the buffer is currently mapped. touchHLE exposes buffer
+src/frameworks/opengles/gles_guest.rs:4314:/// forward the real query, and report the guest-visible result, which is NULL
+src/frameworks/core_foundation/cf_bundle.rs:647:        "TODO: CFBundleGetFunctionPointerForName({:?}, \"{}\") — returning NULL",
+src/frameworks/core_foundation/cf_bundle.rs:665:        "CFBundleGetFunctionPointersForNames({:?}, count={}) — writing NULL for all",
+src/frameworks/core_foundation/cf_bundle.rs:685:        "TODO: CFBundleGetDataPointerForName({:?}, \"{}\") — returning NULL",
+src/frameworks/core_foundation/cf_bundle.rs:703:        "CFBundleGetDataPointersForNames({:?}, count={}) — writing NULL for all",
+src/frameworks/core_foundation/cf_stream.rs:392:    // Return valid (but non-functional) stream objects rather than NULL.
+src/frameworks/core_foundation/cf_stream.rs:394:    // CFReadStreamOpen / CFReadStreamSetProperty etc. Returning NULL causes
+src/frameworks/core_foundation/cf_allocator.rs:10://! but the default one is an alias for NULL.
+src/frameworks/core_foundation/cf_allocator.rs:33:    /// For us, same as Default one, but not a NULL ptr.
+src/frameworks/core_foundation/cf_allocator.rs:65:/// Returns `NULL` on failure. For `kCFAllocatorNull` (a null pointer) the
+src/frameworks/core_foundation/cf_allocator.rs:74:    // Treat kCFAllocatorDefault (NULL) and kCFAllocatorSystemDefault as the
+src/frameworks/core_foundation/cf_allocator.rs:75:    // system allocator. kCFAllocatorNull is also NULL in our export table,
+src/frameworks/core_foundation/cf_allocator.rs:80:        // CF contract: allocating 0 bytes returns NULL. Many callers rely
+src/frameworks/core_foundation/cf_allocator.rs:88:/// from `CFAllocatorAllocate`. NULL pointer is a no-op, as per the CF docs.
+src/frameworks/core_foundation/cf_allocator.rs:101:/// an allocation. Matches `realloc` semantics: `ptr==NULL` behaves like
+src/frameworks/core_foundation/cf_allocator.rs:102:/// `alloc`, `newsize==0` behaves like `free` and returns NULL.
+src/frameworks/core_foundation/cf_allocator.rs:121:/// allocator. `kCFAllocatorDefault` is documented as the NULL allocator
+src/frameworks/core_foundation/cf_allocator.rs:124:/// NULL.
+src/frameworks/core_foundation/cf_run_loop.rs:331:        log!("CFRunLoopSourceCreate: NULL context, returning null");
+src/frameworks/core_foundation/cf_run_loop.rs:556:        // Если игра передала NULL, заполняем структуру нулями
+src/frameworks/core_foundation/cf_type.rs:20:    // сюда может прилетать NULL. Игнорируем, чтобы не крашить эмулятор.
+src/frameworks/core_foundation/cf_type.rs:22:        log_dbg!("Warning: CFRetain called with NULL. Ignoring to prevent crash.");
+src/frameworks/core_foundation/cf_type.rs:29:    // ИСПРАВЛЕНИЕ: Защита от NULL
+src/frameworks/core_foundation/cf_type.rs:31:        log_dbg!("Warning: CFRelease called with NULL. Ignoring.");
+src/frameworks/core_foundation/cf_type.rs:38:    // ИСПРАВЛЕНИЕ: Защита от NULL
+src/frameworks/core_foundation/cf_type.rs:47:    // Если оба NULL — они равны (уже обрабатывается здесь)
+src/frameworks/core_foundation/cf_type.rs:51:    // ИСПРАВЛЕНИЕ: Если только один из них NULL — они точно не равны.
+src/frameworks/core_foundation/cf_type.rs:68:    // ИСПРАВЛЕНИЕ: Защита от NULL
+src/frameworks/core_foundation/cf_type.rs:143:/// because Apple's implementation likewise tolerates a NULL input on
+src/frameworks/core_foundation/cf_number.rs:144:        log!("Warning: CFNumberCompare: context must be NULL; ignoring.");
+src/frameworks/core_foundation/cf_binary_heap.rs:12://! inserted in chronological order) and prevents NULL-deref crashes
+src/frameworks/core_foundation/cf_binary_heap.rs:64:    // guest sees a non-NULL pointer.
+src/frameworks/core_foundation/cf_binary_heap.rs:72:        log!("Warning: CFBinaryHeapAddValue called with NULL heap");
+src/frameworks/core_foundation/cf_host.rs:331:    // NULL CFStreamError* indicates success.
+src/frameworks/core_foundation/cf_host.rs:412:    // callout receives a non-NULL CFStreamError*, but we don't preserve the
+src/frameworks/core_foundation/cf_host.rs:414:    // so we just pass NULL and rely on the caller checking CFHostGetAddressing.
+src/frameworks/core_foundation/cf_host.rs:628:        // Passing NULL clears the client.
+src/frameworks/core_foundation/cf_set.rs:27:/// function. We accept any pointer (or NULL) — `kCFTypeSetCallBacks`
+src/frameworks/core_foundation/cf_set.rs:75:/// `kCFTypeSetCallBacks` (retain/release/equal of CF types) or NULL
+src/frameworks/core_foundation/cf_set.rs:226:/// — every function pointer is NULL, which CoreFoundation documents
+src/frameworks/core_foundation/cf_preferences.rs:32:///   - `NULL` (some apps pass nil as a shorthand for "current app").
+src/frameworks/core_foundation/cf_preferences.rs:100:/// Returns NULL if the domain has no keys; the caller is responsible for
+src/frameworks/core_foundation/cf_preferences.rs:132:/// preference value for the specified domain.  If `value` is NULL the key
+src/frameworks/core_foundation/cf_string.rs:208:        // Apple's real implementation also tolerates NULL by returning
+src/frameworks/uikit.rs:282:    // NSString constants since the dyld linker only needs a non-NULL
+src/frameworks/core_telephony.rs:19://! need to resolve to non-NULL `NSString` pointers; otherwise observers fall
+src/frameworks/core_video.rs:444:    0 // NULL - нет attachments
+src/frameworks/foundation.rs:430:/// like a genuine empty array instead of crashing on a NULL isa.
+src/frameworks/foundation.rs:1297:    // Registering them as stable NSStrings avoids a NULL relocation crash
+src/frameworks/libxml2.rs:2487:    // non-NULL guest SAX as "no callbacks": parse with libxml2's default
+src/frameworks/accelerate.rs:142:        log!("vDSP_fft_zip: NULL setup or ioData, returning");
+src/frameworks/accelerate.rs:186:        log!("vDSP_fft_zrip: NULL setup or ioData, returning");
+src/frameworks/accelerate.rs:223:        log!("vDSP_fft_zop: NULL args, returning");
+src/frameworks/accelerate.rs:502:const KV_IMAGE_NULL_POINTER_ARGUMENT: i32 = -21772;
+src/frameworks/accelerate.rs:515:/// arrives with `converter == NULL`. Apple's documentation says this is
+src/frameworks/accelerate.rs:529:        return KV_IMAGE_NULL_POINTER_ARGUMENT;
+src/frameworks/accelerate.rs:532:        return KV_IMAGE_NULL_POINTER_ARGUMENT;
+src/frameworks/accelerate.rs:552:        return KV_IMAGE_NULL_POINTER_ARGUMENT;
+src/frameworks/store_kit.rs:18:/// these stubs the linker leaves the slots NULL, so any guest-side
+src/frameworks/store_kit.rs:20:/// crashes with a NULL-page read.
+src/frameworks/cf_http_message.rs:278:    // Per Apple's docs, passing NULL `value` removes the header.
+src/frameworks/libxml2_wrapper/shim.c:72:    xmlSetGenericErrorFunc(NULL, hxml_no_op_generic_error);
+src/frameworks/libxml2_wrapper/shim.c:73:    xmlSetStructuredErrorFunc(NULL, hxml_no_op_structured_error);
+src/frameworks/libxml2_wrapper/shim.c:95:    return n ? n->name : NULL;
+src/frameworks/libxml2_wrapper/shim.c:99:    return n ? n->children : NULL;
+src/frameworks/libxml2_wrapper/shim.c:103:    return n ? n->last : NULL;
+src/frameworks/libxml2_wrapper/shim.c:107:    return n ? n->parent : NULL;
+src/frameworks/libxml2_wrapper/shim.c:111:    return n ? n->next : NULL;
+src/frameworks/libxml2_wrapper/shim.c:115:    return n ? n->prev : NULL;
+src/frameworks/libxml2_wrapper/shim.c:119:    return n ? n->doc : NULL;
+src/frameworks/libxml2_wrapper/shim.c:123:    return (n && (n->type == XML_ELEMENT_NODE)) ? n->properties : NULL;
+src/frameworks/libxml2_wrapper/shim.c:127:    if (!n) return NULL;
+src/frameworks/libxml2_wrapper/shim.c:131:    return NULL;
+src/frameworks/libxml2_wrapper/shim.c:135:    return (n && n->type == XML_ELEMENT_NODE) ? n->nsDef : NULL;
+src/frameworks/libxml2_wrapper/shim.c:142:    return n ? n->content : NULL;
+src/frameworks/libxml2_wrapper/shim.c:152:    return d ? d->version : NULL;
+src/frameworks/libxml2_wrapper/shim.c:156:    return d ? d->encoding : NULL;
+src/frameworks/libxml2_wrapper/shim.c:160:    return d ? d->URL : NULL;
+src/frameworks/libxml2_wrapper/shim.c:170:    return a ? a->name : NULL;
+src/frameworks/libxml2_wrapper/shim.c:174:    return a ? a->next : NULL;
+src/frameworks/libxml2_wrapper/shim.c:178:    return a ? a->children : NULL;
+src/frameworks/libxml2_wrapper/shim.c:182:    return a ? a->ns : NULL;
+src/frameworks/libxml2_wrapper/shim.c:188:    return n ? n->href : NULL;
+src/frameworks/libxml2_wrapper/shim.c:192:    return n ? n->prefix : NULL;
+src/frameworks/libxml2_wrapper/shim.c:196:    return n ? n->next : NULL;
+src/frameworks/libxml2_wrapper/shim.c:214:    return o ? o->stringval : NULL;
+src/frameworks/libxml2_wrapper/shim.c:218:    return o ? o->nodesetval : NULL;
+src/frameworks/libxml2_wrapper/shim.c:226:    if (!ns || idx < 0 || idx >= ns->nodeNr) return NULL;
+src/frameworks/libxml2_wrapper/shim.c:253:    return e ? e->message : NULL;
+src/frameworks/libxml2_wrapper/shim.c:257:    return e ? e->file : NULL;
+src/frameworks/libxml2_wrapper/shim.c:279:    return b ? xmlBufferContent(b) : NULL;
+src/frameworks/libxml2_wrapper/shim.c:291:    return (*out_buf != NULL) ? *out_size : -1;
+src/frameworks/uikit/ui_view.rs:1712:            "Warning: invoke_void_block: block at {:?} has NULL invoke pointer; skipping.",
+src/frameworks/uikit/ui_view.rs:1738:            "Warning: invoke_bool_block: block at {:?} has NULL invoke pointer; skipping.",
+src/frameworks/core_graphics/cg_font.rs:150:    // returns NULL if a font can't be created from the provided data, rather
+src/frameworks/core_graphics/cg_color_space.rs:65:            "Warning: CGColorSpaceCreateWithName(NULL): NULL name is invalid per \
+src/frameworks/core_graphics/cg_color_space.rs:66:             Apple's CGColorSpace.h, returning NULL."
+src/frameworks/uikit/ui_nib.rs:30:// constant; if it's missing the dyld stub silently resolves to NULL and the
+src/frameworks/uikit/ui_nib.rs:313:    // сломанными и ведет к NULL-PAGE READ.
+src/frameworks/core_graphics/cg_context.rs:327:    // "If the color parameter is NULL, then shadowing is disabled."
+src/frameworks/core_graphics/cg_data_provider.rs:397:    // Strategy: if getBytePointer is non-NULL, call it to get a direct
+src/frameworks/core_graphics/cg_data_provider.rs:432:        log!("Warning: CGDataProviderCreateDirect: data callback returned NULL, returning null");
+src/frameworks/audio_toolbox/audio_unit.rs:406:/// Если указатель нулевой — запись пропускается (API допускает NULL).
+src/frameworks/audio_toolbox/audio_unit.rs:459:            // out_data может быть NULL — в таком случае игра просто
+src/frameworks/audio_toolbox/audio_session.rs:393:// invocation jumps to a NULL pointer. Provide a no-op stub matching the
+src/frameworks/audio_toolbox/audio_services.rs:142:        log!("Warning: AudioServicesCreateSystemSoundID called with NULL in_file_url");
+src/frameworks/audio_toolbox/audio_services.rs:329:    // system sound finishes playing. […] If inRunLoop is NULL, the system
+src/frameworks/audio_toolbox/audio_services.rs:335:    // NULL completion routine" idiom (passing NULL is also handled
+src/frameworks/core_animation/ca_layer.rs:646:        log!("Warning: -[CALayer renderInContext:] called with NULL context");
+src/frameworks/audio_toolbox/audio_queue.rs:186:    // NULL is a synonym of kCFRunLoopCommonModes here. Anything else is
+src/frameworks/audio_toolbox/audio_queue.rs:784:/// > Sets the format for offline rendering. If `inFormat` is non-NULL, the
+src/frameworks/audio_toolbox/audio_queue.rs:786:/// > Passing NULL leaves offline rendering mode.
+src/frameworks/audio_toolbox/audio_queue.rs:788:/// Apple requires the queue to be stopped and the format (when non-NULL) to be
+src/frameworks/audio_toolbox/audio_queue.rs:791:/// passes NULL here, matching Apple's own examples.
+src/frameworks/audio_toolbox/audio_queue.rs:819:        // NULL format leaves offline rendering mode.
+src/frameworks/core_image.rs:13://! leaves them NULL and the first dereference takes down the emulator.
+src/frameworks/captive_network.rs:11://! reading the SSID) just need the symbols to be non-NULL. touchHLE has no
+src/frameworks/address_book.rs:30:    log!("ABAddressBookCreate stubbed, returning NULL");
+src/frameworks/address_book.rs:39:    log!("ABAddressBookCreateWithOptions stubbed, returning NULL");
+src/frameworks/address_book.rs:91:    log!("ABAddressBookCopyArrayOfAllPeople stubbed, returning NULL");
+src/frameworks/address_book.rs:100:    log!("ABAddressBookCopyArrayOfAllPeopleInSource stubbed, returning NULL");
+src/frameworks/address_book.rs:109:    log!("ABAddressBookCopyPeopleWithName stubbed, returning NULL");
+src/frameworks/address_book.rs:180:    log!("ABPersonCreate stubbed, returning NULL");
+src/frameworks/address_book.rs:185:    log!("ABPersonCreateInSource stubbed, returning NULL");
+src/frameworks/address_book.rs:280:    log!("ABMultiValueCreateMutable stubbed, returning NULL");
+src/frameworks/core_graphics/cg_layer.rs:68:    _auxiliaryInfo: MutVoidPtr, // CFDictionaryRef — always NULL in practice
+src/frameworks/game_kit/ad_banner_view.rs:17:// without them the app sees a NULL CFStringRef and crashes when comparing it
+src/frameworks/openal.rs:140:        // ObjectAL and some other audio libraries pass a non-NULL
+src/frameworks/openal.rs:142:        // match the default device name, we used to return NULL, but on
+src/frameworks/openal.rs:158:        log!("alcOpenDevice(NULL) failed, trying \"No Output\" fallback");
+src/frameworks/openal.rs:162:            log!("alcOpenDevice(\"No Output\") also failed, returning NULL");
+src/frameworks/openal.rs:169:    log_dbg!("alcOpenDevice(NULL) => {:?} (хост: {:?})", guest_res, res,);
+src/frameworks/openal.rs:174:        log!("alcCloseDevice() вызван с устройством NULL, игнорируем");
+src/frameworks/openal.rs:196:    // (NULL device) entry would otherwise keep guest pointers alive
+src/frameworks/openal.rs:220:            "Warning: alcGetError({:?}) called with unknown/NULL device, returning ALC_INVALID_DEVICE",
+src/frameworks/openal.rs:271:    // Resolve to the host OpenAL Soft device (or NULL for global queries).
+src/frameworks/openal.rs:292:        log_dbg!("alcGetString({:?}, {}) вернул NULL", device, param);
+src/frameworks/openal.rs:328:        // список атрибутов завершается нулем (NULL)
+src/frameworks/openal.rs:359:    // Per OpenAL spec, alcCreateContext with an invalid (e.g. NULL) device
+src/frameworks/openal.rs:360:    // must set ALC_INVALID_DEVICE and return NULL.
+src/frameworks/openal.rs:363:            "Warning: alcCreateContext({:?}, ...) called with unknown/NULL device, returning NULL",
+src/frameworks/openal.rs:377:        log_dbg!("alcCreateContext({:?}, (...)) вернул NULL", device);
+src/frameworks/openal.rs:395:        log!("alcDestroyContext() вызван с контекстом NULL, игнорируем");
+src/frameworks/openal.rs:449:        log!("alcProcessContext() вызван с контекстом NULL, игнорируем");
+src/frameworks/openal.rs:463:        log!("alcSuspendContext() вызван с контекстом NULL, игнорируем");
+src/frameworks/openal.rs:478:        // When switching to a new valid context (or NULL), drop the zombie.
+src/frameworks/openal.rs:502:        log!("alcGetContextsDevice() вызван с контекстом NULL, игнорируем");
+src/frameworks/openal.rs:517:            "Warning: alcGetContextsDevice({:?}): host device not tracked; returning NULL.",
+src/frameworks/openal.rs:533:        "Warning: alcGetContextsDevice({:?}) called with unknown context; returning NULL.",
+src/frameworks/openal.rs:548:                "Warning: alcGetProcAddress({:?}): function name is not valid UTF-8; returning NULL.",
+src/frameworks/openal.rs:557:            "Warning: alcGetProcAddress: requested non-AL function {:?}; returning NULL.",
+src/frameworks/openal.rs:570:        // alcMacOSMixerOutputRate) and gracefully handle a NULL return.
+src/frameworks/openal.rs:572:        // them when non-NULL. Returning NULL is the spec-compliant behavior
+src/frameworks/openal.rs:575:            "Warning: alcGetProcAddress: unimplemented OpenAL function {}; returning NULL.",
+src/frameworks/openal.rs:1234:/// When the device is NULL or unknown only the version queries
+src/frameworks/game_kit/gk_local_player.rs:77:            "Warning: GKLocalPlayer completion block {:?} has NULL invoke \
+src/frameworks/game_kit/gk_local_player.rs:103:            "Warning: GKLocalPlayer authenticate handler {:?} has NULL \

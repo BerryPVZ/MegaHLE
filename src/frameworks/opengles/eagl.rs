@@ -341,7 +341,19 @@ pub const CLASSES: ClassExports = objc_classes! {
     let internalformat = gles11::RGBA8_OES;
 
     let (width, height) = {
-        if env.bundle.bundle_identifier_opt() == Some("com.apprisetec9.minionjump") {
+        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+            && std::env::var("MEGAHLE_BTC_FORCE_IPAD_LANDSCAPE_SURFACE").is_ok()
+        {
+            // BTC_FORCE_EAGL_RENDERBUFFER_IPAD_LANDSCAPE
+            log!("BTC FORCE EAGL: forcing renderbuffer storage to 1024x768");
+            (1024, 768)
+        } else if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+            && std::env::var("MEGAHLE_BTC_FORCE_EAGL_640x480").is_ok()
+        {
+            // BTC_FORCE_EAGL_RENDERBUFFER_640x480
+            log!("BTC FORCE EAGL: forcing renderbuffer storage to 640x480");
+            (640, 480)
+        } else if env.bundle.bundle_identifier_opt() == Some("com.apprisetec9.minionjump") {
             // MegaHLE: Minion Jump / SheepEscape is a fixed iPad-landscape
             // Cocos2D game. The app now reports 1024x768 and glViewport is
             // 1024x768, so the EAGL renderbuffer must match too. If storage
@@ -1213,7 +1225,30 @@ unsafe fn present_renderbuffer(env: &mut Environment) {
     let trace_gl_errors = env.options.trace_gl_errors;
 
     // Save these for when we need to draw the frame
-    let viewport = env.window.as_mut().unwrap().viewport();
+    let mut viewport = env.window.as_mut().unwrap().viewport();
+
+    // BTC_PRESENT_VIEWPORT_TUNE
+    // Tune final present placement for Break the Cookie Sports after guest
+    // orientation/renderbuffer are fixed. This affects only the host blit.
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        let (mut vx, mut vy, mut vw, mut vh) = viewport;
+
+        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_X") {
+            if let Ok(n) = v.parse::<u32>() { vx = n; }
+        }
+        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_Y") {
+            if let Ok(n) = v.parse::<u32>() { vy = n; }
+        }
+        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_W") {
+            if let Ok(n) = v.parse::<u32>() { vw = n; }
+        }
+        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_H") {
+            if let Ok(n) = v.parse::<u32>() { vh = n; }
+        }
+
+        viewport = (vx, vy, vw, vh);
+        log!("BTC PRESENT VIEWPORT: {:?}", viewport);
+    }
     let device_family = env.window.as_mut().unwrap().device_family();
     let device_orientation = env.window.as_mut().unwrap().current_rotation();
     // For iPad apps in a non-portrait orientation, the UIKit auto-rotation
@@ -1232,18 +1267,39 @@ unsafe fn present_renderbuffer(env: &mut Environment) {
     //        the EAGL layer's view hierarchy and apply it here, instead of
     //        using a device-family heuristic.
     let is_minionjump = env.bundle.bundle_identifier_opt() == Some("com.apprisetec9.minionjump");
+    let is_btc_sports = env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic");
 
-    let needs_autorotation_compensation = !is_minionjump
+    let needs_autorotation_compensation = !is_minionjump && !is_btc_sports
         && matches!(device_family, crate::window::DeviceFamily::iPad)
         && !matches!(
             device_orientation,
             crate::window::DeviceOrientation::Portrait
         );
 
-    let rotation_matrix = if is_minionjump {
-        // MegaHLE: Minion Jump / SheepEscape already renders landscape into
-        // a 1024x768 GL viewport. The normal iPad presenter rotation path
-        // double-transforms it, causing the cropped strip + black bottom.
+    let rotation_matrix = if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        // BTC_PRESENT_ROT_COMPENSATED
+        // Use the same iPad landscape presenter compensation as normal apps.
+        // The raw 90/270 test path was not correcting BTC's final orientation.
+        let mode = std::env::var("MEGAHLE_BTC_PRESENT_ROT")
+            .unwrap_or_else(|_| "identity".to_string());
+
+        log!("BTC PRESENT ROT COMPENSATED: mode={}", mode);
+
+        match mode.as_str() {
+            "identity" | "0" => crate::matrix::Matrix::z_rotation(0.0),
+            "90" => env.window.as_mut().unwrap().rotation_matrix(),
+            "-90" | "270" => env.window.as_mut().unwrap().rotation_matrix()
+                .multiply(&crate::matrix::Matrix::z_rotation(std::f32::consts::PI)),
+            "180" => crate::matrix::Matrix::z_rotation(std::f32::consts::PI),
+            "normal" | "compensated" => env.window.as_mut().unwrap().rotation_matrix()
+                .multiply(&crate::matrix::Matrix::z_rotation(std::f32::consts::PI)),
+            other => {
+                log!("BTC PRESENT ROT: unknown mode {}, using compensated", other);
+                env.window.as_mut().unwrap().rotation_matrix()
+                    .multiply(&crate::matrix::Matrix::z_rotation(std::f32::consts::PI))
+            }
+        }
+    } else if env.bundle.bundle_identifier_opt() == Some("com.apprisetec9.minionjump") {
         crate::matrix::Matrix::z_rotation(0.0)
     } else if needs_autorotation_compensation {
         env.window

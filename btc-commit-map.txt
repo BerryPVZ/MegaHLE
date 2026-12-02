@@ -1,0 +1,87 @@
+* 0d8e40b9 (HEAD -> btc-cleanup-minimal, origin/trunk, trunk, btc-hack-experiment-20260614-181916, btc-cleanup-before-strip-20260615-145936, btc-abandoned-20260614-232009) Fit Minion Jump frame to Android screen
+* 65b7b02d Use iPad landscape compositor profile for Minion Jump on Android
+| * 4ec958fe (backup-before-a7e7d38-restore) Force compositor scaling for Minion Jump on Android
+| * 9e8c9aaa Use fullscreen scaling for Minion Jump
+| * 1739a391 Disable broken Minion Jump size and orientation hacks
+| * d36e1c83 Disable broken Minion Jump Android EAGL hacks
+| * eb86ce81 Remove broken Minion Jump default options
+|/  
+* a7e7d389 (tag: 1.0) Restore SDL submodule for Android build
+* eb77e026 Fully fix com.apprisetec9.minionjump/SheepEscape.app/Minion Jump
+* 2d483ca1 Fix gesture recognizer superclass host state
+* b11171b1 (upstream/trunk, upstream/HEAD) Remove version from release zip filenames (#168)
+* 8d65ecac Fix white screen in UITableViewController-based apps (علمني الآيفون / DarkManual) (#167)
+* 7544aa52 (tag: v1.0.2) Port font-fallback and gradient-stub fixes from altered files (#165)
+* dd49d613 Implement NSTimer …:invocation:repeats: variants (fixes Speak & Type splash hang) (#164)
+* 45141c41 Update audio_unit.rs
+* 5af2d55d Update cf_preferences.rs
+* 7268b221 Fix infinite loop constructing std::string from NULL char* (Turbo Dismount) (#163)
+* 6253aa51 Fix NSKeyedArchiver infinite recursion crash + collection round-trip (#162)
+* 347af62a Fix build errors: port symphonia_formats to Symphonia 0.6 API and alGetBufferi pointer (#161)
+* 541ff0d7 Fix GetBufferi to use *mut ALint for value parameter
+* 88cf61e4 Fix alGetBufferi parameter mutability issue
+* 1713edcd Update caf_decoder.rs
+* e77a78fe Refactor decoding to support Symphonia 0.6 API changes
+* 9259f52a ye (#160)
+* c7aa3bc4 Add CI workflow for testing iOS apps under touchHLE (#30) (#159)
+* 33d5741d Implement POSIX aio family to fix apps that stream resources via async I/O (#158)
+* ccaee90b (tag: v1.0.1, tag: v1.0.0) Fix macOS build failing
+*   cb55a93f HyperHLE is back
+|\  
+| * 1739b509 Fix build: remove bogus CLASSES refs for function-only Foundation modules (#29)
+| *   a4d46af7 Merge branch 'trunk' into t
+| |\  
+| * | 1a8f1809 Rename Hypertel references to HyperHLE in release scripts
+| * | 792aa5ab Update and rename Hypertel_release.yml to HyperHLE_release.yml
+| * | f1996132 Fix Arabic text rendering backwards and disconnected (#27)
+| * | 977722cc Add font fallback recognition for Arabic letters (#26)
+| * | 1c279ab5 uikit: don't block on content-less UIAlertView (#25)
+| * | 6555f98b Improve UIApplicationMain delegate discovery and headless mode handling (#24)
+| * | d1e91890 Sync touchHLE trunk: latest 3 commits (AIFF, NSArray nil fix) (#23)
+| * | 2d5bb548 Sync touchHLE trunk: latest 50 commits into Hypertle
+| * | 80a6b442 e (#21)
+| * | 78851fd4 Add CGFont/CGGlyph and blend mode tests, malloc zones, and misc fixes (#20)
+| * | e7f27c5b Add Linux build and release support to CI/CD pipeline (#19)
+| * | dfa6c82b Fix crash when starting a game in Flick Kick Football (OES_matrix_palette) (#18)
+| * | 4a62cf88 Claude/festive archimedes phq f1 (#17)
+| * | 9aa446cb Fix vertex array handling and run loop mode processing (#15)
+| * | 1fda6172 Update Hypertel_release.yml
+| * | c2f94d90 Update Hypertel_release.yml
+| * | 7615f8fd Update Hypertel_release.yml
+| * | 95b48bd3 Fix Hypertel_release.yml
+| * | ba3358b5 Update and rename touchHLE_release.yml to Hypertel_release.yml
+| * | 0926cd3c Revert "Fix sideways screen when apps rotate GL at runtime (#14)"
+| * | bba321b8 Update classes.rs
+| * | 55387a1d Update _nib_archive_decoder.rs
+| * | de1e6797 Update ns_keyed_unarchiver.rs
+| * | 8d78efe1 Update ui_application.rs
+| * | 58afc157 Update ns_bundle.rs
+| * | 97479807 Fix sideways screen when apps rotate GL at runtime (#14)
+| * | 9852e139 ci: remove duplicate Hypertel release publish step (#13)
+| * | 7e32470f Fix prepare-release.sh for POSIX /bin/sh (dash) (#12)
+| * | 4ceb8ea2 Sync HyperHLE trunk: latest 10 commits (iOS 9-10, runtime APIs) (#11)
+| * | d1cc5782 Fix Android CI: Default for CFRunLoopSourceHostObject, arm64 dynarmic ABI (#10)
+| * |   e4da9e5a Merge branch 'HyperHLE:trunk' into t
+| |\ \  
+| * | | f3de93df a (#9)
+| * | | 2ab1e786 Update hypertel-should-release.sh
+| * | | d3adb3c0 Update touchHLE_release.yml
+| * | | 50f18d3b ci: publish Hypertel release every 5 commits with build artifacts (#8)
+| * | | a30d91e3 Update touchHLE_release.yml
+| * | | 5411ca36 Update Cargo.toml
+| * | | 4fff9186 Update mem.rs
+| * | | bab443cb Update host.rs
+| * | | a9b255f2 Implement Default for NSPipe and NSCache host objects (#7)
+| * | |   062f1a5f Merge branch 'HyperHLE:trunk' into t
+| |\ \ \  
+| * | | | 3dbb6cd1 Make quick options menu close button visible (#5)
+| * | | | f570bbf5 Derive Default for UIStoryboardHostObject (#4)
+| * | | | 420e83b8 Update touchHLE_release.yml
+| * | | |   490dcd5e Merge branch 'HyperHLE:trunk' into t
+| |\ \ \ \  
+| * | | | | 888872dd ci: use actions/checkout and default branches in release workflow (#3)
+| * | | | | ebe092c3 gles1_on_gl2: convert types in glGet*v queries instead of asserting (#2)
+| * | | | |   ebc70527 Merge pull request
+| |\ \ \ \ \  
+| | * | | | | 509d705b Add AGENTS.md with Cloud Agent development instructions
+* | | | | | | 926c6a2f icon_unofficial.png

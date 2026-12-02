@@ -1611,6 +1611,33 @@ fn NSStringFromRange(env: &mut Environment, range: NSRange) -> id {
     ns_string::from_rust_string(env, string)
 }
 
+fn NSRangeFromString(env: &mut Environment, string: id) -> NSRange {
+    if string == crate::objc::nil {
+        return NSRange {
+            location: 0,
+            length: 0,
+        };
+    }
+
+    let string = ns_string::to_rust_string(env, string);
+    let s = string.trim();
+
+    let parse = || -> Option<NSRange> {
+        let inner = s.strip_prefix('{')?.strip_suffix('}')?;
+        let (location, length) = inner.split_once(',')?;
+
+        let location = location.trim().parse::<NSUInteger>().ok()?;
+        let length = length.trim().parse::<NSUInteger>().ok()?;
+
+        Some(NSRange { location, length })
+    };
+
+    parse().unwrap_or(NSRange {
+        location: 0,
+        length: 0,
+    })
+}
+
 pub type NSComparisonResult = NSInteger;
 
 pub const NSOrderedAscending: NSComparisonResult = -1;
@@ -1672,6 +1699,7 @@ fn hash_helper<T: std::hash::Hash>(hashable: &T) -> NSUInteger {
 
 const FUNCTIONS: FunctionExports = &[
     export_c_func!(NSStringFromRange(_)),
+    export_c_func!(NSRangeFromString(_)),
     export_c_func!(NSGetSizeAndAlignment(_, _, _)),
     export_c_func!(CFStringGetCharactersPtr(_)),
 ];

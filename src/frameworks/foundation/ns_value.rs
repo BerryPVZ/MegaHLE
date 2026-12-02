@@ -235,6 +235,20 @@ pub const CLASSES: ClassExports = objc_classes! {
     }
 }
 
+
+// BTC_NSValue_objCType_fix
+- (ConstPtr<u8>)objCType {
+    let enc: &'static [u8] = match env.objc.borrow::<NSValueHostObject>(this) {
+        // iPhone OS here is 32-bit, so CGFloat is float.
+        NSValueHostObject::CGPoint(_) => b"{CGPoint=ff}",
+        NSValueHostObject::CGSize(_) => b"{CGSize=ff}",
+        NSValueHostObject::CGRect(_) => b"{CGRect={CGPoint=ff}{CGSize=ff}}",
+        NSValueHostObject::NSRange(_) => b"{_NSRange=II}",
+        NSValueHostObject::CATransform3D(_) => b"{CATransform3D=ffffffffffffffff}",
+    };
+    env.mem.alloc_and_write_cstr(enc).cast_const()
+}
+
 - (id)description {
     let s = match env.objc.borrow::<NSValueHostObject>(this) {
         NSValueHostObject::CGPoint(p) => {
@@ -355,6 +369,36 @@ pub const CLASSES: ClassExports = objc_classes! {
                 other
             );
             crate::frameworks::core_animation::ca_transform3d::CATransform3DIdentity
+        }
+    }
+}
+
+
+// BTC_NSValue_getValue_fix
+- (())getValue:(MutVoidPtr)buffer {
+    if buffer.is_null() {
+        return;
+    }
+
+    match env.objc.borrow::<NSValueHostObject>(this) {
+        NSValueHostObject::CGPoint(v) => {
+            env.mem.write(buffer.cast::<CGPoint>(), *v);
+        }
+        NSValueHostObject::CGSize(v) => {
+            env.mem.write(buffer.cast::<CGSize>(), *v);
+        }
+        NSValueHostObject::CGRect(v) => {
+            env.mem.write(buffer.cast::<CGRect>(), *v);
+        }
+        NSValueHostObject::NSRange(v) => {
+            let range = NSRange {
+                location: v.location,
+                length: v.length,
+            };
+            env.mem.write(buffer.cast::<NSRange>(), range);
+        }
+        NSValueHostObject::CATransform3D(v) => {
+            env.mem.write(buffer.cast::<CATransform3D>(), *v);
         }
     }
 }
@@ -601,6 +645,24 @@ pub const CLASSES: ClassExports = objc_classes! {
         }
     }
     this
+}
+
+
+// BTC_NSValue_objCType_fix
+- (ConstPtr<u8>)objCType {
+    let enc: &'static [u8] = match env.objc.borrow::<NSNumberHostObject>(this) {
+        NSNumberHostObject::Bool(_) => b"c",
+        NSNumberHostObject::Char(_) => b"c",
+        NSNumberHostObject::Short(_) => b"s",
+        NSNumberHostObject::UnsignedShort(_) => b"S",
+        NSNumberHostObject::Int(_) => b"i",
+        NSNumberHostObject::UnsignedInt(_) => b"I",
+        NSNumberHostObject::LongLong(_) => b"q",
+        NSNumberHostObject::UnsignedLongLong(_) => b"Q",
+        NSNumberHostObject::Float(_) => b"f",
+        NSNumberHostObject::Double(_) => b"d",
+    };
+    env.mem.alloc_and_write_cstr(enc).cast_const()
 }
 
 - (())getValue:(MutVoidPtr)buffer {

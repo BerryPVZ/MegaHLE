@@ -48,7 +48,7 @@ com.ea.mysterymania.inc: --landscape-left
 com.atodab.actane: --landscape-left --button-to-touch=A,430,300 --button-to-touch=B,30,300 --button-to-touch=X,15,15 --button-to-touch=Start,470,15
 
 # Wolfenstein 3D
-com.idsoftware.wolf3d: --landscape-right
+com.idsoftware.wolf3d: 
 
 # Spore Origins
 com.ea.spore.naj.efigsj: --landscape-left --y-tilt-offset=35
@@ -69,14 +69,14 @@ com.idsoftware.Doom2rpg: --landscape-left --stabilize-virtual-cursor=0.1,10 --bu
 com.activision.thps2: --landscape-left --button-to-touch=DPadLeft,30,235 --button-to-touch=DPadUp,85,180 --button-to-touch=DPadRight,135,235 --button-to-touch=DPadDown,85,285 --button-to-touch=Start,240,30 --button-to-touch=A,395,280 --button-to-touch=B,445,230 --button-to-touch=X,345,230 --button-to-touch=Y,395,185
 
 # Head2Head
-com.darxun: --landscape-right --y-tilt-offset=24
+com.darxun:  --y-tilt-offset=24
 
 # Jackpot Casino
-com.chillingo.jackpotcasino: --landscape-right
+com.chillingo.jackpotcasino: 
 
 # MotoRacing GP
 # A = wheelie, B = restore
-com.darxun.motoracinggp: --landscape-right --button-to-touch=A,25,295 --button-to-touch=B,115,295
+com.darxun.motoracinggp:  --button-to-touch=A,25,295 --button-to-touch=B,115,295
 
 # Warrior Nation Blade
 # Left/Right = Walk, A = Attack, B = Defend, X = Magic, Y = Secondary Attack, LeftShoulder = Special, Start = Pause
@@ -91,7 +91,7 @@ jp.co.capcom.res4: --landscape-left --stabilize-virtual-cursor=0.1,10 --button-t
 com.gameloft.Earthworm: --landscape-left --dpad-to-touch=30,194,80,84 --button-to-touch=A,442,284 --button-to-touch=X,378,248 --button-to-touch=B,442,212 --button-to-touch=Start,448,32 --force-composition
 
 # TV Show King
-com.gameloft.TVSK: --landscape-right
+com.gameloft.TVSK: 
 
 # CSI: Miami
 com.gameloft.csimiami: --landscape-left
@@ -120,7 +120,7 @@ com.gameloft.SplinterCell: --force-composition
 
 # Iron Man
 # A = Fire, X = Dodge (on Level Tutorial 1), B = Dodge (on other levels), Start = Pause
-com.paramount.IronMan: --landscape-right --button-to-touch=A,450,160 --button-to-touch=X,40,255 --button-to-touch=B,40,164 --button-to-touch=Start,60,20
+com.paramount.IronMan:  --button-to-touch=A,450,160 --button-to-touch=X,40,255 --button-to-touch=B,40,164 --button-to-touch=Start,60,20
 
 # Prince of Persia: Warrior Within
 # Notice that for directional buttons to work, first you need to go to Options > Controls and choose Virtual Pad
@@ -280,4 +280,8 @@ com.StarByte.NEX: --landscape-left --force-composition
 
 # Minion Jump / SheepEscape
 # Real layout is iPad landscape, not iPhone portrait/480x320.
-com.apprisetec9.minionjump: --device-family=ipad --landscape-right --fullscreen --force-composition
+com.apprisetec9.minionjump:   --force-composition
+com.dynamicdust.HappyGoat-Lite: --device-family=iphone --force-composition
+com.popcap.ios.chs.PvZGreatWall: --device-family=iphone   --force-composition --preferred-languages=zh-Hant,zh-Hans,zh,en --zero-stack-after-guest-to-host-call=8192
+com.popcap.ios.chs.PvZiPad:    --force-composition --preferred-languages=zh-Hans,zh-Hant,zh,en
+hu.BV.BTC-Olympic:  --force-composition

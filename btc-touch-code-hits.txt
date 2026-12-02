@@ -1,0 +1,206 @@
+src/frameworks/uikit/ui_touch.rs:311:            log!("BTC TOUCH ROTATE 640: mode={} ({}, {}) -> ({}, {})", mode, old_x, old_y, x, y);
+src/frameworks/uikit/ui_touch.rs:333:        log!("BTC TOUCH REMAP: ({}, {}) -> ({}, {})", old_x, old_y, x, y);
+src/frameworks/uikit/ui_touch.rs:335:        log!("BTC TOUCH REMAP: already game coords ({}, {})", x, y);
+src/frameworks/uikit/ui_touch.rs:350:            log!("BTC TOUCH CROP 640 FROM 1024: ({}, {}) -> ({}, {})", ox, oy, x, y);
+src/frameworks/uikit/ui_touch.rs:412:            log!("BTC TOUCH COORD SAVE: x={} y={}", x, y);
+src/frameworks/uikit/ui_touch.rs:645:            log!("BTC TOUCH DISPATCH: touchesBegan -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:717:            log!("BTC TOUCH DISPATCH: touchesMoved -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:895:            log!("BTC TOUCH DISPATCH: touchesEnded -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:901:                    std::env::var("MEGAHLE_BTC_TAP_ACTION"),
+src/frameworks/uikit/ui_touch.rs:902:                    std::env::var("MEGAHLE_BTC_ACTION_TARGET"),
+src/frameworks/uikit/ui_touch.rs:909:                            "BTC DIRECT ACTION TOUCHEND: calling {} on target=0x{:08x}",
+src/frameworks/uikit/ui_touch.rs:920:                        log!("BTC DIRECT ACTION TOUCHEND: bad target hex {}", target_hex);
+src/frameworks/uikit/ui_touch.rs:923:                    log!("BTC DIRECT ACTION TOUCHEND: missing MEGAHLE_BTC_TAP_ACTION or MEGAHLE_BTC_ACTION_TARGET");
+src/frameworks/uikit/ui_touch.rs:1009:                std::env::var("MEGAHLE_BTC_TAP_ACTION"),
+src/frameworks/uikit/ui_touch.rs:1010:                std::env::var("MEGAHLE_BTC_ACTION_TARGET"),
+src/frameworks/uikit/ui_touch.rs:1017:                        "BTC DIRECT ACTION: calling {} on remembered target=0x{:08x}",
+src/frameworks/uikit/ui_touch.rs:1030:                    log!("BTC DIRECT ACTION: bad MEGAHLE_BTC_ACTION_TARGET={}", target_hex);
+src/frameworks/uikit/ui_touch.rs:1035:        if let Ok(action_name) = std::env::var("MEGAHLE_BTC_TAP_ACTION") {
+src/frameworks/uikit/ui_touch.rs:1036:            if let Some(target_bits) = std::env::var("MEGAHLE_BTC_MAINSCREEN")
+src/frameworks/uikit/ui_touch.rs:1052:                    "BTC DIRECT ACTION TEST: target=0x{:08x} action={} responds={}",
+src/frameworks/uikit/ui_touch.rs:1064:                    log!("BTC DIRECT ACTION TEST: sent {}", action_name);
+src/frameworks/uikit/ui_touch.rs:1069:                log!("BTC DIRECT ACTION TEST: no MainScreen remembered yet");
+src/objc/messages.rs:221:        // MEGAHLE_BTC_AUTOSTART_FROM_MAINSCREEN_UPDATE
+src/objc/messages.rs:223:        && std::env::var("MEGAHLE_BTC_AUTOSTART_MAINSCREEN").is_ok()
+src/objc/messages.rs:1135:            let target = btc_env_id(&format!("MEGAHLE_BTC_ACTION_TARGET_{}", key));
+src/objc/messages.rs:1161:            if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_ACTION_TARGET") {
+src/objc/messages.rs:1177:                log!("BTC ANY TOUCHEND ACTION: missing MEGAHLE_BTC_ACTION_TARGET");
+src/objc/messages.rs:1212:                let target_opt = std::env::var("MEGAHLE_BTC_ACTION_TARGET")
+src/objc/messages.rs:1271:                                "BTC TOUCH REDISPATCH: {} UIWindow {:?} -> EAGLView {:?}",
+src/objc/messages.rs:1284:                log!("BTC TOUCH REDISPATCH: missing remembered EAGLView for {}", btc_sel_name);
+src/objc/messages.rs:1292:            if std::env::var("MEGAHLE_BTC_ACTION_TARGET").is_err() {
+src/objc/messages.rs:1293:                std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", ptr_s);
+src/objc/messages.rs:1303:            if std::env::var("MEGAHLE_BTC_ACTION_TARGET").is_err() {
+src/objc/messages.rs:1304:                std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", ptr_s);
+src/objc/messages.rs:1305:                log!("BTC REGION ACTION: default target = GameLayer {}", std::env::var("MEGAHLE_BTC_ACTION_TARGET").unwrap_or_default());
+src/objc/messages.rs:1332:                let target = btc_id_from_env(&format!("MEGAHLE_BTC_ACTION_TARGET_{}", key))
+src/objc/messages.rs:1384:                    if btc_call_remembered_action(env, "MENU", "menuButtonTapped:", &["MEGAHLE_BTC_GAMEMENU", "MEGAHLE_BTC_ACTION_TARGET"]) {
+src/objc/messages.rs:1391:                    if btc_call_remembered_action(env, "COOKIE", "cookieButtonTapped:", &["MEGAHLE_BTC_GAMEMENU", "MEGAHLE_BTC_ACTION_TARGET"]) {
+src/objc/messages.rs:1398:                    if btc_call_remembered_action(env, "GUMMY", "gummyButtonTapped:", &["MEGAHLE_BTC_GAMEMENU", "MEGAHLE_BTC_ACTION_TARGET"]) {
+src/objc/messages.rs:1429:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+src/objc/messages.rs:1457:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+src/objc/messages.rs:1469:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+src/objc/messages.rs:1484:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+src/objc/messages.rs:1811:    // MEGAHLE_BTC_FORWARD_NIL_KKINPUT_SAFE
+src/objc/messages.rs:1815:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_KKINPUT_SAFE").is_ok()
+src/objc/messages.rs:1817:        static BTC_REAL_KKINPUT_TOUCH: std::sync::atomic::AtomicU32 =
+src/objc/messages.rs:1823:            let old = BTC_REAL_KKINPUT_TOUCH.swap(recv_bits, std::sync::atomic::Ordering::Relaxed);
+src/objc/messages.rs:1825:                log!("BTC SAFE KKINPUT: remember KKInputTouch=0x{:08x}", recv_bits);
+src/objc/messages.rs:1830:            let ptr = BTC_REAL_KKINPUT_TOUCH.load(std::sync::atomic::Ordering::Relaxed);
+src/objc/messages.rs:1846:                log!("BTC SAFE KKINPUT: nil anyTouchBeganThisFrame -> {} via 0x{:08x} final={}", ret, ptr, final_ret);
+src/objc/messages.rs:1854:                log!("BTC SAFE KKINPUT: nil anyTouchEndedThisFrame -> {} via 0x{:08x}", ret, ptr);
+src/objc/messages.rs:1877:                    "BTC SAFE KKINPUT: nil isAnyTouchOnNode node=0x{:08x} phase={} -> {} via 0x{:08x} final={}",
+src/objc/messages.rs:1893:            log!("BTC TOUCH ACTIVE FALLBACK: touchesBegan -> active");
+src/objc/messages.rs:1898:            log!("BTC TOUCH ACTIVE FALLBACK: touchesMoved -> active");
+src/objc/messages.rs:1905:            log!("BTC TOUCH ACTIVE FALLBACK: {} -> inactive", btc_sel_name);
+src/objc/messages.rs:1911:                log!("BTC TOUCH ACTIVE FALLBACK: nil anyTouchBeganThisFrame -> true");
+src/objc/messages.rs:1927:                    "BTC TOUCH ACTIVE FALLBACK: nil isAnyTouchOnNode node={:?} phase={} -> false refresh-guard",
+src/objc/messages.rs:1939:                    "BTC TOUCH ACTIVE FALLBACK: nil isAnyTouchOnNode node={:?} phase={} -> true phase0-button",
+src/objc/messages.rs:1949:    // MEGAHLE_BTC_KKINPUT_LOCATION_TRACE
+src/objc/messages.rs:1951:        && std::env::var("MEGAHLE_BTC_KKINPUT_LOCATION_TRACE").is_ok()
+src/objc/messages.rs:1961:            "BTC KKINPUT TRACE: recv={:?} class={} sel={} r2=0x{:08x} r3=0x{:08x}",
+src/objc/messages.rs:2037:    // MEGAHLE_BTC_FORWARD_KKINPUT_ALL_TOUCH_PHASES
+src/objc/messages.rs:2039:        && std::env::var("MEGAHLE_BTC_FORWARD_KKINPUT_ALL_TOUCH_PHASES").is_ok()
+src/objc/messages.rs:2048:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2072:                        "BTC KKINPUT FORWARD ALL: {} -> {} kk={:?} touches={:?} event={:?}",
+src/objc/messages.rs:2087:    // MEGAHLE_BTC_FORWARD_KKINPUT_MOVED
+src/objc/messages.rs:2089:        && std::env::var("MEGAHLE_BTC_FORWARD_KKINPUT_MOVED").is_ok()
+src/objc/messages.rs:2093:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2107:                log!("BTC KKINPUT FORWARD MOVED: CCTouchDispatcher -> KKInputTouch {:?} touches={:?} event={:?}", kk, touches, event);
+src/objc/messages.rs:2118:    // MEGAHLE_BTC_DELAYED_SELECTBACKGROUND_AND_KKINPUT_FIX
+src/objc/messages.rs:2185:        std::env::set_var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ", format!("{:08x}", receiver.to_bits()));
+src/objc/messages.rs:2186:        log!("BTC KKINPUT: remembered KKInputTouch object {:?}", receiver);
+src/objc/messages.rs:2190:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_KKINPUT_OLD_DISABLED").is_ok() && env.cpu.regs()[0] == 0
+src/objc/messages.rs:2194:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2203:                    "BTC KKINPUT FORWARD: nil isAnyTouchOnNode node={:?} phase={} -> {}",
+src/objc/messages.rs:2215:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_KKINPUT_OLD_DISABLED").is_ok() && env.cpu.regs()[0] == 0
+src/objc/messages.rs:2219:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2225:                log!("BTC KKINPUT FORWARD: nil {} -> {}", btc_sel_name, ret);
+src/objc/messages.rs:2669:            // BTC_REMEMBER_MAINSCREEN
+src/objc/messages.rs:2670:            std::env::set_var("MEGAHLE_BTC_MAINSCREEN", format!("{}", receiver.to_bits()));
+src/objc/messages.rs:2671:            log!("BTC MAINSCREEN: remembered MainScreen {:?}", receiver);
+src/objc/messages.rs:2673:            // BTC_MAINSCREEN_CHILD_TRACE
+src/objc/messages.rs:2677:                    log!("BTC MAINSCREEN CHILD: {} child=nil", btc_sel_name);
+src/objc/messages.rs:2685:                        "BTC MAINSCREEN CHILD: {} child=0x{:08x} class={}",
+src/objc/messages.rs:2866:    // MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START disabled; active version is inside BTC INPUT TRACE.
+src/objc/messages.rs:2899:            // BTC_KKINPUT_POLL_TRACE
+src/objc/messages.rs:2949:            // BTC_MAINSCREEN_FACTORY_TRACE
+src/objc/messages.rs:3051:                log!("BTC TOUCH PULSE: armed by {} {}", pulse_class, pulse_sel);
+src/objc/messages.rs:3157:            // MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START_ACTIVE
+src/objc/messages.rs:3161:                && std::env::var("MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START").is_ok()
+src/objc/messages.rs:3167:                if std::env::var("MEGAHLE_BTC_MAINSCREEN_START_DONE").is_err()
+src/objc/messages.rs:3168:                    && std::env::var("MEGAHLE_BTC_MAINSCREEN_START_PENDING").is_err()
+src/objc/messages.rs:3172:                    std::env::set_var("MEGAHLE_BTC_MAINSCREEN_START_PENDING", "1");
+src/objc/messages.rs:3174:                        "BTC MAINSCREEN TOUCH START ACTIVE: armed by class={} sel={}",
+src/objc/messages.rs:3180:                if std::env::var("MEGAHLE_BTC_MAINSCREEN_START_PENDING").is_ok()
+src/objc/messages.rs:3181:                    && std::env::var("MEGAHLE_BTC_MAINSCREEN_START_DONE").is_err()
+src/objc/messages.rs:3185:                    let scene_num: i32 = std::env::var("MEGAHLE_BTC_MAINSCREEN_START_SCENE")
+src/objc/messages.rs:3190:                    std::env::remove_var("MEGAHLE_BTC_MAINSCREEN_START_PENDING");
+src/objc/messages.rs:3191:                    std::env::set_var("MEGAHLE_BTC_MAINSCREEN_START_DONE", "1");
+src/objc/messages.rs:3200:                    let scene_num: i32 = std::env::var("MEGAHLE_BTC_MAINSCREEN_START_SCENE")
+src/objc/messages.rs:3209:                        "BTC MAINSCREEN TOUCH START ACTIVE: calling REAL MainScreen {:?} setNewScene:{}",
+src/objc/messages.rs:3218:                    log!("BTC MAINSCREEN TOUCH START ACTIVE: consumed update after GameManager setNewScene");
+src/objc/messages.rs:221:        // MEGAHLE_BTC_AUTOSTART_FROM_MAINSCREEN_UPDATE
+src/objc/messages.rs:223:        && std::env::var("MEGAHLE_BTC_AUTOSTART_MAINSCREEN").is_ok()
+src/objc/messages.rs:1135:            let target = btc_env_id(&format!("MEGAHLE_BTC_ACTION_TARGET_{}", key));
+src/objc/messages.rs:1161:            if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_ACTION_TARGET") {
+src/objc/messages.rs:1177:                log!("BTC ANY TOUCHEND ACTION: missing MEGAHLE_BTC_ACTION_TARGET");
+src/objc/messages.rs:1212:                let target_opt = std::env::var("MEGAHLE_BTC_ACTION_TARGET")
+src/objc/messages.rs:1271:                                "BTC TOUCH REDISPATCH: {} UIWindow {:?} -> EAGLView {:?}",
+src/objc/messages.rs:1284:                log!("BTC TOUCH REDISPATCH: missing remembered EAGLView for {}", btc_sel_name);
+src/objc/messages.rs:1292:            if std::env::var("MEGAHLE_BTC_ACTION_TARGET").is_err() {
+src/objc/messages.rs:1293:                std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", ptr_s);
+src/objc/messages.rs:1303:            if std::env::var("MEGAHLE_BTC_ACTION_TARGET").is_err() {
+src/objc/messages.rs:1304:                std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", ptr_s);
+src/objc/messages.rs:1305:                log!("BTC REGION ACTION: default target = GameLayer {}", std::env::var("MEGAHLE_BTC_ACTION_TARGET").unwrap_or_default());
+src/objc/messages.rs:1332:                let target = btc_id_from_env(&format!("MEGAHLE_BTC_ACTION_TARGET_{}", key))
+src/objc/messages.rs:1384:                    if btc_call_remembered_action(env, "MENU", "menuButtonTapped:", &["MEGAHLE_BTC_GAMEMENU", "MEGAHLE_BTC_ACTION_TARGET"]) {
+src/objc/messages.rs:1391:                    if btc_call_remembered_action(env, "COOKIE", "cookieButtonTapped:", &["MEGAHLE_BTC_GAMEMENU", "MEGAHLE_BTC_ACTION_TARGET"]) {
+src/objc/messages.rs:1398:                    if btc_call_remembered_action(env, "GUMMY", "gummyButtonTapped:", &["MEGAHLE_BTC_GAMEMENU", "MEGAHLE_BTC_ACTION_TARGET"]) {
+src/objc/messages.rs:1429:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+src/objc/messages.rs:1457:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+src/objc/messages.rs:1469:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+src/objc/messages.rs:1484:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+src/objc/messages.rs:1811:    // MEGAHLE_BTC_FORWARD_NIL_KKINPUT_SAFE
+src/objc/messages.rs:1815:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_KKINPUT_SAFE").is_ok()
+src/objc/messages.rs:1817:        static BTC_REAL_KKINPUT_TOUCH: std::sync::atomic::AtomicU32 =
+src/objc/messages.rs:1823:            let old = BTC_REAL_KKINPUT_TOUCH.swap(recv_bits, std::sync::atomic::Ordering::Relaxed);
+src/objc/messages.rs:1825:                log!("BTC SAFE KKINPUT: remember KKInputTouch=0x{:08x}", recv_bits);
+src/objc/messages.rs:1830:            let ptr = BTC_REAL_KKINPUT_TOUCH.load(std::sync::atomic::Ordering::Relaxed);
+src/objc/messages.rs:1846:                log!("BTC SAFE KKINPUT: nil anyTouchBeganThisFrame -> {} via 0x{:08x} final={}", ret, ptr, final_ret);
+src/objc/messages.rs:1854:                log!("BTC SAFE KKINPUT: nil anyTouchEndedThisFrame -> {} via 0x{:08x}", ret, ptr);
+src/objc/messages.rs:1877:                    "BTC SAFE KKINPUT: nil isAnyTouchOnNode node=0x{:08x} phase={} -> {} via 0x{:08x} final={}",
+src/objc/messages.rs:1893:            log!("BTC TOUCH ACTIVE FALLBACK: touchesBegan -> active");
+src/objc/messages.rs:1898:            log!("BTC TOUCH ACTIVE FALLBACK: touchesMoved -> active");
+src/objc/messages.rs:1905:            log!("BTC TOUCH ACTIVE FALLBACK: {} -> inactive", btc_sel_name);
+src/objc/messages.rs:1911:                log!("BTC TOUCH ACTIVE FALLBACK: nil anyTouchBeganThisFrame -> true");
+src/objc/messages.rs:1927:                    "BTC TOUCH ACTIVE FALLBACK: nil isAnyTouchOnNode node={:?} phase={} -> false refresh-guard",
+src/objc/messages.rs:1939:                    "BTC TOUCH ACTIVE FALLBACK: nil isAnyTouchOnNode node={:?} phase={} -> true phase0-button",
+src/objc/messages.rs:1949:    // MEGAHLE_BTC_KKINPUT_LOCATION_TRACE
+src/objc/messages.rs:1951:        && std::env::var("MEGAHLE_BTC_KKINPUT_LOCATION_TRACE").is_ok()
+src/objc/messages.rs:1961:            "BTC KKINPUT TRACE: recv={:?} class={} sel={} r2=0x{:08x} r3=0x{:08x}",
+src/objc/messages.rs:2037:    // MEGAHLE_BTC_FORWARD_KKINPUT_ALL_TOUCH_PHASES
+src/objc/messages.rs:2039:        && std::env::var("MEGAHLE_BTC_FORWARD_KKINPUT_ALL_TOUCH_PHASES").is_ok()
+src/objc/messages.rs:2048:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2072:                        "BTC KKINPUT FORWARD ALL: {} -> {} kk={:?} touches={:?} event={:?}",
+src/objc/messages.rs:2087:    // MEGAHLE_BTC_FORWARD_KKINPUT_MOVED
+src/objc/messages.rs:2089:        && std::env::var("MEGAHLE_BTC_FORWARD_KKINPUT_MOVED").is_ok()
+src/objc/messages.rs:2093:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2107:                log!("BTC KKINPUT FORWARD MOVED: CCTouchDispatcher -> KKInputTouch {:?} touches={:?} event={:?}", kk, touches, event);
+src/objc/messages.rs:2118:    // MEGAHLE_BTC_DELAYED_SELECTBACKGROUND_AND_KKINPUT_FIX
+src/objc/messages.rs:2185:        std::env::set_var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ", format!("{:08x}", receiver.to_bits()));
+src/objc/messages.rs:2186:        log!("BTC KKINPUT: remembered KKInputTouch object {:?}", receiver);
+src/objc/messages.rs:2190:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_KKINPUT_OLD_DISABLED").is_ok() && env.cpu.regs()[0] == 0
+src/objc/messages.rs:2194:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2203:                    "BTC KKINPUT FORWARD: nil isAnyTouchOnNode node={:?} phase={} -> {}",
+src/objc/messages.rs:2215:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_KKINPUT_OLD_DISABLED").is_ok() && env.cpu.regs()[0] == 0
+src/objc/messages.rs:2219:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2225:                log!("BTC KKINPUT FORWARD: nil {} -> {}", btc_sel_name, ret);
+src/objc/messages.rs:2669:            // BTC_REMEMBER_MAINSCREEN
+src/objc/messages.rs:2670:            std::env::set_var("MEGAHLE_BTC_MAINSCREEN", format!("{}", receiver.to_bits()));
+src/objc/messages.rs:2671:            log!("BTC MAINSCREEN: remembered MainScreen {:?}", receiver);
+src/objc/messages.rs:2673:            // BTC_MAINSCREEN_CHILD_TRACE
+src/objc/messages.rs:2677:                    log!("BTC MAINSCREEN CHILD: {} child=nil", btc_sel_name);
+src/objc/messages.rs:2685:                        "BTC MAINSCREEN CHILD: {} child=0x{:08x} class={}",
+src/objc/messages.rs:2866:    // MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START disabled; active version is inside BTC INPUT TRACE.
+src/objc/messages.rs:2899:            // BTC_KKINPUT_POLL_TRACE
+src/objc/messages.rs:2949:            // BTC_MAINSCREEN_FACTORY_TRACE
+src/objc/messages.rs:3051:                log!("BTC TOUCH PULSE: armed by {} {}", pulse_class, pulse_sel);
+src/objc/messages.rs:3157:            // MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START_ACTIVE
+src/objc/messages.rs:3161:                && std::env::var("MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START").is_ok()
+src/objc/messages.rs:3167:                if std::env::var("MEGAHLE_BTC_MAINSCREEN_START_DONE").is_err()
+src/objc/messages.rs:3168:                    && std::env::var("MEGAHLE_BTC_MAINSCREEN_START_PENDING").is_err()
+src/objc/messages.rs:3172:                    std::env::set_var("MEGAHLE_BTC_MAINSCREEN_START_PENDING", "1");
+src/objc/messages.rs:3174:                        "BTC MAINSCREEN TOUCH START ACTIVE: armed by class={} sel={}",
+src/objc/messages.rs:3180:                if std::env::var("MEGAHLE_BTC_MAINSCREEN_START_PENDING").is_ok()
+src/objc/messages.rs:3181:                    && std::env::var("MEGAHLE_BTC_MAINSCREEN_START_DONE").is_err()
+src/objc/messages.rs:3185:                    let scene_num: i32 = std::env::var("MEGAHLE_BTC_MAINSCREEN_START_SCENE")
+src/objc/messages.rs:3190:                    std::env::remove_var("MEGAHLE_BTC_MAINSCREEN_START_PENDING");
+src/objc/messages.rs:3191:                    std::env::set_var("MEGAHLE_BTC_MAINSCREEN_START_DONE", "1");
+src/objc/messages.rs:3200:                    let scene_num: i32 = std::env::var("MEGAHLE_BTC_MAINSCREEN_START_SCENE")
+src/objc/messages.rs:3209:                        "BTC MAINSCREEN TOUCH START ACTIVE: calling REAL MainScreen {:?} setNewScene:{}",
+src/objc/messages.rs:3218:                    log!("BTC MAINSCREEN TOUCH START ACTIVE: consumed update after GameManager setNewScene");
+src/frameworks/foundation/ns_invocation.rs:506:            std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", format!("{:08x}", host.target.to_bits()));
+src/frameworks/foundation/ns_invocation.rs:519:                    format!("MEGAHLE_BTC_ACTION_TARGET_{}", action_key),
+src/frameworks/uikit/ui_touch.rs:311:            log!("BTC TOUCH ROTATE 640: mode={} ({}, {}) -> ({}, {})", mode, old_x, old_y, x, y);
+src/frameworks/uikit/ui_touch.rs:333:        log!("BTC TOUCH REMAP: ({}, {}) -> ({}, {})", old_x, old_y, x, y);
+src/frameworks/uikit/ui_touch.rs:335:        log!("BTC TOUCH REMAP: already game coords ({}, {})", x, y);
+src/frameworks/uikit/ui_touch.rs:350:            log!("BTC TOUCH CROP 640 FROM 1024: ({}, {}) -> ({}, {})", ox, oy, x, y);
+src/frameworks/uikit/ui_touch.rs:412:            log!("BTC TOUCH COORD SAVE: x={} y={}", x, y);
+src/frameworks/uikit/ui_touch.rs:645:            log!("BTC TOUCH DISPATCH: touchesBegan -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:717:            log!("BTC TOUCH DISPATCH: touchesMoved -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:895:            log!("BTC TOUCH DISPATCH: touchesEnded -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:901:                    std::env::var("MEGAHLE_BTC_TAP_ACTION"),
+src/frameworks/uikit/ui_touch.rs:902:                    std::env::var("MEGAHLE_BTC_ACTION_TARGET"),
+src/frameworks/uikit/ui_touch.rs:909:                            "BTC DIRECT ACTION TOUCHEND: calling {} on target=0x{:08x}",
+src/frameworks/uikit/ui_touch.rs:920:                        log!("BTC DIRECT ACTION TOUCHEND: bad target hex {}", target_hex);
+src/frameworks/uikit/ui_touch.rs:923:                    log!("BTC DIRECT ACTION TOUCHEND: missing MEGAHLE_BTC_TAP_ACTION or MEGAHLE_BTC_ACTION_TARGET");
+src/frameworks/uikit/ui_touch.rs:1009:                std::env::var("MEGAHLE_BTC_TAP_ACTION"),
+src/frameworks/uikit/ui_touch.rs:1010:                std::env::var("MEGAHLE_BTC_ACTION_TARGET"),
+src/frameworks/uikit/ui_touch.rs:1017:                        "BTC DIRECT ACTION: calling {} on remembered target=0x{:08x}",
+src/frameworks/uikit/ui_touch.rs:1030:                    log!("BTC DIRECT ACTION: bad MEGAHLE_BTC_ACTION_TARGET={}", target_hex);
+src/frameworks/uikit/ui_touch.rs:1035:        if let Ok(action_name) = std::env::var("MEGAHLE_BTC_TAP_ACTION") {
+src/frameworks/uikit/ui_touch.rs:1036:            if let Some(target_bits) = std::env::var("MEGAHLE_BTC_MAINSCREEN")
+src/frameworks/uikit/ui_touch.rs:1052:                    "BTC DIRECT ACTION TEST: target=0x{:08x} action={} responds={}",
+src/frameworks/uikit/ui_touch.rs:1064:                    log!("BTC DIRECT ACTION TEST: sent {}", action_name);
+src/frameworks/uikit/ui_touch.rs:1069:                log!("BTC DIRECT ACTION TEST: no MainScreen remembered yet");

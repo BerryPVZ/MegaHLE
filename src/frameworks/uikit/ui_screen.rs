@@ -6,6 +6,7 @@
 //! `UIScreen`.
 
 use crate::frameworks::core_graphics::{CGFloat, CGPoint, CGRect, CGSize};
+use crate::window::DeviceOrientation;
 use crate::objc::{id, msg, msg_class, nil, objc_classes, ClassExports, TrivialHostObject, SEL};
 
 #[derive(Default)]
@@ -50,7 +51,72 @@ pub const CLASSES: ClassExports = objc_classes! {
 // MARK: - Geometry
 
 - (CGRect)bounds {
-    let (width, height) = env.window().device_family().portrait_size();
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && std::env::var("MEGAHLE_BTC_FORCE_UISCREEN_LANDSCAPE_ONLY").is_ok()
+    {
+        // MEGAHLE_BTC_FORCE_UISCREEN_LANDSCAPE_ONLY
+        let rect = CGRect {
+            origin: crate::frameworks::core_graphics::CGPoint { x: 0.0, y: 0.0 },
+            size: crate::frameworks::core_graphics::CGSize {
+                width: std::env::var("MEGAHLE_BTC_UISCREEN_W").ok().and_then(|v| v.parse().ok()).unwrap_or(1024.0),
+                height: std::env::var("MEGAHLE_BTC_UISCREEN_H").ok().and_then(|v| v.parse().ok()).unwrap_or(768.0),
+            },
+        };
+        log!("BTC FORCE UISCREEN LANDSCAPE ONLY: bounds -> {:?}", rect);
+        return rect;
+    }
+
+    // BTC_FORCE_UISCREEN_LANDSCAPE_BOUNDS
+    // Break the Cookie Sports is a landscape-only Kobold2D/Cocos2D app.
+    // If UIScreen.bounds stays 320x480, UIWindow/EAGLView are created portrait,
+    // and Cocos builds a portrait projection even if GL viewport is forced later.
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+                && std::env::var("MEGAHLE_BTC_FORCE_UISCREEN_640x480").is_ok()
+            {
+        if std::env::var("MEGAHLE_BTC_FORCE_IPAD_LANDSCAPE_SURFACE").is_ok() {
+            // BTC_FORCE_UISCREEN_IPAD_LANDSCAPE
+            let rect = CGRect {
+                origin: crate::frameworks::core_graphics::CGPoint { x: 0.0, y: 0.0 },
+                size: crate::frameworks::core_graphics::CGSize {
+                width: std::env::var("MEGAHLE_BTC_UISCREEN_W").ok().and_then(|v| v.parse().ok()).unwrap_or(1024.0),
+                height: std::env::var("MEGAHLE_BTC_UISCREEN_H").ok().and_then(|v| v.parse().ok()).unwrap_or(768.0),
+            },
+            };
+            log!("BTC FORCE UISCREEN: bounds -> {:?}", rect);
+            return rect;
+        }
+
+        let rect = crate::frameworks::core_graphics::CGRect {
+            origin: crate::frameworks::core_graphics::CGPoint { x: 0.0, y: 0.0 },
+            size: crate::frameworks::core_graphics::CGSize { width: 640.0, height: 480.0 },
+        };
+        log!("BTC FORCE UISCREEN: bounds -> {:?}", rect);
+        return rect;
+    }
+
+    let (mut width, mut height) = env.window().device_family().portrait_size();
+
+// MegaHLE Buddy/Bear modern-landscape hack:
+// these apps are landscape games, but if UIScreen.bounds reports portrait,
+// their UIKit window can be 320x480 or 768x1024 while GL renders 480x320
+// or 1024x768, causing a black/portrait screen after loading.
+let megahle_buddy_bear_landscape =
+    !env.is_app_picker
+    && matches!(
+        env.bundle.bundle_identifier(),
+        "com.chillfleet.buddy"
+            | "com.playgendary.bear.adfree"
+            | "com.crustalli.ktbnmhd"
+    );
+
+if megahle_buddy_bear_landscape {
+    match env.window().current_rotation() {
+        DeviceOrientation::LandscapeLeft | DeviceOrientation::LandscapeRight => {
+            std::mem::swap(&mut width, &mut height);
+        }
+        _ => {}
+    }
+}
     CGRect {
         origin: CGPoint { x: 0.0, y: 0.0 },
         size: CGSize {
@@ -107,7 +173,29 @@ pub const CLASSES: ClassExports = objc_classes! {
 // MARK: - Display mode / overscan
 
 - (id)currentMode {
-    let (width, height) = env.window().device_family().portrait_size();
+    let (mut width, mut height) = env.window().device_family().portrait_size();
+
+// MegaHLE Buddy/Bear modern-landscape hack:
+// these apps are landscape games, but if UIScreen.bounds reports portrait,
+// their UIKit window can be 320x480 or 768x1024 while GL renders 480x320
+// or 1024x768, causing a black/portrait screen after loading.
+let megahle_buddy_bear_landscape =
+    !env.is_app_picker
+    && matches!(
+        env.bundle.bundle_identifier(),
+        "com.chillfleet.buddy"
+            | "com.playgendary.bear.adfree"
+            | "com.crustalli.ktbnmhd"
+    );
+
+if megahle_buddy_bear_landscape {
+    match env.window().current_rotation() {
+        DeviceOrientation::LandscapeLeft | DeviceOrientation::LandscapeRight => {
+            std::mem::swap(&mut width, &mut height);
+        }
+        _ => {}
+    }
+}
     let size = CGSize {
         width:  width  as CGFloat,
         height: height as CGFloat,

@@ -1,0 +1,45 @@
+   18  ./touchHLE "./touchHLE_apps/Break the Cookie Sports.ipa"   --device-family=ipad   --force-composition   2>&1 | tee btc-ultrahle-configlua-offset-fixed.log
+   19  grep -Ei "config.lua|Lua error|offset rewind|Retina|glViewport|presentRenderbuffer|MainScreen|Mainscreen.png|GameLayer|panic|ERROR"   btc-ultrahle-configlua-offset-fixed.log | head -240
+   21  cp src/libc/stdio.rs src/libc/stdio.rs.btc-ungetc-offset0-bak
+   49  git branch "btc-before-nsinvocation-port-$(date +%Y%m%d-%H%M%S)"
+   54  ./touchHLE "./touchHLE_apps/Break the Cookie Sports.ipa"   --device-family=ipad   --force-composition   2>&1 | tee btc-ultrahle-configlua-ungetc-fixed.log
+   55  grep -Ei "config.lua|Lua error|offset rewind|ungetc at offset 0|Retina|glViewport|presentRenderbuffer|MainScreen|Mainscreen.png|GameLayer|panic|ERROR"   btc-ultrahle-configlua-ungetc-fixed.log | head -260
+   98  ./touchHLE "./touchHLE_apps/Break the Cookie Sports.ipa"   --device-family=ipad   --force-composition   2>&1 | tee btc-ultrahle-configlua-final.log
+   99  grep -Ei "config.lua|Lua error|offset rewind|ungetc at offset 0|FirstSceneClassName|Retina|glViewport|presentRenderbuffer|MainScreen|Mainscreen.png|GameLayer|panic|ERROR"   btc-ultrahle-configlua-final.log | head -280
+  102  git branch "btc-before-megahle-visual-port-$(date +%Y%m%d-%H%M%S)"
+  109  unset $(env | awk -F= '/^MEGAHLE_BTC_/ {print $1}')
+  110  env MEGAHLE_BTC_PRESENT_TUNE=1 MEGAHLE_BTC_PRESENT_X=0 MEGAHLE_BTC_PRESENT_Y=0 MEGAHLE_BTC_PRESENT_W=1024 MEGAHLE_BTC_PRESENT_H=768 MEGAHLE_BTC_PRESENT_UV_ROT=cw ./touchHLE   "./touchHLE_apps/Break the Cookie Sports.ipa"   --device-family=ipad   --force-composition   2>&1 | tee btc-ultrahle-visual-cw.log
+  124  grep -Ei "NSInvocation|config.lua|Lua error|glViewport|Retina|Invalid pixel format|presentRenderbuffer|PRESENT FRAME TUNE|panic|ERROR"   btc-ultrahle-nsinvocation-visual.log | head -300
+  126  unset $(env | awk -F= '/^MEGAHLE_BTC_/ {print $1}')
+  127  env MEGAHLE_BTC_PRESENT_TUNE=1 MEGAHLE_BTC_PRESENT_X=0 MEGAHLE_BTC_PRESENT_Y=0 MEGAHLE_BTC_PRESENT_W=1024 MEGAHLE_BTC_PRESENT_H=768 MEGAHLE_BTC_PRESENT_UV_ROT=cw ./touchHLE   "./touchHLE_apps/Break the Cookie Sports.ipa"   --device-family=ipad   --force-composition   2>&1 | tee btc-ultrahle-nsinvocation-visual.log
+  129  git branch "btc-before-messages-test-port-$(date +%Y%m%d-%H%M%S)"
+  137  rg -n "BTC FORCE IPAD VIEW FRAME|setFrame|setBounds|EAGLView|UIView setFrame|CGRect\\(0,0,1024,768\\)|1024,768|768,1024"   ~/MegaHLE/src/objc/messages.rs   src/objc/messages.rs   | tee btc-view-frame-hits.txt
+  138  sed -n '1520,1625p' ~/MegaHLE/src/objc/messages.rs | tee megahle-btc-view-frame-block.txt
+  143  unset $(env | awk -F= '/^MEGAHLE_BTC_/ {print $1}')
+  144  env MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768=1 MEGAHLE_BTC_PRESENT_TUNE=1 MEGAHLE_BTC_PRESENT_X=0 MEGAHLE_BTC_PRESENT_Y=0 MEGAHLE_BTC_PRESENT_W=1024 MEGAHLE_BTC_PRESENT_H=768 MEGAHLE_BTC_PRESENT_UV_ROT=cw ./touchHLE   "./touchHLE_apps/Break the Cookie Sports.ipa"   --device-family=ipad   --force-composition   2>&1 | tee btc-ultrahle-viewframe-visual.log
+  145  grep -Ei "BTC FORCE IPAD VIEW FRAME|config.lua|Lua error|glViewport|Retina|Invalid pixel format|presentRenderbuffer|PRESENT FRAME TUNE|panic|ERROR"   btc-ultrahle-viewframe-visual.log | head -340
+  147  unset $(env | awk -F= '/^MEGAHLE_BTC_/ {print $1}')
+  148  env MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768=1 MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE=1 MEGAHLE_BTC_PRESENT_TUNE=1 MEGAHLE_BTC_PRESENT_X=0 MEGAHLE_BTC_PRESENT_Y=0 MEGAHLE_BTC_PRESENT_W=1024 MEGAHLE_BTC_PRESENT_H=768 MEGAHLE_BTC_PRESENT_UV_ROT=cw ./touchHLE   "./touchHLE_apps/Break the Cookie Sports.ipa"   --device-family=ipad   --force-composition   2>&1 | tee btc-ultrahle-viewframe-kkstartup.log
+  149  env MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768=1 MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE=1 MEGAHLE_BTC_PRESENT_TUNE=1 MEGAHLE_BTC_PRESENT_X=0 MEGAHLE_BTC_PRESENT_Y=0 MEGAHLE_BTC_PRESENT_W=1024 MEGAHLE_BTC_PRESENT_H=768 ./touchHLE   "./touchHLE_apps/Break the Cookie Sports.ipa"   --device-family=ipad   --force-composition   2>&1 | tee btc-ultrahle-viewframe-kkstartup-nouv.log
+  153  cp src/frameworks/foundation/ns_invocation.rs src/frameworks/foundation/ns_invocation.rs.btc-structargs-bak
+  351  unset $(env | awk -F= '/^MEGAHLE_BTC_/ {print $1}')
+  352  env MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768=1 MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE=1 MEGAHLE_BTC_PRESENT_TUNE=1 MEGAHLE_BTC_PRESENT_X=0 MEGAHLE_BTC_PRESENT_Y=0 MEGAHLE_BTC_PRESENT_W=1024 MEGAHLE_BTC_PRESENT_H=768 MEGAHLE_BTC_PRESENT_UV_ROT=cw ./touchHLE   "./touchHLE_apps/Break the Cookie Sports.ipa"   --device-family=ipad   --force-composition   2>&1 | tee btc-ultrahle-structargs.log
+  353  grep -Ei "0x44800000|tryToRunFirstScene|initializationComplete|alternateRootViewController|alternateView|MainScreen|GameLayer|CCScene|glDraw|glClear|presentRenderbuffer|NSInvocation invoked|panic|ERROR"   btc-ultrahle-structargs.log   | head -340
+  355  unset $(env | awk -F= '/^MEGAHLE_BTC_/ {print $1}')
+  356  env MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768=1 MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE=1 MEGAHLE_BTC_PRESENT_TUNE=1 MEGAHLE_BTC_PRESENT_X=0 MEGAHLE_BTC_PRESENT_Y=0 MEGAHLE_BTC_PRESENT_W=1024 MEGAHLE_BTC_PRESENT_H=768 MEGAHLE_BTC_PRESENT_UV_ROT=cw ./touchHLE   "./touchHLE_apps/Break the Cookie Sports.ipa"   --device-family=ipad   --force-composition   2>&1 | tee btc-ultrahle-structargs.log
+  357  grep -Ei "0x44800000|tryToRunFirstScene|initializationComplete|alternateRootViewController|alternateView|MainScreen|GameLayer|CCScene|glDraw|glClear|presentRenderbuffer|NSInvocation invoked|panic|ERROR"   btc-ultrahle-structargs.log   | head -340
+  359  cp src/frameworks/foundation/ns_invocation.rs src/frameworks/foundation/ns_invocation.rs.btc-debug-bak
+  368          && std::env::var("MEGAHLE_BTC_NSINVOCATION_DEBUG").is_ok()
+  393          && std::env::var("MEGAHLE_BTC_NSINVOCATION_DEBUG").is_ok()
+  431  git branch "btc-cleanup-before-strip-$(date +%Y%m%d-%H%M%S)"
+  432  git checkout -b btc-cleanup-minimal
+  433  rg -n "MEGAHLE_BTC|BTC |Break the Cookie|hu\.BV\.BTC|0x44800000|FORCE_|AUTOSTART|KKTOUCH|TOUCH REDISPATCH|VISUAL SCALE|PVRTC|WINDOWFRAME|IPAD VIEW FRAME|NSInvocation|config\.lua"   src touchHLE_default_options.txt android/app/src/main/assets/touchHLE_default_options.txt   | tee btc-hack-map.txt
+  434  cut -d: -f1 btc-hack-map.txt | sort -u | tee btc-hack-files.txt
+  435  cat btc-hack-files.txt
+  437  find src -type f \(   -name "*.bak*" -o   -name "*.btc_*" -o   -name "*.btc-*" \) -print | tee btc-backup-files-to-delete.txt
+  439  xargs -r rm -v < btc-backup-files-to-delete.txt
+  442  unset $(env | awk -F= '/^MEGAHLE_BTC_/ {print $1}')
+  443  env MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768=1 MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE=1 MEGAHLE_BTC_PRESENT_TUNE=1 MEGAHLE_BTC_PRESENT_X=0 MEGAHLE_BTC_PRESENT_Y=0 MEGAHLE_BTC_PRESENT_W=1024 MEGAHLE_BTC_PRESENT_H=768 MEGAHLE_BTC_PRESENT_UV_ROT=cw ./touchHLE   "./touchHLE_apps/Break the Cookie Sports.ipa"   --device-family=ipad   --force-composition   2>&1 | tee btc-megahle-minimal-env.log
+  444  env MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768=1 MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE=1 MEGAHLE_BTC_PRESENT_TUNE=1 MEGAHLE_BTC_PRESENT_X=0 MEGAHLE_BTC_PRESENT_Y=0 MEGAHLE_BTC_PRESENT_W=1024 MEGAHLE_BTC_PRESENT_H=768 MEGAHLE_BTC_PRESENT_UV_ROT=cw ./touchHLE   "./touchHLE_apps/Break the Cookie Sports.ipa"   --device-family=ipad   --force-composition   2>&1 | tee btc-megahle-minimal-env.log
+  445  grep -Ei "config.lua|Lua error|BTC FORCE|BTC KKStartup|PRESENT|glViewport|Retina|Invalid pixel format|0x44800000|tryToRunFirstScene|MainScreen|GameLayer|glDraw|presentRenderbuffer|panic|ERROR"   btc-megahle-minimal-env.log | head -360
+  446  history | grep -E "MEGAHLE_BTC|Break the Cookie|btc-" | tail -250 | tee ~/MegaHLE/btc-shell-history.txt

@@ -645,6 +645,26 @@ pub(super) fn UIApplicationMain(
                     );
                 }
             }
+            let is_happy_goat_delegate_fix = env
+                .bundle
+                .executable_path()
+                .as_str()
+                .contains("HappyGoatLite.app");
+
+            if is_happy_goat_delegate_fix {
+                let app_delegate_class = env
+                    .objc
+                    .try_get_known_class("AppDelegate", &mut env.mem)
+                    .unwrap_or(nil);
+
+                if app_delegate_class != nil {
+                    log!("MegaHLE Happy Goat: forcing UIApplication delegate class AppDelegate");
+                    delegate_class = app_delegate_class;
+                } else {
+                    log!("MegaHLE Happy Goat: AppDelegate class was not found");
+                }
+            }
+
             if delegate_class != nil {
                 let delegate: id = msg![env; delegate_class new];
                 let _: () = msg![env; ui_application setDelegate:delegate];
@@ -716,19 +736,94 @@ pub(super) fn UIApplicationMain(
     {
         let pool: id = msg_class![env; NSAutoreleasePool new];
         let delegate: id = msg![env; ui_application delegate];
-        if env.objc.object_has_method_named(
+
+        let has_new_launch = env.objc.object_has_method_named(
             &env.mem,
             delegate,
             "application:didFinishLaunchingWithOptions:",
-        ) {
+        );
+        let has_old_launch =
+            env.objc
+                .object_has_method_named(&env.mem, delegate, "applicationDidFinishLaunching:");
+
+        let is_happy_goat = env
+            .bundle
+            .executable_path()
+            .as_str()
+            .contains("HappyGoatLite.app");
+
+        log!(
+            "MegaHLE launch callback debug: delegate={:?} happy_goat={} new={} old={}",
+            delegate,
+            is_happy_goat,
+            has_new_launch,
+            has_old_launch
+        );
+
+        if is_happy_goat && has_old_launch {
+            log!("MegaHLE Happy Goat: preferring old applicationDidFinishLaunching:");
+            () = msg![env; delegate applicationDidFinishLaunching:ui_application];
+        } else if has_new_launch {
             let empty_dict: id = msg_class![env; NSDictionary dictionary];
             () = msg![env; delegate application:ui_application didFinishLaunchingWithOptions:empty_dict];
-        } else if env.objc.object_has_method_named(
-            &env.mem,
-            delegate,
-            "applicationDidFinishLaunching:",
-        ) {
+        } else if has_old_launch {
             () = msg![env; delegate applicationDidFinishLaunching:ui_application];
+        }
+
+        let is_happy_goat_manual_koza_boot = env
+            .bundle
+            .executable_path()
+            .as_str()
+            .contains("HappyGoatLite.app");
+
+        if is_happy_goat_manual_koza_boot {
+            let koza_class = env
+                .objc
+                .try_get_known_class("KozaViewController", &mut env.mem)
+                .unwrap_or(nil);
+
+            if koza_class != nil {
+                log!("MegaHLE Happy Goat: manually booting KozaViewController");
+
+                let koza_vc: id = msg![env; koza_class new];
+                let koza_view: id = msg![env; koza_vc view];
+
+                log!(
+                    "MegaHLE Happy Goat: KozaViewController={:?} view={:?}",
+                    koza_vc,
+                    koza_view
+                );
+
+                let screen: id = msg_class![env; UIScreen mainScreen];
+                let bounds: CGRect = msg![env; screen bounds];
+
+                let window: id = msg_class![env; UIWindow alloc];
+                let window: id = msg![env; window initWithFrame:bounds];
+
+                if koza_view != nil {
+                    let koza_frame: CGRect = msg![env; koza_view frame];
+                    if koza_frame.size.width == 0.0 || koza_frame.size.height == 0.0 {
+                        log!(
+                            "MegaHLE Happy Goat: Koza view had bad frame {:?}; setting to {:?}",
+                            koza_frame,
+                            bounds
+                        );
+                        () = msg![env; koza_view setFrame:bounds];
+                    }
+
+                    () = msg![env; window addSubview:koza_view];
+                }
+
+                let _: () = msg![env; window makeKeyAndVisible];
+
+                let delegate: id = msg![env; ui_application delegate];
+                if delegate != nil {
+                    let window_key: id = get_static_str(env, "window");
+                    let _: () = msg![env; delegate setValue:window forKey:window_key];
+                }
+            } else {
+                log!("MegaHLE Happy Goat: KozaViewController class not found");
+            }
         }
 
         let center: id = msg_class![env; NSNotificationCenter defaultCenter];

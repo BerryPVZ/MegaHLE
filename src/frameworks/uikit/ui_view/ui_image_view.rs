@@ -96,10 +96,39 @@ pub const CLASSES: ClassExports = objc_classes! {
 }
 
 - (())setImage:(id)new_image { // UIImage*
+    log!(
+        "MegaHLE Happy Goat UIImageView setImage view={:?} image={:?}",
+        this,
+        new_image
+    );
+
     let host_obj = env.objc.borrow_mut::<UIImageViewHostObject>(this);
     let old_image = std::mem::replace(&mut host_obj.image, new_image);
     retain(env, new_image);
     release(env, old_image);
+
+    if new_image != nil {
+        let current_frame: CGRect = msg![env; this frame];
+
+        if current_frame.size.width == 0.0 || current_frame.size.height == 0.0 {
+            let image_size: CGSize = msg![env; new_image size];
+
+            if image_size.width != 0.0 && image_size.height != 0.0 {
+                let fixed_frame = CGRect {
+                    origin: current_frame.origin,
+                    size: image_size,
+                };
+
+                log!(
+                    "MegaHLE UIImageView: expanding zero-sized image view {:?} to {:?}",
+                    this,
+                    fixed_frame
+                );
+
+                () = msg![env; this setFrame:fixed_frame];
+            }
+        }
+    }
 
     let layer: id = msg![env; this layer];
     let cg_image: CGImageRef = msg![env; new_image CGImage];
@@ -164,6 +193,19 @@ pub const CLASSES: ClassExports = objc_classes! {
 }
 
 - (())setAnimationImages:(id)images { // NSArray<UIImage *>*
+    let count_dbg: NSUInteger = if images != nil {
+        msg![env; images count]
+    } else {
+        0
+    };
+
+    log!(
+        "MegaHLE Happy Goat UIImageView setAnimationImages view={:?} images={:?} count={}",
+        this,
+        images,
+        count_dbg
+    );
+
     let host_obj = env.objc.borrow_mut::<UIImageViewHostObject>(this);
     let old_images = std::mem::replace(&mut host_obj.animation_images, images);
     retain(env, images);
@@ -204,6 +246,11 @@ pub const CLASSES: ClassExports = objc_classes! {
 }
 
 - (())startAnimating {
+    log!(
+        "MegaHLE Happy Goat UIImageView startAnimating view={:?}",
+        this
+    );
+
     env.objc.borrow_mut::<UIImageViewHostObject>(this).is_animating = true;
     // На реальном iOS здесь создается и добавляется слой анимации.
     // Пока мы просто сохраняем стейт для гостевого приложения.

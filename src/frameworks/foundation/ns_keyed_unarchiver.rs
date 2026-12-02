@@ -319,6 +319,23 @@ pub const CLASSES: ClassExports = objc_classes! {
     CGRectFromString(env, string)
 }
 
+
+
+// MegaHLE Buddyman compatibility:
+// Some iOS 6-era games call finishDecoding after unarchiving.
+// It is a void finalization call; treating it as a no-op is better than
+// doesNotRecognizeSelector returning nil into guest code.
+- (())finishDecoding {
+    log_dbg!("[NSKeyedUnarchiver finishDecoding] ignored");
+}
+
+
+
+// REAL_BUDDY_FIX finishDecoding
+- (())finishDecoding {
+    log_dbg!("[NSKeyedUnarchiver finishDecoding] ignored");
+}
+
 @end
 
 };

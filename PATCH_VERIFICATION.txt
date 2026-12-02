@@ -1,0 +1,6 @@
+=== bad-string check ===
+=== good-string check ===
+src/audio.rs:308:                    "audio: lazy REAL CAF open: {} compressed bytes, hint {} decoded PCM bytes, {} Hz, {} ch",
+src/audio.rs:623:                        "audio: lazy CAF decode on first read: {} compressed bytes",
+src/audio/caf_decoder.rs:164:        "caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream ({} packets, {} bytes, {} Hz, {} ch), decoding via Symphonia",
+src/audio/caf_decoder.rs:174:                "caf_decoder: decoded Mpeg4Aac CAF ADTS to {} bytes PCM ({} Hz, {} ch)",

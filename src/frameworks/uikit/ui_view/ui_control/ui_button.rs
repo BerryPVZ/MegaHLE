@@ -618,6 +618,13 @@ pub const CLASSES: ClassExports = objc_classes! {
         .copied().unwrap_or(nil)
 }
 - (())setImage:(id)image forState:(UIControlState)state {
+    log!(
+        "MegaHLE Happy Goat UIButton setImage button={:?} image={:?} state={}",
+        this,
+        image,
+        state
+    );
+
     retain(env, image);
     let old = env.objc.borrow_mut::<UIButtonHostObject>(this)
         .images_for_states.insert(state, image);
@@ -636,6 +643,13 @@ pub const CLASSES: ClassExports = objc_classes! {
         .copied().unwrap_or(nil)
 }
 - (())setBackgroundImage:(id)image forState:(UIControlState)state {
+    log!(
+        "MegaHLE Happy Goat UIButton setBackgroundImage button={:?} image={:?} state={}",
+        this,
+        image,
+        state
+    );
+
     retain(env, image);
     let old = env.objc.borrow_mut::<UIButtonHostObject>(this)
         .background_images_for_states.insert(state, image);

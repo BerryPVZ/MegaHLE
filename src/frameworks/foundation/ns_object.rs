@@ -137,6 +137,15 @@ pub const CLASSES: ClassExports = objc_classes! {
 }
 
 + (id)instanceMethodSignatureForSelector:(SEL)selector {
+    // BTC_REAL_METHOD_SIGNATURES
+    // Prefer the actual Objective-C type encoding from the app binary.
+    if let Some(types_ptr) = env.objc.class_get_method_signature(this, selector).copied() {
+        let types_mut = MutVoidPtr::from_bits(types_ptr.to_bits());
+        let sig: id = msg_class![env; NSMethodSignature signatureWithObjCTypes:types_mut];
+        return sig;
+    }
+
+    // Fallback: preserve old behavior for classes without guest type metadata.
     let sig: id = msg_class![env; NSMethodSignature signatureWithObjCTypes:(MutVoidPtr::null())];
     let sel_str = selector.as_str(&env.mem);
     let explicit_args = sel_str.chars().filter(|&c| c == ':').count() as NSUInteger;
@@ -275,6 +284,29 @@ pub const CLASSES: ClassExports = objc_classes! {
     }
 
     let key_string = to_rust_string(env, key);
+    let megahle_interesting_kvc_set = matches!(
+        key_string.as_ref(),
+        "window"
+            | "_window"
+            | "viewController"
+            | "_viewController"
+            | "rootViewController"
+            | "_rootViewController"
+            | "animatorViewController"
+            | "_animatorViewController"
+            | "view"
+            | "_view"
+    );
+
+    if megahle_interesting_kvc_set {
+        log!(
+            "MegaHLE Happy Goat KVC set {:?}.{} = {:?}",
+            this,
+            key_string,
+            value
+        );
+    }
+
     if key_string.is_empty() || !key_string.is_ascii() {
         log!("Warning: setValue:forKey: key {:?} is empty or non-ASCII — calling setValue:forUndefinedKey:", key_string);
         let sel = env
@@ -441,6 +473,16 @@ pub const CLASSES: ClassExports = objc_classes! {
 }
 
 - (id)methodSignatureForSelector:(SEL)selector {
+    // BTC_REAL_METHOD_SIGNATURES
+    // Prefer the actual Objective-C type encoding from the app binary.
+    let class: Class = msg![env; this class];
+    if let Some(types_ptr) = env.objc.class_get_method_signature(class, selector).copied() {
+        let types_mut = MutVoidPtr::from_bits(types_ptr.to_bits());
+        let sig: id = msg_class![env; NSMethodSignature signatureWithObjCTypes:types_mut];
+        return sig;
+    }
+
+    // Fallback: preserve old behavior for classes without guest type metadata.
     let sig: id = msg_class![env; NSMethodSignature signatureWithObjCTypes:(MutVoidPtr::null())];
     let sel_str = selector.as_str(&env.mem);
     let explicit_args = sel_str.chars().filter(|&c| c == ':').count() as NSUInteger;
@@ -678,6 +720,28 @@ pub const CLASSES: ClassExports = objc_classes! {
 
 - (id)valueForKey:(id)key {
     let key_str = super::ns_string::to_rust_string(env, key);
+    let megahle_interesting_kvc_get = matches!(
+        key_str.as_ref(),
+        "window"
+            | "_window"
+            | "viewController"
+            | "_viewController"
+            | "rootViewController"
+            | "_rootViewController"
+            | "animatorViewController"
+            | "_animatorViewController"
+            | "view"
+            | "_view"
+    );
+
+    if megahle_interesting_kvc_get {
+        log!(
+            "MegaHLE Happy Goat KVC get {:?}.{}",
+            this,
+            key_str
+        );
+    }
+
     if key_str.is_empty() { return nil; }
 
     let camel_case_key_string = format!(
@@ -718,6 +782,14 @@ pub const CLASSES: ClassExports = objc_classes! {
                     .or_else(|| env.objc.object_lookup_ivar(&env.mem, this, &format!("is{camel_case_key_string}")))
                 {
                     let val: id = env.mem.read(ivar_ptr.cast());
+                    if megahle_interesting_kvc_get {
+                        log!(
+                            "MegaHLE Happy Goat KVC get ivar {:?}.{} -> {:?}",
+                            this,
+                            key_str,
+                            val
+                        );
+                    }
                     return val;
                 }
             }
@@ -730,6 +802,14 @@ pub const CLASSES: ClassExports = objc_classes! {
         for entry in DYNAMIC_KVC_STORAGE.iter() {
             if entry.0 == target_bits && entry.1 == key_str {
                 let val: id = std::mem::transmute(entry.2);
+                if megahle_interesting_kvc_get {
+                    log!(
+                        "MegaHLE Happy Goat KVC get dynamic {:?}.{} -> {:?}",
+                        this,
+                        key_str,
+                        val
+                    );
+                }
                 return val;
             }
         }

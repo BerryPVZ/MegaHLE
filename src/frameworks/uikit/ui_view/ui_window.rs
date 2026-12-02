@@ -14,7 +14,7 @@ use crate::dyld::{ConstantExports, HostConstant};
 use crate::frameworks::core_graphics::cg_affine_transform::{
     CGAffineTransform, CGAffineTransformIdentity,
 };
-use crate::frameworks::core_graphics::{CGPoint, CGRect};
+use crate::frameworks::core_graphics::{CGPoint, CGRect, CGSize};
 use crate::frameworks::foundation::ns_string;
 use crate::frameworks::uikit::ui_application::{
     UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight,
@@ -46,6 +46,39 @@ pub struct State {
     pub root_view_controllers: HashMap<id, id>,
 }
 
+
+fn megahle_buddy_bear_landscape_window_frame(
+    env: &mut crate::Environment,
+    mut frame: CGRect,
+) -> CGRect {
+    if env.is_app_picker {
+        return frame;
+    }
+
+    if !matches!(
+        env.bundle.bundle_identifier(),
+        "com.chillfleet.buddy" | "com.playgendary.bear.adfree" | "com.crustalli.ktbnmhd"
+    ) {
+        return frame;
+    }
+
+    let (mut width, mut height) = env.window().device_family().portrait_size();
+
+    match env.window().current_rotation() {
+        crate::window::DeviceOrientation::LandscapeLeft
+        | crate::window::DeviceOrientation::LandscapeRight => {
+            std::mem::swap(&mut width, &mut height);
+            frame.origin.x = 0.0;
+            frame.origin.y = 0.0;
+            frame.size.width = width as f32;
+            frame.size.height = height as f32;
+        }
+        _ => {}
+    }
+
+    frame
+}
+
 pub const CLASSES: ClassExports = objc_classes! {
 
 (env, this, _cmd);
@@ -54,7 +87,27 @@ pub const CLASSES: ClassExports = objc_classes! {
 
 // TODO: more?
 
-- (id)initWithFrame:(CGRect)frame {
+- (id)initWithFrame:(CGRect)frame { let frame = megahle_buddy_bear_landscape_window_frame(env, frame);
+    let mut frame = frame;
+
+    // Some apps, notably Happy Goat Lite, create UIWindow with a zero CGRect.
+    // Real UIKit gives the main app window a usable screen-sized frame.
+    // Do NOT call env.bundle here: the app picker has no loaded app bundle yet.
+    if frame.size.width == 0.0 && frame.size.height == 0.0 {
+        let (width, height) = env.window().device_family().portrait_size();
+        frame = CGRect {
+            origin: CGPoint { x: 0.0, y: 0.0 },
+            size: CGSize {
+                width: width as f32,
+                height: height as f32,
+            },
+        };
+        log!(
+            "MegaHLE: UIWindow zero frame -> device portrait frame {:?}",
+            frame
+        );
+    }
+
     let this = msg_super![env; this initWithFrame:frame];
     // Undocumented: windows seem to be hidden by default on iOS, unlike views.
     // Super call to bypass the overriden setter on this class, which would post
@@ -71,6 +124,47 @@ pub const CLASSES: ClassExports = objc_classes! {
 
     this
 }
+
+    - (())setRootViewController:(id)view_controller {
+        log!(
+            "MegaHLE: UIWindow setRootViewController window={:?} vc={:?}",
+            this,
+            view_controller
+        );
+
+        if view_controller == nil {
+            return;
+        }
+
+        let view: id = msg![env; view_controller view];
+
+        log!(
+            "MegaHLE: UIWindow rootViewController view={:?}",
+            view
+        );
+
+        if view == nil {
+            return;
+        }
+
+        let window_frame: CGRect = msg![env; this frame];
+        let view_frame: CGRect = msg![env; view frame];
+
+        if view_frame.size.width == 0.0 && view_frame.size.height == 0.0 {
+            log!(
+                "MegaHLE: root VC view had zero frame; setting to window frame {:?}",
+                window_frame
+            );
+            () = msg![env; view setFrame:window_frame];
+        }
+
+        () = msg![env; this addSubview:view];
+    }
+
+    - (id)rootViewController {
+        nil
+    }
+
 
 // NSCoding implementation
 - (id)initWithCoder:(id)coder {
@@ -313,6 +407,25 @@ pub const CLASSES: ClassExports = objc_classes! {
 }
 
 - (())addSubview:(id)view {
+
+        if view != nil {
+            let window_frame: CGRect = msg![env; this frame];
+            let view_frame: CGRect = msg![env; view frame];
+
+            if window_frame.size.width != 0.0
+                && window_frame.size.height != 0.0
+                && view_frame.size.width == 0.0
+                && view_frame.size.height == 0.0
+            {
+                log!(
+                    "MegaHLE: UIWindow addSubview zero-frame child {:?}; setting to window frame {:?}",
+                    view,
+                    window_frame
+                );
+                () = msg![env; view setFrame:window_frame];
+            }
+        }
+
     log_dbg!("[(UIWindow*){:?} addSubview:{:?}] => ()", this, view);
 
     if view == nil || env.objc.borrow::<UIViewHostObject>(view).view_controller == nil {

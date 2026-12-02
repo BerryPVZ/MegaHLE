@@ -79,6 +79,23 @@ pub const CLASSES: ClassExports = objc_classes! {
     let path: id = msg![env; bundle pathForResource:name ofType:nil];
     let name_str = ns_string::to_rust_string(env, name).to_string();
 
+    log!(
+        "MegaHLE Happy Goat UIImage imageNamed {:?} path={:?}",
+        name_str,
+        path
+    );
+
+    // Kick the Buddy / modern UIKit compat:
+    // Missing LaunchImage assets should return nil, not a dummy UIImage.
+    // Returning a dummy image can leave Buddy stuck on a black startup frame.
+    if name_str.starts_with("LaunchImage") && path == nil {
+        log!(
+            "MegaHLE Buddy compat: missing LaunchImage {:?} -> nil",
+            name_str
+        );
+        return nil;
+    }
+
     if State::get(env).cached_images.len() > CACHE_SIZE {
         let cache = std::mem::take(&mut State::get_mut(env).cached_images);
         for (_, img) in cache {
@@ -103,13 +120,23 @@ pub const CLASSES: ClassExports = objc_classes! {
 
         State::get_mut(env).cached_images.insert(name_str.clone(), final_img);
     }
-    *State::get(env).cached_images.get(&name_str).unwrap()
+    let result = *State::get(env).cached_images.get(&name_str).unwrap();
+    log!(
+        "MegaHLE Happy Goat UIImage imageNamed return {:?} -> {:?}",
+        name_str,
+        result
+    );
+    result
 }
 
 + (id)imageWithContentsOfFile:(id)path { // NSString*
     let new: id = msg![env; this alloc];
     let new: id = msg![env; new initWithContentsOfFile:path];
-    autorelease(env, new)
+    if new != nil {
+        autorelease(env, new)
+    } else {
+        nil
+    }
 }
 
 + (id)imageWithData:(id)data { // NSData*
@@ -159,15 +186,51 @@ pub const CLASSES: ClassExports = objc_classes! {
 
 - (id)initWithContentsOfFile:(id)path { // NSString*
     if path == nil {
+        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+            // MEGAHLE_BTC_NULL_IMAGE_PATH_RETURNS_NIL
+            log!("BTC UIImage initWithContentsOfFile:nil -> nil");
+            return nil;
+        }
+
         env.objc.borrow_mut::<UIImageHostObject>(this).cg_image = get_dummy_cg_image(env);
         return this;
     }
+
     let path_str = ns_string::to_rust_string(env, path);
+
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && path_str.contains("(null)")
+    {
+        // MEGAHLE_BTC_NULL_IMAGE_PATH_RETURNS_NIL
+        log!("BTC UIImage rejecting bogus path {:?} -> nil", path_str);
+        return nil;
+    }
+
+    log!(
+        "MegaHLE Happy Goat UIImage initWithContentsOfFile {:?}",
+        path_str
+    );
+
     let Ok(bytes) = env.fs.read(GuestPath::new(&path_str)) else {
+        log!(
+            "MegaHLE Happy Goat UIImage failed to read {:?}; using dummy",
+            path_str
+        );
         env.objc.borrow_mut::<UIImageHostObject>(this).cg_image = get_dummy_cg_image(env);
         return this;
     };
+
+    log!(
+        "MegaHLE Happy Goat UIImage read {:?} bytes={}",
+        path_str,
+        bytes.len()
+    );
+
     let Ok(image) = Image::from_bytes(&bytes) else {
+        log!(
+            "MegaHLE Happy Goat UIImage failed to decode {:?}; using dummy",
+            path_str
+        );
         env.objc.borrow_mut::<UIImageHostObject>(this).cg_image = get_dummy_cg_image(env);
         return this;
     };

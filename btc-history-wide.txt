@@ -1,0 +1,500 @@
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:208:src/objc/messages.rs:731:                let cookie_scale = std::env::var("MEGAHLE_BTC_COOKIE_SCALE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:210:src/objc/messages.rs:752:                let min_x = std::env::var("MEGAHLE_BTC_COOKIE_MIN_X")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:211:src/objc/messages.rs:756:                let max_x = std::env::var("MEGAHLE_BTC_COOKIE_MAX_X")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:212:src/objc/messages.rs:760:                let min_y = std::env::var("MEGAHLE_BTC_COOKIE_MIN_Y")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:213:src/objc/messages.rs:764:                let max_y = std::env::var("MEGAHLE_BTC_COOKIE_MAX_Y")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:214:src/objc/messages.rs:778:                if std::env::var("MEGAHLE_BTC_NATIVE_VISUAL_LOG").is_ok() && (x != nx || y != ny) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:216:src/objc/messages.rs:793:    // MEGAHLE_BTC_FAST_NATIVE_TARGET
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:219:src/objc/messages.rs:797:        && std::env::var("MEGAHLE_BTC_FAST_NATIVE_TARGET").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:220:src/objc/messages.rs:803:            std::env::set_var("MEGAHLE_BTC_FAST_EXPECT_BG", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:221:src/objc/messages.rs:809:            && std::env::var("MEGAHLE_BTC_FAST_EXPECT_BG").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:222:src/objc/messages.rs:811:            std::env::remove_var("MEGAHLE_BTC_FAST_EXPECT_BG");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:223:src/objc/messages.rs:812:            std::env::set_var("MEGAHLE_BTC_FAST_BG_SPRITE", format!("{}", receiver.to_bits()));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:225:src/objc/messages.rs:816:        let bg_bits = std::env::var("MEGAHLE_BTC_FAST_BG_SPRITE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:226:src/objc/messages.rs:826:                let sx = std::env::var("MEGAHLE_BTC_FAST_BG_SCALE_X")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:228:src/objc/messages.rs:835:                let sy = std::env::var("MEGAHLE_BTC_FAST_BG_SCALE_Y")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:230:src/objc/messages.rs:844:                let x = std::env::var("MEGAHLE_BTC_FAST_BG_X")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:231:src/objc/messages.rs:848:                let y = std::env::var("MEGAHLE_BTC_FAST_BG_Y")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:232:src/objc/messages.rs:869:                let dy = std::env::var("MEGAHLE_BTC_FAST_UI_Y_OFFSET")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:233:src/objc/messages.rs:877:                let key = format!("MEGAHLE_BTC_FAST_UI_SCALED_{}", addr);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:234:src/objc/messages.rs:889:                    let sc = std::env::var("MEGAHLE_BTC_FAST_UI_SCALE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:236:src/objc/messages.rs:909:            let mut map: Vec<String> = std::env::var("MEGAHLE_BTC_FAST_RAGDOLL_MAP")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:237:src/objc/messages.rs:920:                std::env::set_var("MEGAHLE_BTC_FAST_RAGDOLL_MAP", map.join(","));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:238:src/objc/messages.rs:930:                let rot = std::env::var(format!("MEGAHLE_BTC_FAST_ROT{}", idx))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:239:src/objc/messages.rs:954:                    let x = std::env::var(format!("MEGAHLE_BTC_FAST_X{}", idx))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:240:src/objc/messages.rs:959:                    let y = std::env::var(format!("MEGAHLE_BTC_FAST_Y{}", idx))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:241:src/objc/messages.rs:967:                    let key = format!("MEGAHLE_BTC_FAST_RAGDOLL_SCALED_{}", addr);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:242:src/objc/messages.rs:978:                        let sc = std::env::var("MEGAHLE_BTC_FAST_COOKIE_SCALE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:244:src/objc/messages.rs:994:    // MEGAHLE_BTC_FORCE_GAMEMANAGER_BACKGROUND_GETTER
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:246:src/objc/messages.rs:996:        && std::env::var("MEGAHLE_BTC_FORCE_GAMEMANAGER_BG").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:247:src/objc/messages.rs:1000:        let forced = std::env::var("MEGAHLE_BTC_BACKGROUND_STATE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:249:src/objc/messages.rs:1008:    // MEGAHLE_BTC_INSERT_BG_BEFORE_GAMEMENU
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:251:src/objc/messages.rs:1010:        && std::env::var("MEGAHLE_BTC_INSERT_BG_BEFORE_MENU").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:252:src/objc/messages.rs:1015:        && std::env::var("MEGAHLE_BTC_PREMENU_BG_DONE").is_err()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:253:src/objc/messages.rs:1017:        std::env::set_var("MEGAHLE_BTC_PREMENU_BG_DONE", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:254:src/objc/messages.rs:1026:        let file_name = std::env::var("MEGAHLE_BTC_BACKGROUND")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:255:src/objc/messages.rs:1028:        let x: f32 = std::env::var("MEGAHLE_BTC_BG_X").ok().and_then(|v| v.parse().ok()).unwrap_or(320.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:256:src/objc/messages.rs:1029:        let y: f32 = std::env::var("MEGAHLE_BTC_BG_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(240.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:257:src/objc/messages.rs:1030:        let scale: f32 = std::env::var("MEGAHLE_BTC_BG_SCALE").ok().and_then(|v| v.parse().ok()).unwrap_or(0.625);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:258:src/objc/messages.rs:1031:        let bg_z: i32 = std::env::var("MEGAHLE_BTC_BG_Z").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:260:src/objc/messages.rs:1065:    // MEGAHLE_BTC_FORCE_SETGRAVITY_ARG
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:262:src/objc/messages.rs:1067:        && std::env::var("MEGAHLE_BTC_FORCE_BOX2D_GRAVITY").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:263:src/objc/messages.rs:1070:        let gx: f32 = std::env::var("MEGAHLE_BTC_GRAVITY_X")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:264:src/objc/messages.rs:1074:        let gy: f32 = std::env::var("MEGAHLE_BTC_GRAVITY_Y")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:266:src/objc/messages.rs:1084:    // MEGAHLE_BTC_CALL_SELECTBACKGROUND_BEFORE_GAMELAYER
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:268:src/objc/messages.rs:1086:        && std::env::var("MEGAHLE_BTC_FORCE_SELECT_BACKGROUND").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:269:src/objc/messages.rs:1089:        && std::env::var("MEGAHLE_BTC_SELECT_BACKGROUND_DONE").is_err()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:270:src/objc/messages.rs:1091:        std::env::set_var("MEGAHLE_BTC_SELECT_BACKGROUND_DONE", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:271:src/objc/messages.rs:1104:        let bg_index: i32 = std::env::var("MEGAHLE_BTC_SELECT_BACKGROUND_INDEX")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:273:src/objc/messages.rs:1119:    // MEGAHLE_BTC_ANY_TOUCHEND_ACTION_KEY
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:276:src/objc/messages.rs:1126:        if let Ok(key) = std::env::var("MEGAHLE_BTC_ANY_TOUCHEND_ACTION_KEY") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:277:src/objc/messages.rs:1134:            let selector_name = std::env::var(format!("MEGAHLE_BTC_ACTION_SELECTOR_{}", key)).ok();
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:278:src/objc/messages.rs:1135:            let target = btc_env_id(&format!("MEGAHLE_BTC_ACTION_TARGET_{}", key));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:279:src/objc/messages.rs:1136:            let sender = btc_env_id(&format!("MEGAHLE_BTC_ACTION_SENDER_{}", key)).unwrap_or(nil);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:282:src/objc/messages.rs:1154:    // MEGAHLE_BTC_ANY_TOUCHEND_ACTION_TEST
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:285:src/objc/messages.rs:1160:        if let Ok(action) = std::env::var("MEGAHLE_BTC_ANY_TOUCHEND_ACTION") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:286:src/objc/messages.rs:1161:            if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_ACTION_TARGET") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:288:src/objc/messages.rs:1177:                log!("BTC ANY TOUCHEND ACTION: missing MEGAHLE_BTC_ACTION_TARGET");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:289:src/objc/messages.rs:1182:    // MEGAHLE_BTC_REGION_ACTIONS_AND_COOKIE_HIT
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:291:src/objc/messages.rs:1191:            let x = std::env::var("MEGAHLE_BTC_LAST_TOUCH_X").ok()?.parse::<f32>().ok()?;
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:292:src/objc/messages.rs:1192:            let y = std::env::var("MEGAHLE_BTC_LAST_TOUCH_Y").ok()?.parse::<f32>().ok()?;
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:293:src/objc/messages.rs:1205:        if std::env::var("MEGAHLE_BTC_REGION_ACTIONS_OLD_DISABLED").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:295:src/objc/messages.rs:1212:                let target_opt = std::env::var("MEGAHLE_BTC_ACTION_TARGET")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:296:src/objc/messages.rs:1219:                if btc_in_box(x, y, "MEGAHLE_BTC_MENU_BOX", (555.0, 380.0, 640.0, 480.0)) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:298:src/objc/messages.rs:1227:                if btc_in_box(x, y, "MEGAHLE_BTC_GUMMY_BOX", (470.0, 70.0, 590.0, 190.0)) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:299:src/objc/messages.rs:1228:                    std::env::set_var("MEGAHLE_BTC_GUMMY_SKIN_ACTIVE", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:302:src/objc/messages.rs:1242:        // MEGAHLE_BTC_FORCE_TOUCHES_TO_EAGLVIEW
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:304:src/objc/messages.rs:1250:                std::env::set_var("MEGAHLE_BTC_EAGLVIEW", ptr_s.trim_start_matches("0x"));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:305:src/objc/messages.rs:1253:            if std::env::var("MEGAHLE_BTC_FORCE_TOUCHES_TO_EAGLVIEW").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:306:src/objc/messages.rs:1262:                if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_EAGLVIEW") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:310:src/objc/messages.rs:1291:            std::env::set_var("MEGAHLE_BTC_GAMEMENU", ptr_s.clone());
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:311:src/objc/messages.rs:1292:            if std::env::var("MEGAHLE_BTC_ACTION_TARGET").is_err() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:312:src/objc/messages.rs:1293:                std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", ptr_s);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:313:src/objc/messages.rs:1297:        // MEGAHLE_BTC_REGION_ACTIONS_V2
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:314:src/objc/messages.rs:1302:            std::env::set_var("MEGAHLE_BTC_GAMELAYER", ptr_s.clone());
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:315:src/objc/messages.rs:1303:            if std::env::var("MEGAHLE_BTC_ACTION_TARGET").is_err() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:316:src/objc/messages.rs:1304:                std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", ptr_s);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:317:src/objc/messages.rs:1305:                log!("BTC REGION ACTION: default target = GameLayer {}", std::env::var("MEGAHLE_BTC_ACTION_TARGET").unwrap_or_default());
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:318:src/objc/messages.rs:1316:        // MEGAHLE_BTC_MJ_FORCE_BUTTONS
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:320:src/objc/messages.rs:1319:        if std::env::var("MEGAHLE_BTC_MJ_FORCE_BUTTONS").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:321:src/objc/messages.rs:1329:                let selector_name = std::env::var(format!("MEGAHLE_BTC_ACTION_SELECTOR_{}", key))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:322:src/objc/messages.rs:1332:                let target = btc_id_from_env(&format!("MEGAHLE_BTC_ACTION_TARGET_{}", key))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:323:src/objc/messages.rs:1342:                let sender = btc_id_from_env(&format!("MEGAHLE_BTC_ACTION_SENDER_{}", key))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:327:src/objc/messages.rs:1375:                    btc_in_box(x, y, "MEGAHLE_BTC_MENU_BOX", (690.0, 430.0, 880.0, 560.0)),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:328:src/objc/messages.rs:1376:                    btc_in_box(x, y, "MEGAHLE_BTC_COOKIE_BUTTON_BOX", (360.0, 410.0, 515.0, 560.0)),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:329:src/objc/messages.rs:1377:                    btc_in_box(x, y, "MEGAHLE_BTC_GUMMY_BOX", (500.0, 410.0, 675.0, 560.0)),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:330:src/objc/messages.rs:1378:                    btc_in_box(x, y, "MEGAHLE_BTC_REFRESH_BOX", (0.0, 0.0, 160.0, 170.0))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:331:src/objc/messages.rs:1379:                        || btc_in_box(x, y, "MEGAHLE_BTC_REFRESH_BOX_ALT", (0.0, 590.0, 190.0, 768.0))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:332:src/objc/messages.rs:1383:                if btc_in_box(x, y, "MEGAHLE_BTC_MENU_BOX", (690.0, 430.0, 880.0, 560.0)) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:333:src/objc/messages.rs:1384:                    if btc_call_remembered_action(env, "MENU", "menuButtonTapped:", &["MEGAHLE_BTC_GAMEMENU", "MEGAHLE_BTC_ACTION_TARGET"]) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:334:src/objc/messages.rs:1390:                if btc_in_box(x, y, "MEGAHLE_BTC_COOKIE_BUTTON_BOX", (360.0, 410.0, 515.0, 560.0)) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:335:src/objc/messages.rs:1391:                    if btc_call_remembered_action(env, "COOKIE", "cookieButtonTapped:", &["MEGAHLE_BTC_GAMEMENU", "MEGAHLE_BTC_ACTION_TARGET"]) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:336:src/objc/messages.rs:1397:                if btc_in_box(x, y, "MEGAHLE_BTC_GUMMY_BOX", (500.0, 410.0, 675.0, 560.0)) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:337:src/objc/messages.rs:1398:                    if btc_call_remembered_action(env, "GUMMY", "gummyButtonTapped:", &["MEGAHLE_BTC_GAMEMENU", "MEGAHLE_BTC_ACTION_TARGET"]) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:338:src/objc/messages.rs:1405:                    btc_in_box(x, y, "MEGAHLE_BTC_REFRESH_BOX", (0.0, 0.0, 160.0, 170.0))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:339:src/objc/messages.rs:1406:                    || btc_in_box(x, y, "MEGAHLE_BTC_REFRESH_BOX_ALT", (0.0, 590.0, 190.0, 768.0));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:340:src/objc/messages.rs:1408:                if refresh_hit && std::env::var("MEGAHLE_BTC_MJ_FORCE_REFRESH").is_ok() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:341:src/objc/messages.rs:1409:                    if let Some(gl) = btc_id_from_env("MEGAHLE_BTC_GAMELAYER") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:343:src/objc/messages.rs:1422:        if std::env::var("MEGAHLE_BTC_REGION_ACTIONS").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:344:src/objc/messages.rs:1427:                if btc_in_box(x, y, "MEGAHLE_BTC_MENU_BOX", (220.0, 330.0, 240.0, 360.0)) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:345:src/objc/messages.rs:1428:                    if let Some(menu) = btc_id_from_env("MEGAHLE_BTC_GAMEMENU")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:346:src/objc/messages.rs:1429:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:351:src/objc/messages.rs:1452:                    btc_in_box(x, y, "MEGAHLE_BTC_REFRESH_BOX", (0.0, 0.0, 130.0, 150.0))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:352:src/objc/messages.rs:1453:                    || btc_in_box(x, y, "MEGAHLE_BTC_REFRESH_BOX_ALT", (0.0, 330.0, 130.0, 480.0));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:353:src/objc/messages.rs:1456:                    if let Some(gl) = btc_id_from_env("MEGAHLE_BTC_GAMELAYER")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:354:src/objc/messages.rs:1457:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:357:src/objc/messages.rs:1467:                if btc_in_box(x, y, "MEGAHLE_BTC_COOKIE_BUTTON_BOX", (380.0, 430.0, 500.0, 540.0)) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:358:src/objc/messages.rs:1468:                    if let Some(menu) = btc_id_from_env("MEGAHLE_BTC_GAMEMENU")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:359:src/objc/messages.rs:1469:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:362:src/objc/messages.rs:1482:                if btc_in_box(x, y, "MEGAHLE_BTC_GUMMY_BOX", (245.0, 330.0, 270.0, 360.0)) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:363:src/objc/messages.rs:1483:                    if let Some(menu) = btc_id_from_env("MEGAHLE_BTC_GAMEMENU")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:364:src/objc/messages.rs:1484:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:367:src/objc/messages.rs:1501:        if std::env::var("MEGAHLE_BTC_COOKIE_HIT_FALLBACK").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:368:src/objc/messages.rs:1508:                    if btc_in_box(x, y, "MEGAHLE_BTC_COOKIE_BOX", (70.0, 30.0, 330.0, 230.0)) {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:370:src/objc/messages.rs:1521:    // MEGAHLE_BTC_FORCE_CCMENU_ITEMFORTOUCH_MENU
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:373:src/objc/messages.rs:1526:        && std::env::var("MEGAHLE_BTC_FORCE_CCMENU_ITEMFORTOUCH_MENU").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:374:src/objc/messages.rs:1530:        if let Ok(sender_s) = std::env::var("MEGAHLE_BTC_ACTION_SENDER_MENU") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:376:src/objc/messages.rs:1541:    // MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:379:src/objc/messages.rs:1545:        && std::env::var("MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:381:src/objc/messages.rs:1569:    // MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:384:src/objc/messages.rs:1575:        && std::env::var("MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:389:src/objc/messages.rs:1603:    // MEGAHLE_BTC_VISUAL_SCALE_FIX
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:392:src/objc/messages.rs:1607:        && std::env::var("MEGAHLE_BTC_VISUAL_SCALE_FIX").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:393:src/objc/messages.rs:1611:            let sx = std::env::var("MEGAHLE_BTC_GAMELAYER_SCALE_X")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:394:src/objc/messages.rs:1615:            let sy = std::env::var("MEGAHLE_BTC_GAMELAYER_SCALE_Y")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:396:src/objc/messages.rs:1627:            let s = std::env::var("MEGAHLE_BTC_MENU_SCALE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:398:src/objc/messages.rs:1640:            let s = std::env::var("MEGAHLE_BTC_MENUITEM_SCALE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:400:src/objc/messages.rs:1656:            let s = std::env::var("MEGAHLE_BTC_COOKIE_SCALE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:403:src/objc/messages.rs:1700:    // MEGAHLE_BTC_KKTOUCH_LATCH
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:405:src/objc/messages.rs:1704:        && std::env::var("MEGAHLE_BTC_KKTOUCH_LATCH").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:412:src/objc/messages.rs:1787:                std::env::var("MEGAHLE_BTC_KKTOUCH_PHASE3_DRAG_NODE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:414:src/objc/messages.rs:1811:    // MEGAHLE_BTC_FORWARD_NIL_KKINPUT_SAFE
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:417:src/objc/messages.rs:1815:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_KKINPUT_SAFE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:419:src/objc/messages.rs:1836:                if !final_ret && std::env::var("MEGAHLE_BTC_TOUCH_PULSE").is_ok() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:420:src/objc/messages.rs:1837:                    let frames = std::env::var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:421:src/objc/messages.rs:1843:                        std::env::set_var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES", format!("{}", frames - 1));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:424:src/objc/messages.rs:1865:                if !final_ret && std::env::var("MEGAHLE_BTC_TOUCH_PULSE").is_ok() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:425:src/objc/messages.rs:1866:                    let frames = std::env::var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:427:src/objc/messages.rs:1886:    // MEGAHLE_BTC_TOUCH_ACTIVE_FALLBACK
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:429:src/objc/messages.rs:1888:        && std::env::var("MEGAHLE_BTC_TOUCH_ACTIVE_FALLBACK").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:430:src/objc/messages.rs:1891:            std::env::set_var("MEGAHLE_BTC_TOUCH_ACTIVE", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:431:src/objc/messages.rs:1892:            std::env::set_var("MEGAHLE_BTC_TOUCH_BEGAN", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:433:src/objc/messages.rs:1897:            std::env::set_var("MEGAHLE_BTC_TOUCH_ACTIVE", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:435:src/objc/messages.rs:1904:            std::env::set_var("MEGAHLE_BTC_TOUCH_ACTIVE", "0");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:437:src/objc/messages.rs:1909:            if std::env::var("MEGAHLE_BTC_TOUCH_BEGAN").ok().as_deref() == Some("1") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:438:src/objc/messages.rs:1910:                std::env::set_var("MEGAHLE_BTC_TOUCH_BEGAN", "0");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:440:src/objc/messages.rs:1919:            let active = std::env::var("MEGAHLE_BTC_TOUCH_ACTIVE").ok().as_deref() == Some("1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:443:src/objc/messages.rs:1937:            if active && phase == 0 && std::env::var("MEGAHLE_BTC_FORCE_PHASE0_BUTTON_HITS").is_ok() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:445:src/objc/messages.rs:1949:    // MEGAHLE_BTC_KKINPUT_LOCATION_TRACE
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:447:src/objc/messages.rs:1951:        && std::env::var("MEGAHLE_BTC_KKINPUT_LOCATION_TRACE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:449:src/objc/messages.rs:1971:    // MEGAHLE_BTC_FORWARD_DISPATCHER_TO_SHAREDINPUT_TOUCH
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:452:src/objc/messages.rs:1975:        && std::env::var("MEGAHLE_BTC_FORWARD_DISPATCHER_TO_SHAREDINPUT_TOUCH").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:455:src/objc/messages.rs:2037:    // MEGAHLE_BTC_FORWARD_KKINPUT_ALL_TOUCH_PHASES
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:457:src/objc/messages.rs:2039:        && std::env::var("MEGAHLE_BTC_FORWARD_KKINPUT_ALL_TOUCH_PHASES").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:458:src/objc/messages.rs:2048:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:460:src/objc/messages.rs:2087:    // MEGAHLE_BTC_FORWARD_KKINPUT_MOVED
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:462:src/objc/messages.rs:2089:        && std::env::var("MEGAHLE_BTC_FORWARD_KKINPUT_MOVED").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:463:src/objc/messages.rs:2093:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:465:src/objc/messages.rs:2118:    // MEGAHLE_BTC_DELAYED_SELECTBACKGROUND_AND_KKINPUT_FIX
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:466:src/objc/messages.rs:2121:    // MEGAHLE_BTC_FORWARD_NIL_SHAREDINPUT
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:469:src/objc/messages.rs:2125:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_SHAREDINPUT").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:474:src/objc/messages.rs:2185:        std::env::set_var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ", format!("{:08x}", receiver.to_bits()));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:477:src/objc/messages.rs:2190:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_KKINPUT_OLD_DISABLED").is_ok() && env.cpu.regs()[0] == 0
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:478:src/objc/messages.rs:2194:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:481:src/objc/messages.rs:2215:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_KKINPUT_OLD_DISABLED").is_ok() && env.cpu.regs()[0] == 0
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:482:src/objc/messages.rs:2219:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:485:src/objc/messages.rs:2235:        && std::env::var("MEGAHLE_BTC_FORCE_SELECT_BACKGROUND_LATE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:486:src/objc/messages.rs:2238:        && std::env::var("MEGAHLE_BTC_LATE_SELECT_BACKGROUND_DONE").is_err()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:487:src/objc/messages.rs:2240:        std::env::set_var("MEGAHLE_BTC_LATE_SELECT_BACKGROUND_DONE", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:488:src/objc/messages.rs:2253:        let bg_index: i32 = std::env::var("MEGAHLE_BTC_SELECT_BACKGROUND_INDEX")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:490:src/objc/messages.rs:2269:    // MEGAHLE_BTC_DISABLE_MOTION_GRAVITY
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:492:src/objc/messages.rs:2272:        && std::env::var("MEGAHLE_BTC_DISABLE_MOTION_GRAVITY").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:494:src/objc/messages.rs:2288:    // MEGAHLE_BTC_FORCE_MENU_VISIBLE
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:496:src/objc/messages.rs:2291:        && std::env::var("MEGAHLE_BTC_FORCE_MENU_VISIBLE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:497:src/objc/messages.rs:2301:        let scale: f32 = std::env::var("MEGAHLE_BTC_FORCED_MENU_SCALE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:499:src/objc/messages.rs:2314:    // MEGAHLE_BTC_FORCE_KKACCEL_ACCESSORS
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:502:src/objc/messages.rs:2318:        && std::env::var("MEGAHLE_BTC_FORCE_KKACCEL_ACCESSORS").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:503:src/objc/messages.rs:2323:            let v: f32 = std::env::var("MEGAHLE_BTC_KK_GRAVITY_X")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:505:src/objc/messages.rs:2333:            let v: f32 = std::env::var("MEGAHLE_BTC_KK_GRAVITY_Y")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:508:src/objc/messages.rs:2356:    // MEGAHLE_BTC_FORCE_IPAD_AND_COLLISION_FLAGS
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:511:src/objc/messages.rs:2359:        && std::env::var("MEGAHLE_BTC_FORCE_IPAD_AND_COLLISION_FLAGS").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:515:src/objc/messages.rs:2388:            let v: f32 = std::env::var("MEGAHLE_BTC_COLLISION_IMPULSE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:517:src/objc/messages.rs:2399:    // MEGAHLE_BTC_BINARY_STATE_FORCE
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:519:src/objc/messages.rs:2401:        && std::env::var("MEGAHLE_BTC_FORCE_BINARY_STATE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:521:src/objc/messages.rs:2419:            let forced = std::env::var("MEGAHLE_BTC_BACKGROUND_STATE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:523:src/objc/messages.rs:2429:            let bg: u32 = std::env::var("MEGAHLE_BTC_CURRENT_BG")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:525:src/objc/messages.rs:2442:            let forced = std::env::var("MEGAHLE_BTC_HEAD_FRAME")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:527:src/objc/messages.rs:2453:            let gx: f32 = std::env::var("MEGAHLE_BTC_GRAVITY_X")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:528:src/objc/messages.rs:2457:            let gy: f32 = std::env::var("MEGAHLE_BTC_GRAVITY_Y")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:530:src/objc/messages.rs:2469:    // MEGAHLE_BTC_RESCUE_GAMELAYER_NIL_BACKGROUND
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:532:src/objc/messages.rs:2471:        && std::env::var("MEGAHLE_BTC_RESCUE_NIL_BG").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:533:src/objc/messages.rs:2480:        if child_bits == 0 && z_bits == 0xfffffffe && std::env::var("MEGAHLE_BTC_NIL_BG_RESCUED").is_err() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:534:src/objc/messages.rs:2481:            std::env::set_var("MEGAHLE_BTC_NIL_BG_RESCUED", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:535:src/objc/messages.rs:2483:            // MEGAHLE_BTC_NIL_BG_RESTORE_REGS
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:536:src/objc/messages.rs:2493:            let file_name = std::env::var("MEGAHLE_BTC_BACKGROUND")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:537:src/objc/messages.rs:2495:            let x: f32 = std::env::var("MEGAHLE_BTC_BG_X").ok().and_then(|v| v.parse().ok()).unwrap_or(320.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:538:src/objc/messages.rs:2496:            let y: f32 = std::env::var("MEGAHLE_BTC_BG_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(240.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:539:src/objc/messages.rs:2497:            let scale: f32 = std::env::var("MEGAHLE_BTC_BG_SCALE").ok().and_then(|v| v.parse().ok()).unwrap_or(0.625);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:541:src/objc/messages.rs:2526:                let forced_bg_z: i32 = std::env::var("MEGAHLE_BTC_NIL_BG_Z")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:545:src/objc/messages.rs:2546:            && std::env::var("MEGAHLE_BTC_ATLASES_PRELOADED").is_err()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:546:src/objc/messages.rs:2548:            std::env::set_var("MEGAHLE_BTC_ATLASES_PRELOADED", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:549:src/objc/messages.rs:2591:            std::env::set_var("MEGAHLE_BTC_GAMEMANAGER_CLASS", format!("{}", receiver.to_bits()));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:551:src/objc/messages.rs:2597:            std::env::set_var("MEGAHLE_BTC_GAMEMANAGER", format!("{}", receiver.to_bits()));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:553:src/objc/messages.rs:2602:        // MEGAHLE_BTC_REAL_ROUND_SETUP_OUTER
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:555:src/objc/messages.rs:2606:            && std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:556:src/objc/messages.rs:2607:            && std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP_DONE").is_err()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:557:src/objc/messages.rs:2612:            let delay = std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP_DELAY")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:558:src/objc/messages.rs:2618:                std::env::set_var("MEGAHLE_BTC_REAL_ROUND_SETUP_DELAY", format!("{}", delay - 1));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:560:src/objc/messages.rs:2621:                std::env::set_var("MEGAHLE_BTC_REAL_ROUND_SETUP_DONE", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:561:src/objc/messages.rs:2630:                let seq = std::env::var("MEGAHLE_BTC_ROUND_SETUP_SELECTORS")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:565:src/objc/messages.rs:2654:                "MEGAHLE_BTC_LAST_CCSPRITE",
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:567:src/objc/messages.rs:2670:            std::env::set_var("MEGAHLE_BTC_MAINSCREEN", format!("{}", receiver.to_bits()));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:571:src/objc/messages.rs:2691:                        format!("MEGAHLE_BTC_LAST_CHILD_{}", child_class),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:572:src/objc/messages.rs:2704:                        std::env::var("MEGAHLE_BTC_BG_RESCUED").ok().as_deref() == Some("1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:573:src/objc/messages.rs:2707:                        if let Ok(sprite_raw) = std::env::var("MEGAHLE_BTC_LAST_CCSPRITE") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:574:src/objc/messages.rs:2711:                                std::env::set_var("MEGAHLE_BTC_BG_RESCUED", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:577:src/objc/messages.rs:2743:                let sx = std::env::var("MEGAHLE_BTC_SPRITE_X")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:578:src/objc/messages.rs:2747:                let sy = std::env::var("MEGAHLE_BTC_SPRITE_Y")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:579:src/objc/messages.rs:2758:                let scale = std::env::var("MEGAHLE_BTC_SPRITE_SCALE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:582:src/objc/messages.rs:2777:    // MEGAHLE_BTC_FORCE_PHYSIC_FLOOR
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:585:src/objc/messages.rs:2781:        && std::env::var("MEGAHLE_BTC_FORCE_PHYSIC_FLOOR").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:586:src/objc/messages.rs:2804:        let min_x: f32 = std::env::var("MEGAHLE_BTC_FLOOR_MIN_X").ok().and_then(|v| v.parse().ok()).unwrap_or(80.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:587:src/objc/messages.rs:2805:        let max_x: f32 = std::env::var("MEGAHLE_BTC_FLOOR_MAX_X").ok().and_then(|v| v.parse().ok()).unwrap_or(944.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:588:src/objc/messages.rs:2806:        let floor_y: f32 = std::env::var("MEGAHLE_BTC_FLOOR_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(118.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:589:src/objc/messages.rs:2807:        let ceil_y: f32 = std::env::var("MEGAHLE_BTC_CEIL_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(690.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:591:src/objc/messages.rs:2833:    // MEGAHLE_BTC_TRACE_DIRECTOR_SIZE
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:593:src/objc/messages.rs:2835:        && std::env::var("MEGAHLE_BTC_TRACE_DIRECTOR_SIZE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:595:src/objc/messages.rs:2866:    // MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START disabled; active version is inside BTC INPUT TRACE.
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:597:src/objc/messages.rs:2870:        && std::env::var("MEGAHLE_BTC_INPUT_TRACE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:598:src/objc/messages.rs:3031:        // MEGAHLE_BTC_TOUCH_PULSE
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:601:src/objc/messages.rs:3035:            && std::env::var("MEGAHLE_BTC_TOUCH_PULSE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:602:src/objc/messages.rs:3050:                std::env::set_var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES", "12");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:605:src/objc/messages.rs:3072:            // MEGAHLE_BTC_REAL_ROUND_SETUP
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:607:src/objc/messages.rs:3076:                && std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:608:src/objc/messages.rs:3077:                && std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP_DONE").is_err()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:609:src/objc/messages.rs:3082:                let delay = std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP_DELAY")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:610:src/objc/messages.rs:3088:                    std::env::set_var("MEGAHLE_BTC_REAL_ROUND_SETUP_DELAY", format!("{}", delay - 1));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:612:src/objc/messages.rs:3091:                    std::env::set_var("MEGAHLE_BTC_REAL_ROUND_SETUP_DONE", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:613:src/objc/messages.rs:3100:                    let seq = std::env::var("MEGAHLE_BTC_ROUND_SETUP_SELECTORS")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:619:src/objc/messages.rs:3126:                && std::env::var("MEGAHLE_BTC_TRANSITION_TRACE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:621:src/objc/messages.rs:3157:            // MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START_ACTIVE
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:624:src/objc/messages.rs:3161:                && std::env::var("MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:625:src/objc/messages.rs:3167:                if std::env::var("MEGAHLE_BTC_MAINSCREEN_START_DONE").is_err()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:626:src/objc/messages.rs:3168:                    && std::env::var("MEGAHLE_BTC_MAINSCREEN_START_PENDING").is_err()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:627:src/objc/messages.rs:3172:                    std::env::set_var("MEGAHLE_BTC_MAINSCREEN_START_PENDING", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:629:src/objc/messages.rs:3180:                if std::env::var("MEGAHLE_BTC_MAINSCREEN_START_PENDING").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:630:src/objc/messages.rs:3181:                    && std::env::var("MEGAHLE_BTC_MAINSCREEN_START_DONE").is_err()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:631:src/objc/messages.rs:3185:                    let scene_num: i32 = std::env::var("MEGAHLE_BTC_MAINSCREEN_START_SCENE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:632:src/objc/messages.rs:3190:                    std::env::remove_var("MEGAHLE_BTC_MAINSCREEN_START_PENDING");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:633:src/objc/messages.rs:3191:                    std::env::set_var("MEGAHLE_BTC_MAINSCREEN_START_DONE", "1");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:634:src/objc/messages.rs:3200:                    let scene_num: i32 = std::env::var("MEGAHLE_BTC_MAINSCREEN_START_SCENE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:637:src/objc/messages.rs:3227:    if std::env::var("MEGAHLE_BTC_SCENE_TRACE").is_ok() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:641:src/frameworks/foundation/ns_user_defaults.rs:332:        // MEGAHLE_BTC_FORCE_BACKGROUND_KEY_ALL_METHODS
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:642:src/frameworks/foundation/ns_user_defaults.rs:333:        let forced = std::env::var("MEGAHLE_BTC_BACKGROUND_STATE")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:645:src/frameworks/foundation/ns_user_defaults.rs:344:        // MEGAHLE_BTC_FORCE_BACKGROUNDSPRITENAME
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:646:src/frameworks/foundation/ns_user_defaults.rs:345:        let forced = std::env::var("MEGAHLE_BTC_BACKGROUND")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:653:src/frameworks/foundation/ns_invocation.rs:408:        && std::env::var("MEGAHLE_BTC_FORCE_STARTUP_FRAME").is_ok() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:654:src/frameworks/foundation/ns_invocation.rs:420:            rect.size.width = std::env::var("MEGAHLE_BTC_FRAME_W").ok().and_then(|v| v.parse().ok()).unwrap_or(1024.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:655:src/frameworks/foundation/ns_invocation.rs:421:            rect.size.height = std::env::var("MEGAHLE_BTC_FRAME_H").ok().and_then(|v| v.parse().ok()).unwrap_or(768.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:657:src/frameworks/foundation/ns_invocation.rs:427:            && std::env::var("MEGAHLE_BTC_FORCE_AUTOSCALE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:660:src/frameworks/foundation/ns_invocation.rs:452:        // MEGAHLE_BTC_FORCE_WINDOWFRAME_ARG
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:662:src/frameworks/foundation/ns_invocation.rs:457:            && std::env::var("MEGAHLE_BTC_FORCE_WINDOWFRAME_ARG").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:664:src/frameworks/foundation/ns_invocation.rs:469:        // MEGAHLE_BTC_FORCE_LANDSCAPE_CONFIG_ARGS
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:666:src/frameworks/foundation/ns_invocation.rs:471:            && std::env::var("MEGAHLE_BTC_FORCE_LANDSCAPE_CONFIG_ARGS").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:672:src/frameworks/foundation/ns_invocation.rs:506:            std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", format!("{:08x}", host.target.to_bits()));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:673:src/frameworks/foundation/ns_invocation.rs:519:                    format!("MEGAHLE_BTC_ACTION_TARGET_{}", action_key),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:674:src/frameworks/foundation/ns_invocation.rs:523:                    format!("MEGAHLE_BTC_ACTION_SELECTOR_{}", action_key),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:675:src/frameworks/foundation/ns_invocation.rs:530:                        format!("MEGAHLE_BTC_ACTION_SENDER_{}", action_key),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:679:src/frameworks/foundation/ns_invocation.rs:622:                if sel_name == "setAutoScale:" && std::env::var("MEGAHLE_BTC_FORCE_AUTOSCALE").is_ok() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:681:src/frameworks/foundation/ns_invocation.rs:640:            // Break the Cookie Sports reaches the menu but Cocos/Kobold draws it
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:683:src/frameworks/foundation/ns_invocation.rs:644:                && std::env::var("MEGAHLE_BTC_OLD_ORIENT_HACK").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:684:src/frameworks/foundation/ns_invocation.rs:645:                && std::env::var("MEGAHLE_BTC_FORCE_WINDOWFRAME").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:689:src/frameworks/foundation/ns_invocation.rs:689:            && std::env::var("MEGAHLE_BTC_FORCE_WINDOWFRAME").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:691:src/frameworks/foundation/ns_invocation.rs:700:                    let ox = std::env::var("MEGAHLE_BTC_FRAME_X")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:692:src/frameworks/foundation/ns_invocation.rs:704:                    let oy = std::env::var("MEGAHLE_BTC_FRAME_Y")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:693:src/frameworks/foundation/ns_invocation.rs:708:                    let w = std::env::var("MEGAHLE_BTC_FRAME_W")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:694:src/frameworks/foundation/ns_invocation.rs:712:                    let h = std::env::var("MEGAHLE_BTC_FRAME_H")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:696:src/frameworks/core_motion.rs:162:// MEGAHLE_BTC_ACCEL_OVERRIDE_HELPER
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:698:src/frameworks/core_motion.rs:168:    let x: f64 = std::env::var("MEGAHLE_BTC_ACCEL_X").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:699:src/frameworks/core_motion.rs:169:    let y: f64 = std::env::var("MEGAHLE_BTC_ACCEL_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(-1.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:700:src/frameworks/core_motion.rs:170:    let z: f64 = std::env::var("MEGAHLE_BTC_ACCEL_Z").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:702:src/frameworks/core_motion.rs:178:    // MEGAHLE_BTC_ACCEL_OVERRIDE_IN_READ_SDL_HELPER
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:704:src/frameworks/core_motion.rs:180:        // Desktop fallback for Break the Cookie Sports.
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:705:src/frameworks/core_motion.rs:182:        let x: f64 = std::env::var("MEGAHLE_BTC_ACCEL_X").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:706:src/frameworks/core_motion.rs:183:        let y: f64 = std::env::var("MEGAHLE_BTC_ACCEL_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(-1.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:707:src/frameworks/core_motion.rs:184:        let z: f64 = std::env::var("MEGAHLE_BTC_ACCEL_Z").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:718:src/frameworks/opengles/eagl.rs:345:            && std::env::var("MEGAHLE_BTC_FORCE_IPAD_LANDSCAPE_SURFACE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:722:src/frameworks/opengles/eagl.rs:351:            && std::env::var("MEGAHLE_BTC_FORCE_EAGL_640x480").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:725:src/frameworks/opengles/eagl.rs:1231:    // Tune final present placement for Break the Cookie Sports after guest
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:727:src/frameworks/opengles/eagl.rs:1236:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_X") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:728:src/frameworks/opengles/eagl.rs:1239:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_Y") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:729:src/frameworks/opengles/eagl.rs:1242:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_W") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:730:src/frameworks/opengles/eagl.rs:1245:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_H") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:734:src/frameworks/opengles/eagl.rs:1283:        let mode = std::env::var("MEGAHLE_BTC_PRESENT_ROT")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:754:src/frameworks/opengles/gles_guest.rs:576:        && std::env::var("MEGAHLE_BTC_FORCE_IPAD_LANDSCAPE_SURFACE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:759:src/frameworks/opengles/gles_guest.rs:590:        && std::env::var("MEGAHLE_BTC_FORCE_GLVIEWPORT_1024x768").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:762:src/frameworks/opengles/gles_guest.rs:608:        && std::env::var("MEGAHLE_BTC_FORCE_GLVIEWPORT_640x480").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:769:src/frameworks/opengles/gles_guest.rs:957:        && std::env::var("MEGAHLE_BTC_FORCE_LOCAL_UVS").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:773:src/frameworks/opengles/gles_guest.rs:980:        && std::env::var("MEGAHLE_BTC_FORCE_SCREEN_QUADS").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:780:src/frameworks/opengles/gles_guest.rs:1048:        && std::env::var("MEGAHLE_BTC_FORCE_LOCAL_UVS").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:784:src/frameworks/opengles/gles_guest.rs:1077:        && std::env::var("MEGAHLE_BTC_FORCE_SCREEN_QUADS").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:791:src/frameworks/opengles/gles_guest.rs:1155:        && std::env::var("MEGAHLE_BTC_FORCE_LOCAL_QUADS").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:792:src/frameworks/opengles/gles_guest.rs:1163:        let w: f32 = std::env::var("MEGAHLE_BTC_FORCE_QUAD_W")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:793:src/frameworks/opengles/gles_guest.rs:1168:        let h: f32 = std::env::var("MEGAHLE_BTC_FORCE_QUAD_H")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:797:src/frameworks/opengles/gles_guest.rs:1198:        && std::env::var("MEGAHLE_BTC_FORCE_SCREEN_QUADS").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:814:src/frameworks/opengles/gles_guest.rs:2157:            && std::env::var("MEGAHLE_BTC_FAST_VISIBLE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:824:src/frameworks/uikit/ui_geometry.rs:81:        && std::env::var("MEGAHLE_BTC_GEOMETRY_TRACE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:827:src/frameworks/uikit/ui_geometry.rs:104:        && std::env::var("MEGAHLE_BTC_GEOMETRY_TRACE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:830:src/frameworks/uikit/ui_geometry.rs:130:        && std::env::var("MEGAHLE_BTC_GEOMETRY_TRACE").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:833:src/frameworks/uikit/ui_accelerometer.rs:109:        // MEGAHLE_BTC_UIACCEL_GETTER_OVERRIDE
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:834:src/frameworks/uikit/ui_accelerometer.rs:110:        let v: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_X")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:837:src/frameworks/uikit/ui_accelerometer.rs:122:        // MEGAHLE_BTC_UIACCEL_GETTER_OVERRIDE
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:838:src/frameworks/uikit/ui_accelerometer.rs:123:        let v: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_Y")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:841:src/frameworks/uikit/ui_accelerometer.rs:135:        // MEGAHLE_BTC_UIACCEL_GETTER_OVERRIDE
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:842:src/frameworks/uikit/ui_accelerometer.rs:136:        let v: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_Z")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:845:src/frameworks/uikit/ui_accelerometer.rs:209:        // MEGAHLE_BTC_UIACCEL_PAYLOAD_OVERRIDE_V2
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:846:src/frameworks/uikit/ui_accelerometer.rs:210:        let btc_x: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_X")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:847:src/frameworks/uikit/ui_accelerometer.rs:214:        let btc_y: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_Y")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:848:src/frameworks/uikit/ui_accelerometer.rs:218:        let btc_z: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_Z")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:851:src/frameworks/uikit/ui_touch.rs:83:        if let Ok(mode) = std::env::var("MEGAHLE_BTC_LOCATION_FIX") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:852:src/frameworks/uikit/ui_touch.rs:87:            let ox = std::env::var("MEGAHLE_BTC_LOCATION_OX")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:853:src/frameworks/uikit/ui_touch.rs:91:            let oy = std::env::var("MEGAHLE_BTC_LOCATION_OY")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:854:src/frameworks/uikit/ui_touch.rs:152:                    let ax = std::env::var("MEGAHLE_BTC_AFFINE_AX").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(1.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:855:src/frameworks/uikit/ui_touch.rs:153:                    let bx = std::env::var("MEGAHLE_BTC_AFFINE_BX").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:856:src/frameworks/uikit/ui_touch.rs:154:                    let ay = std::env::var("MEGAHLE_BTC_AFFINE_AY").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(-1.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:857:src/frameworks/uikit/ui_touch.rs:155:                    let by = std::env::var("MEGAHLE_BTC_AFFINE_BY").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(1024.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:861:src/frameworks/uikit/ui_touch.rs:200:        if let Ok(mode) = std::env::var("MEGAHLE_BTC_LOCATION_FIX") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:862:src/frameworks/uikit/ui_touch.rs:201:            let ox = std::env::var("MEGAHLE_BTC_LOCATION_OX")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:863:src/frameworks/uikit/ui_touch.rs:205:            let oy = std::env::var("MEGAHLE_BTC_LOCATION_OY")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:864:src/frameworks/uikit/ui_touch.rs:228:                    let ax = std::env::var("MEGAHLE_BTC_AFFINE_AX").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(1.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:865:src/frameworks/uikit/ui_touch.rs:229:                    let bx = std::env::var("MEGAHLE_BTC_AFFINE_BX").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:866:src/frameworks/uikit/ui_touch.rs:230:                    let ay = std::env::var("MEGAHLE_BTC_AFFINE_AY").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(-1.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:867:src/frameworks/uikit/ui_touch.rs:231:                    let by = std::env::var("MEGAHLE_BTC_AFFINE_BY").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(1024.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:868:src/frameworks/uikit/ui_touch.rs:274:    // MEGAHLE_BTC_TOUCH_ROTATE_640
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:871:src/frameworks/uikit/ui_touch.rs:278:        if let Ok(mode) = std::env::var("MEGAHLE_BTC_TOUCH_ROTATE_640") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:875:src/frameworks/uikit/ui_touch.rs:319:        && std::env::var("MEGAHLE_BTC_PRESENT_TUNE").ok().as_deref() == Some("1")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:876:src/frameworks/uikit/ui_touch.rs:322:        let px = std::env::var("MEGAHLE_BTC_PRESENT_X").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(240.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:877:src/frameworks/uikit/ui_touch.rs:323:        let py = std::env::var("MEGAHLE_BTC_PRESENT_Y").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:878:src/frameworks/uikit/ui_touch.rs:324:        let pw = std::env::var("MEGAHLE_BTC_PRESENT_W").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(1440.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:879:src/frameworks/uikit/ui_touch.rs:325:        let ph = std::env::var("MEGAHLE_BTC_PRESENT_H").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(1080.0);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:883:src/frameworks/uikit/ui_touch.rs:338:    // MEGAHLE_BTC_TOUCH_CROP_640_FROM_1024
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:886:src/frameworks/uikit/ui_touch.rs:341:        && std::env::var("MEGAHLE_BTC_TOUCH_CROP_640_FROM_1024").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:887:src/frameworks/uikit/ui_touch.rs:349:        if std::env::var("MEGAHLE_BTC_TOUCH_COORD_LOG").is_ok() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:889:src/frameworks/uikit/ui_touch.rs:354:    // MEGAHLE_BTC_EXACT_TOUCH_RECOORD
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:891:src/frameworks/uikit/ui_touch.rs:358:        if let Ok(mode) = std::env::var("MEGAHLE_BTC_TOUCH_COORD_MODE") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:892:src/frameworks/uikit/ui_touch.rs:368:                    // BTC final presenter uses MEGAHLE_BTC_PRESENT_UV_ROT=cw.
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:894:src/frameworks/uikit/ui_touch.rs:401:            if std::env::var("MEGAHLE_BTC_TOUCH_COORD_LOG").is_ok() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:896:src/frameworks/uikit/ui_touch.rs:407:    // MEGAHLE_BTC_SAVE_LAST_TOUCH_COORDS
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:898:src/frameworks/uikit/ui_touch.rs:409:        std::env::set_var("MEGAHLE_BTC_LAST_TOUCH_X", format!("{}", x));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:899:src/frameworks/uikit/ui_touch.rs:410:        std::env::set_var("MEGAHLE_BTC_LAST_TOUCH_Y", format!("{}", y));
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:900:src/frameworks/uikit/ui_touch.rs:411:        if std::env::var("MEGAHLE_BTC_TOUCH_COORD_LOG").is_ok() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:910:src/frameworks/uikit/ui_touch.rs:901:                    std::env::var("MEGAHLE_BTC_TAP_ACTION"),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:911:src/frameworks/uikit/ui_touch.rs:902:                    std::env::var("MEGAHLE_BTC_ACTION_TARGET"),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:914:src/frameworks/uikit/ui_touch.rs:923:                    log!("BTC DIRECT ACTION TOUCHEND: missing MEGAHLE_BTC_TAP_ACTION or MEGAHLE_BTC_ACTION_TARGET");
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:916:src/frameworks/uikit/ui_touch.rs:933:        if let Ok(scene_raw) = std::env::var("MEGAHLE_BTC_FORCE_SCENE") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:917:src/frameworks/uikit/ui_touch.rs:946:                if let Some(gm_class_bits) = std::env::var("MEGAHLE_BTC_GAMEMANAGER_CLASS")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:926:src/frameworks/uikit/ui_touch.rs:1009:                std::env::var("MEGAHLE_BTC_TAP_ACTION"),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:927:src/frameworks/uikit/ui_touch.rs:1010:                std::env::var("MEGAHLE_BTC_ACTION_TARGET"),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:929:src/frameworks/uikit/ui_touch.rs:1030:                    log!("BTC DIRECT ACTION: bad MEGAHLE_BTC_ACTION_TARGET={}", target_hex);
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:930:src/frameworks/uikit/ui_touch.rs:1035:        if let Ok(action_name) = std::env::var("MEGAHLE_BTC_TAP_ACTION") {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:931:src/frameworks/uikit/ui_touch.rs:1036:            if let Some(target_bits) = std::env::var("MEGAHLE_BTC_MAINSCREEN")
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:936:src/frameworks/uikit/ui_image.rs:179:            // MEGAHLE_BTC_NULL_IMAGE_PATH_RETURNS_NIL
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:939:src/frameworks/uikit/ui_image.rs:193:        // MEGAHLE_BTC_NULL_IMAGE_PATH_RETURNS_NIL
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:942:src/frameworks/uikit/ui_screen.rs:54:        && std::env::var("MEGAHLE_BTC_FORCE_UISCREEN_LANDSCAPE_ONLY").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:943:src/frameworks/uikit/ui_screen.rs:56:        // MEGAHLE_BTC_FORCE_UISCREEN_LANDSCAPE_ONLY
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:944:src/frameworks/uikit/ui_screen.rs:60:                width: std::env::var("MEGAHLE_BTC_UISCREEN_W").ok().and_then(|v| v.parse().ok()).unwrap_or(1024.0),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:945:src/frameworks/uikit/ui_screen.rs:61:                height: std::env::var("MEGAHLE_BTC_UISCREEN_H").ok().and_then(|v| v.parse().ok()).unwrap_or(768.0),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:948:src/frameworks/uikit/ui_screen.rs:69:    // Break the Cookie Sports is a landscape-only Kobold2D/Cocos2D app.
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:950:src/frameworks/uikit/ui_screen.rs:73:                && std::env::var("MEGAHLE_BTC_FORCE_UISCREEN_640x480").is_ok()
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:951:src/frameworks/uikit/ui_screen.rs:75:        if std::env::var("MEGAHLE_BTC_FORCE_IPAD_LANDSCAPE_SURFACE").is_ok() {
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:953:src/frameworks/uikit/ui_screen.rs:80:                width: std::env::var("MEGAHLE_BTC_UISCREEN_W").ok().and_then(|v| v.parse().ok()).unwrap_or(1024.0),
+/home/berry/MegaHLE/btc-hack-map-current-only.txt:954:src/frameworks/uikit/ui_screen.rs:81:                height: std::env::var("MEGAHLE_BTC_UISCREEN_H").ok().and_then(|v| v.parse().ok()).unwrap_or(768.0),
+/home/berry/MegaHLE/btc-present-src.txt:60:    if std::env::var("MEGAHLE_BTC_PRESENT_TUNE").ok().as_deref() == Some("1") {
+/home/berry/MegaHLE/btc-present-src.txt:63:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_X") {
+/home/berry/MegaHLE/btc-present-src.txt:66:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_Y") {
+/home/berry/MegaHLE/btc-present-src.txt:69:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_W") {
+/home/berry/MegaHLE/btc-present-src.txt:72:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_H") {
+/home/berry/MegaHLE/btc-present-src.txt:97:    // MEGAHLE_BTC_PRESENT_UV_ROT
+/home/berry/MegaHLE/btc-present-src.txt:100:    let btc_present_mode = if std::env::var("MEGAHLE_BTC_PRESENT_CROP_640_FROM_1024").is_ok() {
+/home/berry/MegaHLE/btc-present-src.txt:103:        std::env::var("MEGAHLE_BTC_PRESENT_UV_ROT").ok()
+/home/berry/MegaHLE/btc-present-src.txt:108:            if std::env::var("MEGAHLE_BTC_PRESENT_CROP_LOGGED").is_err() {
+/home/berry/MegaHLE/btc-present-src.txt:110:                std::env::set_var("MEGAHLE_BTC_PRESENT_CROP_LOGGED", "1");
+/home/berry/MegaHLE/btc-present-src.txt:126:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/MegaHLE/btc-present-src.txt:128:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/MegaHLE/btc-present-src.txt:133:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/MegaHLE/btc-present-src.txt:135:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/MegaHLE/btc-present-src.txt:140:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/MegaHLE/btc-present-src.txt:142:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/MegaHLE/btc-present-src.txt:147:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/MegaHLE/btc-present-src.txt:149:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/MegaHLE/btc-present-src.txt:154:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/MegaHLE/btc-present-src.txt:156:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/UltraHLE/android/src/frameworks/foundation/ns_invocation.rs:453:        && std::env::var("MEGAHLE_BTC_NSINVOCATION_DEBUG").is_ok()
+/home/berry/UltraHLE/android/src/frameworks/foundation/ns_invocation.rs:549:        && std::env::var("MEGAHLE_BTC_NSINVOCATION_DEBUG").is_ok()
+/home/berry/UltraHLE/android/src/objc/messages.rs:305:    // MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768
+/home/berry/UltraHLE/android/src/objc/messages.rs:309:        && std::env::var("MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768").is_ok()
+/home/berry/UltraHLE/android/src/objc/messages.rs:333:    // MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE
+/home/berry/UltraHLE/android/src/objc/messages.rs:337:        && std::env::var("MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE").is_ok()
+/home/berry/UltraHLE/android/src/gles/present.rs:60:    if std::env::var("MEGAHLE_BTC_PRESENT_TUNE").ok().as_deref() == Some("1") {
+/home/berry/UltraHLE/android/src/gles/present.rs:63:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_X") {
+/home/berry/UltraHLE/android/src/gles/present.rs:66:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_Y") {
+/home/berry/UltraHLE/android/src/gles/present.rs:69:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_W") {
+/home/berry/UltraHLE/android/src/gles/present.rs:72:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_H") {
+/home/berry/UltraHLE/android/src/gles/present.rs:97:    // MEGAHLE_BTC_PRESENT_UV_ROT
+/home/berry/UltraHLE/android/src/gles/present.rs:100:    let btc_present_mode = if std::env::var("MEGAHLE_BTC_PRESENT_CROP_640_FROM_1024").is_ok() {
+/home/berry/UltraHLE/android/src/gles/present.rs:103:        std::env::var("MEGAHLE_BTC_PRESENT_UV_ROT").ok()
+/home/berry/UltraHLE/android/src/gles/present.rs:108:            if std::env::var("MEGAHLE_BTC_PRESENT_CROP_LOGGED").is_err() {
+/home/berry/UltraHLE/android/src/gles/present.rs:110:                std::env::set_var("MEGAHLE_BTC_PRESENT_CROP_LOGGED", "1");
+/home/berry/UltraHLE/android/src/gles/present.rs:126:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/UltraHLE/android/src/gles/present.rs:128:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/UltraHLE/android/src/gles/present.rs:133:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/UltraHLE/android/src/gles/present.rs:135:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/UltraHLE/android/src/gles/present.rs:140:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/UltraHLE/android/src/gles/present.rs:142:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/UltraHLE/android/src/gles/present.rs:147:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/UltraHLE/android/src/gles/present.rs:149:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/UltraHLE/android/src/gles/present.rs:154:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/UltraHLE/android/src/gles/present.rs:156:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/UltraHLE/src/frameworks/foundation/ns_invocation.rs:453:        && std::env::var("MEGAHLE_BTC_NSINVOCATION_DEBUG").is_ok()
+/home/berry/UltraHLE/src/frameworks/foundation/ns_invocation.rs:549:        && std::env::var("MEGAHLE_BTC_NSINVOCATION_DEBUG").is_ok()
+/home/berry/UltraHLE/src/objc/messages.rs:305:    // MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768
+/home/berry/UltraHLE/src/objc/messages.rs:309:        && std::env::var("MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768").is_ok()
+/home/berry/UltraHLE/src/objc/messages.rs:333:    // MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE
+/home/berry/UltraHLE/src/objc/messages.rs:337:        && std::env::var("MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE").is_ok()
+/home/berry/UltraHLE/src/gles/present.rs:60:    if std::env::var("MEGAHLE_BTC_PRESENT_TUNE").ok().as_deref() == Some("1") {
+/home/berry/UltraHLE/src/gles/present.rs:63:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_X") {
+/home/berry/UltraHLE/src/gles/present.rs:66:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_Y") {
+/home/berry/UltraHLE/src/gles/present.rs:69:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_W") {
+/home/berry/UltraHLE/src/gles/present.rs:72:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_H") {
+/home/berry/UltraHLE/src/gles/present.rs:97:    // MEGAHLE_BTC_PRESENT_UV_ROT
+/home/berry/UltraHLE/src/gles/present.rs:100:    let btc_present_mode = if std::env::var("MEGAHLE_BTC_PRESENT_CROP_640_FROM_1024").is_ok() {
+/home/berry/UltraHLE/src/gles/present.rs:103:        std::env::var("MEGAHLE_BTC_PRESENT_UV_ROT").ok()
+/home/berry/UltraHLE/src/gles/present.rs:108:            if std::env::var("MEGAHLE_BTC_PRESENT_CROP_LOGGED").is_err() {
+/home/berry/UltraHLE/src/gles/present.rs:110:                std::env::set_var("MEGAHLE_BTC_PRESENT_CROP_LOGGED", "1");
+/home/berry/UltraHLE/src/gles/present.rs:126:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/UltraHLE/src/gles/present.rs:128:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/UltraHLE/src/gles/present.rs:133:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/UltraHLE/src/gles/present.rs:135:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/UltraHLE/src/gles/present.rs:140:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/UltraHLE/src/gles/present.rs:142:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/UltraHLE/src/gles/present.rs:147:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/UltraHLE/src/gles/present.rs:149:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/UltraHLE/src/gles/present.rs:154:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+/home/berry/UltraHLE/src/gles/present.rs:156:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:23:        // MEGAHLE_BTC_FORCE_WINDOWFRAME_ARG
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:28:            && std::env::var("MEGAHLE_BTC_FORCE_WINDOWFRAME_ARG").is_ok()
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:40:        // MEGAHLE_BTC_FORCE_LANDSCAPE_CONFIG_ARGS
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:42:            && std::env::var("MEGAHLE_BTC_FORCE_LANDSCAPE_CONFIG_ARGS").is_ok()
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:77:            std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", format!("{:08x}", host.target.to_bits()));
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:90:                    format!("MEGAHLE_BTC_ACTION_TARGET_{}", action_key),
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:94:                    format!("MEGAHLE_BTC_ACTION_SELECTOR_{}", action_key),
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:101:                        format!("MEGAHLE_BTC_ACTION_SENDER_{}", action_key),
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:193:                if sel_name == "setAutoScale:" && std::env::var("MEGAHLE_BTC_FORCE_AUTOSCALE").is_ok() {
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:211:            // Break the Cookie Sports reaches the menu but Cocos/Kobold draws it
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:215:                && std::env::var("MEGAHLE_BTC_OLD_ORIENT_HACK").is_ok()
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:216:                && std::env::var("MEGAHLE_BTC_FORCE_WINDOWFRAME").is_ok()
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:260:            && std::env::var("MEGAHLE_BTC_FORCE_WINDOWFRAME").is_ok()
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:271:                    let ox = std::env::var("MEGAHLE_BTC_FRAME_X")
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:275:                    let oy = std::env::var("MEGAHLE_BTC_FRAME_Y")
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:279:                    let w = std::env::var("MEGAHLE_BTC_FRAME_W")
+/home/berry/UltraHLE/megahle-nsinvocation-btc-block.txt:283:                    let h = std::env::var("MEGAHLE_BTC_FRAME_H")
+/home/berry/UltraHLE/megahle-btc-view-frame-block.txt:2:    // MEGAHLE_BTC_FORCE_CCMENU_ITEMFORTOUCH_MENU
+/home/berry/UltraHLE/megahle-btc-view-frame-block.txt:7:        && std::env::var("MEGAHLE_BTC_FORCE_CCMENU_ITEMFORTOUCH_MENU").is_ok()
+/home/berry/UltraHLE/megahle-btc-view-frame-block.txt:11:        if let Ok(sender_s) = std::env::var("MEGAHLE_BTC_ACTION_SENDER_MENU") {
+/home/berry/UltraHLE/megahle-btc-view-frame-block.txt:22:    // MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768
+/home/berry/UltraHLE/megahle-btc-view-frame-block.txt:26:        && std::env::var("MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768").is_ok()
+/home/berry/UltraHLE/megahle-btc-view-frame-block.txt:50:    // MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE
+/home/berry/UltraHLE/megahle-btc-view-frame-block.txt:56:        && std::env::var("MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE").is_ok()
+/home/berry/UltraHLE/megahle-btc-view-frame-block.txt:84:    // MEGAHLE_BTC_VISUAL_SCALE_FIX
+/home/berry/UltraHLE/megahle-btc-view-frame-block.txt:88:        && std::env::var("MEGAHLE_BTC_VISUAL_SCALE_FIX").is_ok()
+/home/berry/UltraHLE/megahle-btc-view-frame-block.txt:92:            let sx = std::env::var("MEGAHLE_BTC_GAMELAYER_SCALE_X")
+/home/berry/UltraHLE/megahle-btc-view-frame-block.txt:96:            let sy = std::env::var("MEGAHLE_BTC_GAMELAYER_SCALE_Y")
+/home/berry/UltraHLE/megahle-startup-update-block.txt:22:        // MEGAHLE_BTC_AUTOSTART_FROM_MAINSCREEN_UPDATE
+/home/berry/UltraHLE/megahle-startup-update-block.txt:24:        && std::env::var("MEGAHLE_BTC_AUTOSTART_MAINSCREEN").is_ok()
+/home/berry/UltraHLE/megahle-startup-update-block.txt:27:        && std::env::var("MEGAHLE_BTC_AUTOSTART_DONE").is_err()
+/home/berry/UltraHLE/megahle-startup-update-block.txt:29:        let frame: u32 = std::env::var("MEGAHLE_BTC_AUTOSTART_FRAME")
+/home/berry/UltraHLE/megahle-startup-update-block.txt:34:        std::env::set_var("MEGAHLE_BTC_AUTOSTART_FRAME", frame.to_string());
+/home/berry/UltraHLE/megahle-startup-update-block.txt:36:        let delay: u32 = std::env::var("MEGAHLE_BTC_AUTOSTART_DELAY")
+/home/berry/UltraHLE/megahle-startup-update-block.txt:42:            std::env::set_var("MEGAHLE_BTC_AUTOSTART_DONE", "1");
+/home/berry/UltraHLE/target/release/btc-ultrahle-structargs.log:5:- Display name: BTC: Sports
+/home/berry/UltraHLE/target/release/btc-ultrahle-structargs.log:8:- Internal name (canonical): Break the Cookie: Sports.app
+/home/berry/UltraHLE/target/release/btc-ultrahle-viewframe-kkstartup.log:5:- Display name: BTC: Sports
+/home/berry/UltraHLE/target/release/btc-ultrahle-viewframe-kkstartup.log:8:- Internal name (canonical): Break the Cookie: Sports.app
+/home/berry/UltraHLE/target/release/btc-ultrahle-configlua-fixed.log:5:- Display name: BTC: Sports
+/home/berry/UltraHLE/target/release/btc-ultrahle-configlua-fixed.log:8:- Internal name (canonical): Break the Cookie: Sports.app
+/home/berry/UltraHLE/target/release/touchHLE_log.txt:5:- Display name: BTC: Sports
+/home/berry/UltraHLE/target/release/touchHLE_log.txt:8:- Internal name (canonical): Break the Cookie: Sports.app
+/home/berry/UltraHLE/target/release/btc-ultrahle-configlua-final.log:5:- Display name: BTC: Sports
+/home/berry/UltraHLE/target/release/btc-ultrahle-configlua-final.log:8:- Internal name (canonical): Break the Cookie: Sports.app
+/home/berry/UltraHLE/target/release/btc-ultrahle-viewframe-kkstartup-nouv.log:5:- Display name: BTC: Sports
+/home/berry/UltraHLE/target/release/btc-ultrahle-viewframe-kkstartup-nouv.log:8:- Internal name (canonical): Break the Cookie: Sports.app
+/home/berry/UltraHLE/target/release/btc-ultrahle-visual-cw.log:5:- Display name: BTC: Sports
+/home/berry/UltraHLE/target/release/btc-ultrahle-visual-cw.log:8:- Internal name (canonical): Break the Cookie: Sports.app
+/home/berry/UltraHLE/target/release/btc-ultrahle-viewframe-visual.log:5:- Display name: BTC: Sports
+/home/berry/UltraHLE/target/release/btc-ultrahle-viewframe-visual.log:8:- Internal name (canonical): Break the Cookie: Sports.app
+/home/berry/UltraHLE/target/release/btc-ultrahle-configlua-ungetc-fixed.log:5:- Display name: BTC: Sports
+/home/berry/UltraHLE/target/release/btc-ultrahle-configlua-ungetc-fixed.log:8:- Internal name (canonical): Break the Cookie: Sports.app
+/home/berry/UltraHLE/target/release/btc-ultrahle-nsinvocation-visual.log:5:- Display name: BTC: Sports
+/home/berry/UltraHLE/target/release/btc-ultrahle-nsinvocation-visual.log:8:- Internal name (canonical): Break the Cookie: Sports.app
+/home/berry/UltraHLE/target/release/btc-ultrahle-configlua-offset-fixed.log:5:- Display name: BTC: Sports
+/home/berry/UltraHLE/target/release/btc-ultrahle-configlua-offset-fixed.log:8:- Internal name (canonical): Break the Cookie: Sports.app

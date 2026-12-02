@@ -1,0 +1,12 @@
+MegaHLE audio patch for PvZ Great Wall
+
+Changes:
+- src/audio.rs:
+  - Removed the eager CAF PCM cache path that decoded CAFs during AudioFile open/preload.
+  - Restored CAF lazy open using AudioFileInner::LazyCaf.
+  - Removed disabled/silent/huge-preload skip behavior from LazyCaf reads.
+  - LazyCaf now does real caf_decoder::decode_caf_to_pcm on first actual read.
+- src/audio/caf_decoder.rs:
+  - Removed the TEST Mpeg4Aac tiny-silent placeholder path.
+  - Removed the long-AAC tiny-silent placeholder path.
+  - Mpeg4Aac CAF now converts to ADTS and decodes through Symphonia.

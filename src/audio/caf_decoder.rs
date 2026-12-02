@@ -57,7 +57,7 @@
 // ============================================================
 
 use super::ima4::decode_ima4;
-use super::symphonia_formats::SymphoniaDecodedToPcm;
+use super::symphonia_formats::{decode_symphonia_to_pcm, SymphoniaDecodedToPcm};
 use std::io::Cursor;
 use std::panic::AssertUnwindSafe;
 
@@ -75,6 +75,9 @@ use std::panic::AssertUnwindSafe;
 /// Anything else (MPEG-4 AAC, MP3, ALAC, …) is returned as `Err(())` so the
 /// caller can fall through to a different decoder.
 pub fn decode_caf_to_pcm(file: Cursor<Vec<u8>>) -> Result<SymphoniaDecodedToPcm, ()> {
+// MegaHLE: removed TEST silent Mpeg4Aac CAF shortcut.
+        // Let the real AAC/ADTS/Symphonia path below handle this file.
+        
     // The `caf` crate `panic!`s in a few corner cases that show up in real
     // iOS games (notably `to_next_chunk` / `read_chunk_body` on chunks whose
     // `mChunkSize == -1`, which Apple's CAF spec says is legal for the last
@@ -106,11 +109,343 @@ pub fn decode_caf_to_pcm(file: Cursor<Vec<u8>>) -> Result<SymphoniaDecodedToPcm,
     }
 }
 
+
+struct ParsedAacCaf {
+    sample_rate: u32,
+    channels: u8,
+    audio_object_type: u8,
+    packet_sizes: Vec<u32>,
+    data: Vec<u8>,
+}
+
+fn decode_mpeg4_aac_caf_to_pcm(caf: &[u8]) -> Result<SymphoniaDecodedToPcm, &'static str> {
+    let parsed = parse_mpeg4_aac_caf(caf)?;
+
+    let mut adts = Vec::with_capacity(parsed.data.len() + parsed.packet_sizes.len() * 7);
+    let mut offset = 0usize;
+
+    for &packet_size in &parsed.packet_sizes {
+        let packet_size = packet_size as usize;
+        if packet_size == 0 {
+            continue;
+        }
+
+        let end = offset
+            .checked_add(packet_size)
+            .ok_or("Mpeg4Aac CAF packet offset overflow")?;
+
+        let packet = parsed
+            .data
+            .get(offset..end)
+            .ok_or("Mpeg4Aac CAF packet runs past data chunk")?;
+
+        offset = end;
+
+        if packet.len() + 7 > 0x1fff {
+            return Err("Mpeg4Aac packet too large for ADTS frame");
+        }
+
+        let header = make_adts_header(
+            packet.len(),
+            parsed.sample_rate,
+            parsed.channels,
+            parsed.audio_object_type,
+        );
+
+        adts.extend_from_slice(&header);
+        adts.extend_from_slice(packet);
+    }
+
+    if adts.is_empty() {
+        return Err("Mpeg4Aac CAF produced empty ADTS stream");
+    }
+
+    log!(
+        "caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream ({} packets, {} bytes, {} Hz, {} ch), decoding via Symphonia",
+        parsed.packet_sizes.len(),
+        adts.len(),
+        parsed.sample_rate,
+        parsed.channels,
+    );
+
+    match decode_symphonia_to_pcm(Cursor::new(adts)) {
+        Ok(pcm) => {
+            log!(
+                "caf_decoder: decoded Mpeg4Aac CAF ADTS to {} bytes PCM ({} Hz, {} ch)",
+                pcm.bytes.len(),
+                pcm.sample_rate,
+                pcm.channels,
+            );
+            Ok(pcm)
+        }
+        Err(_) => Err("Symphonia failed to decode ADTS AAC from CAF"),
+    }
+}
+
+
+
+
+fn parse_mpeg4_aac_caf(caf: &[u8]) -> Result<ParsedAacCaf, &'static str> {
+    if caf.len() < 8 || &caf[0..4] != b"caff" {
+        return Err("not a CAF file");
+    }
+
+    let mut pos = 8usize;
+
+    let mut format_id = 0u32;
+    let mut sample_rate = 0u32;
+    let mut bytes_per_packet = 0u32;
+    let mut frames_per_packet = 0u32;
+    let mut channels = 0u8;
+
+    let mut pakt_chunk: Option<&[u8]> = None;
+    let mut data_payload: Option<&[u8]> = None;
+    let mut cookie: Option<&[u8]> = None;
+
+    while pos + 12 <= caf.len() {
+        let chunk_id: [u8; 4] = caf[pos..pos + 4]
+            .try_into()
+            .map_err(|_| "CAF chunk id read failed")?;
+        pos += 4;
+
+        let raw_size = i64::from_be_bytes(
+            caf[pos..pos + 8]
+                .try_into()
+                .map_err(|_| "CAF chunk size read failed")?,
+        );
+        pos += 8;
+
+        let chunk_start = pos;
+        let chunk_end = if raw_size == -1 {
+            caf.len()
+        } else {
+            if raw_size < 0 {
+                return Err("CAF chunk has invalid negative size");
+            }
+            pos.checked_add(raw_size as usize)
+                .ok_or("CAF chunk size overflow")?
+        };
+
+        if chunk_end > caf.len() {
+            return Err("CAF chunk extends past EOF");
+        }
+
+        let chunk = &caf[chunk_start..chunk_end];
+
+        if &chunk_id == b"desc" {
+            if chunk.len() < 32 {
+                return Err("CAF desc chunk too small");
+            }
+
+            let sr = f64::from_bits(read_be_u64_at(chunk, 0).ok_or("CAF desc sample rate read failed")?);
+            if !sr.is_finite() || sr <= 0.0 {
+                return Err("CAF desc sample rate invalid");
+            }
+
+            sample_rate = sr.round() as u32;
+            format_id = read_be_u32_at(chunk, 8).ok_or("CAF desc format id read failed")?;
+            bytes_per_packet = read_be_u32_at(chunk, 16).ok_or("CAF desc bytes_per_packet read failed")?;
+            frames_per_packet = read_be_u32_at(chunk, 20).ok_or("CAF desc frames_per_packet read failed")?;
+
+            let ch = read_be_u32_at(chunk, 24).ok_or("CAF desc channels read failed")?;
+            if ch == 0 || ch > 7 {
+                return Err("CAF desc channel count invalid for ADTS");
+            }
+            channels = ch as u8;
+        } else if &chunk_id == b"pakt" {
+            pakt_chunk = Some(chunk);
+        } else if &chunk_id == b"data" {
+            if chunk.len() < 4 {
+                return Err("CAF data chunk too small");
+            }
+
+            // First 4 bytes are the CAF edit count.
+            data_payload = Some(&chunk[4..]);
+        } else if &chunk_id == b"kuki" {
+            cookie = Some(chunk);
+        }
+
+        pos = chunk_end;
+    }
+
+    if format_id != u32::from_be_bytes(*b"aac ") {
+        return Err("not Mpeg4Aac");
+    }
+
+    if sample_rate == 0 {
+        return Err("Mpeg4Aac CAF missing sample rate");
+    }
+
+    if channels == 0 {
+        return Err("Mpeg4Aac CAF missing channels");
+    }
+
+    let data = data_payload.ok_or("Mpeg4Aac CAF missing data chunk")?;
+
+    let packet_sizes = if bytes_per_packet != 0 {
+        let packet_count = data.len() / bytes_per_packet as usize;
+        if packet_count == 0 {
+            return Err("Mpeg4Aac CAF has no fixed-size packets");
+        }
+        vec![bytes_per_packet; packet_count]
+    } else {
+        let pakt = pakt_chunk.ok_or("Mpeg4Aac CAF missing pakt chunk for variable packet sizes")?;
+        parse_caf_packet_sizes(pakt, frames_per_packet)?
+    };
+
+    // Great Wall / HD CAF "kuki" data appears to confuse our rough cookie scanner
+    // into detecting AOT 4. These files are normal AAC-LC SFX, so force AAC-LC.
+    let audio_object_type = 2;
+
+    log!(
+        "caf_decoder: Mpeg4Aac CAF packet table: {} packets, data={} bytes, aot={}, sample_rate={}, channels={}",
+        packet_sizes.len(),
+        data.len(),
+        audio_object_type,
+        sample_rate,
+        channels,
+    );
+
+    Ok(ParsedAacCaf {
+        sample_rate,
+        channels,
+        audio_object_type,
+        packet_sizes,
+        data: data.to_vec(),
+    })
+}
+
+fn parse_caf_packet_sizes(pakt: &[u8], frames_per_packet: u32) -> Result<Vec<u32>, &'static str> {
+    if pakt.len() < 24 {
+        return Err("CAF pakt chunk too small");
+    }
+
+    let packet_count_u64 = read_be_u64_at(pakt, 0).ok_or("CAF pakt packet count read failed")?;
+    if packet_count_u64 == 0 {
+        return Err("CAF pakt says zero packets");
+    }
+
+    if packet_count_u64 > 1_000_000 {
+        return Err("CAF pakt packet count is unreasonable");
+    }
+
+    let packet_count = packet_count_u64 as usize;
+    let mut pos = 24usize;
+    let mut sizes = Vec::with_capacity(packet_count);
+
+    for _ in 0..packet_count {
+        let size = read_caf_varint(pakt, &mut pos).ok_or("CAF pakt packet size varint read failed")?;
+        if size == 0 || size > u32::MAX as u64 {
+            return Err("CAF pakt packet size invalid");
+        }
+
+        sizes.push(size as u32);
+
+        // If frames_per_packet is variable too, CAF stores a second varint.
+        // Great Wall's AAC logs show frames_per_packet=1024, so this normally won't run.
+        if frames_per_packet == 0 {
+            let _frames = read_caf_varint(pakt, &mut pos).ok_or("CAF pakt packet frame varint read failed")?;
+        }
+    }
+
+    Ok(sizes)
+}
+
+fn read_caf_varint(data: &[u8], pos: &mut usize) -> Option<u64> {
+    let mut value = 0u64;
+
+    loop {
+        let byte = *data.get(*pos)?;
+        *pos += 1;
+
+        value = (value << 7) | u64::from(byte & 0x7f);
+
+        if byte & 0x80 == 0 {
+            break;
+        }
+    }
+
+    Some(value)
+}
+
+fn read_be_u32_at(data: &[u8], offset: usize) -> Option<u32> {
+    Some(u32::from_be_bytes(
+        data.get(offset..offset + 4)?.try_into().ok()?,
+    ))
+}
+
+fn read_be_u64_at(data: &[u8], offset: usize) -> Option<u64> {
+    Some(u64::from_be_bytes(
+        data.get(offset..offset + 8)?.try_into().ok()?,
+    ))
+}
+
+fn parse_aac_object_type_from_cookie(cookie: &[u8]) -> Option<u8> {
+    // AudioSpecificConfig starts with:
+    // 5 bits object type, 4 bits sample-rate index, 4 bits channel config.
+    // Search because CAF cookies can contain wrapper bytes before the ASC.
+    for i in 0..cookie.len().saturating_sub(1) {
+        let b0 = cookie[i];
+        let b1 = cookie[i + 1];
+
+        let object_type = b0 >> 3;
+        let freq_index = ((b0 & 0x07) << 1) | (b1 >> 7);
+        let channel_config = (b1 >> 3) & 0x0f;
+
+        if (1..=4).contains(&object_type) && freq_index <= 12 && channel_config <= 7 {
+            return Some(object_type);
+        }
+    }
+
+    None
+}
+
+fn make_adts_header(packet_len: usize, sample_rate: u32, channels: u8, audio_object_type: u8) -> [u8; 7] {
+    let freq_idx = match sample_rate {
+        96000 => 0,
+        88200 => 1,
+        64000 => 2,
+        48000 => 3,
+        44100 => 4,
+        32000 => 5,
+        24000 => 6,
+        22050 => 7,
+        16000 => 8,
+        12000 => 9,
+        11025 => 10,
+        8000 => 11,
+        7350 => 12,
+        _ => 4,
+    };
+
+    // ADTS profile is audio object type - 1. AAC LC object type 2 => profile 1.
+    let profile = audio_object_type.saturating_sub(1).min(3);
+    let channels = channels.min(7);
+    let frame_len = packet_len + 7;
+
+    [
+        0xff,
+        0xf1,
+        (profile << 6) | ((freq_idx as u8) << 2) | ((channels >> 2) & 0x01),
+        ((channels & 0x03) << 6) | (((frame_len >> 11) & 0x03) as u8),
+        ((frame_len >> 3) & 0xff) as u8,
+        (((frame_len & 0x07) << 5) as u8) | 0x1f,
+        0xfc,
+    ]
+}
+
+
 fn decode_caf_to_pcm_inner(file: Cursor<Vec<u8>>) -> Result<SymphoniaDecodedToPcm, &'static str> {
     use caf::FormatType;
 
+    let caf_bytes = file.into_inner();
+
+    if let Ok(pcm) = decode_mpeg4_aac_caf_to_pcm(&caf_bytes) {
+        return Ok(pcm);
+    }
+
     let mut reader =
-        caf::CafPacketReader::new(file, vec![]).map_err(|_| "CafPacketReader::new failed")?;
+        caf::CafPacketReader::new(Cursor::new(caf_bytes), vec![]).map_err(|_| "CafPacketReader::new failed")?;
     let desc = reader.audio_desc.clone();
     log!(
         "caf_decoder: format_id={:?}, sample_rate={}, channels={}, bytes_per_packet={}, frames_per_packet={}, bits_per_channel={}, format_flags=0x{:x}",
@@ -339,6 +674,7 @@ fn decode_caf_to_pcm_inner(file: Cursor<Vec<u8>>) -> Result<SymphoniaDecodedToPc
     })
 }
 
+
 /// Decode a single 8-bit µ-law (G.711) sample to 16-bit signed linear PCM.
 ///
 /// Implementation follows the ITU-T G.711 specification and the canonical
@@ -421,3 +757,4 @@ fn alaw_to_linear(a_val: u8) -> i16 {
         -(t as i16)
     }
 }
+

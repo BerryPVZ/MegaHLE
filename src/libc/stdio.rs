@@ -16,7 +16,7 @@ use crate::libc::string::strlen;
 use crate::mem::{ConstPtr, ConstVoidPtr, GuestUSize, Mem, MutPtr, MutVoidPtr, Ptr, SafeRead};
 use crate::Environment;
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io::Write;
 
 // Standard C functions
@@ -43,6 +43,8 @@ unsafe impl SafeRead for FILE {}
 #[derive(Default)]
 pub struct State {
     file_streams: HashMap<MutPtr<FILE>, FILEHostObject>,
+    // BTC_CONFIG_DEBUG_STDIO
+    debug_config_streams: HashSet<MutPtr<FILE>>,
 }
 impl State {
     fn get_mut(env: &mut Environment) -> &mut Self {
@@ -103,7 +105,11 @@ fn fopen(env: &mut Environment, filename: ConstPtr<u8>, mode: ConstPtr<u8>) -> M
     // even though that's not a real flag. The one thing that is required is for
     // a known basic mode (r/w/a) to come first.
 
+    // BTC_CONFIG_DEBUG_STDIO
+    let filename_debug = String::from_utf8_lossy(env.mem.cstr_at(filename)).into_owned();
+
     let mode = env.mem.cstr_at(mode);
+    let mode_debug = String::from_utf8_lossy(mode).into_owned();
     let [basic_mode @ (b'r' | b'w' | b'a'), flags @ ..] = mode else {
         // Real Apple libc returns NULL + EINVAL for malformed modes. Match
         // that behaviour instead of taking down the host.
@@ -164,6 +170,19 @@ fn fopen(env: &mut Environment, filename: ConstPtr<u8>, mode: ConstPtr<u8>) -> M
                     error: false,
                 },
             );
+
+            // BTC_CONFIG_DEBUG_STDIO
+            if filename_debug.contains("config.lua") {
+                log!(
+                    "BTC CONFIG DEBUG fopen path={:?} mode={:?} file_ptr={:?} fd={}",
+                    filename_debug,
+                    mode_debug,
+                    res,
+                    fd
+                );
+                State::get_mut(env).debug_config_streams.insert(res);
+            }
+
             res
         }
     }
@@ -314,6 +333,24 @@ fn fread(
         }
         bytes_read => {
             let bytes_read: GuestUSize = bytes_read.try_into().unwrap();
+
+            // BTC_CONFIG_DEBUG_STDIO
+            if env.libc_state.stdio.debug_config_streams.contains(&file_ptr) && bytes_read > 0 {
+                let preview_len = bytes_read.min(128);
+                let preview = env.mem.bytes_at(buffer.cast(), preview_len);
+                log!(
+                    "BTC CONFIG DEBUG fread file_ptr={:?} requested={} got={} first_bytes={:02x?}",
+                    file_ptr,
+                    total_size,
+                    bytes_read,
+                    preview
+                );
+                log!(
+                    "BTC CONFIG DEBUG fread text_preview={:?}",
+                    String::from_utf8_lossy(preview)
+                );
+            }
+
             (bytes_read + already_read) / item_size
         }
     }
@@ -331,8 +368,8 @@ fn fgetc(env: &mut Environment, file_ptr: MutPtr<FILE>) -> i32 {
         .stdio
         .get_file_host_obj_mut(&mut env.mem, file_ptr);
     if let Some(pushback) = pushbacks.pop() {
-        let new_offset = posix_io::lseek(env, fd, 1, SEEK_CUR);
-        assert!(new_offset > 0); // TODO: handle error
+        // ungetc() stores bytes in pushbacks without moving the real fd.
+        // Consuming a pushed-back byte must not seek the fd either.
         return pushback.into();
     }
 
@@ -352,7 +389,19 @@ fn fgetc(env: &mut Environment, file_ptr: MutPtr<FILE>) -> i32 {
                 EOF
             } else {
                 let buf: MutPtr<u8> = buffer.cast();
-                env.mem.read(buf) as i32
+                let val = env.mem.read(buf) as i32;
+
+                // BTC_CONFIG_DEBUG_STDIO
+                if env.libc_state.stdio.debug_config_streams.contains(&file_ptr) {
+                    log!(
+                        "BTC CONFIG DEBUG fgetc file_ptr={:?} byte={:#04x} char={:?}",
+                        file_ptr,
+                        val,
+                        char::from_u32(val as u32)
+                    );
+                }
+
+                val
             }
         }
     }
@@ -364,13 +413,12 @@ fn getc(env: &mut Environment, file_ptr: MutPtr<FILE>) -> i32 {
 }
 
 fn ungetc(env: &mut Environment, c: i32, file_ptr: MutPtr<FILE>) -> i32 {
-    assert!(c != EOF); // TODO
-    let FILE { fd } = env.mem.read(file_ptr);
-    let curr_offset = posix_io::lseek(env, fd, 0, SEEK_CUR);
-    assert!(curr_offset > 0);
-    // Note: successful seeking clears EOF indicator
-    let new_offset = posix_io::lseek(env, fd, -1, SEEK_CUR);
-    assert!(new_offset >= 0); // TODO: handle error
+    if c == EOF {
+        return EOF;
+    }
+
+    // Correct stdio behavior: store the byte in the stream pushback buffer.
+    // Do NOT also lseek(fd, -1), or the next fread/fgetc sees the byte twice.
     let FILEHostObject {
         ref mut pushbacks, ..
     } = env
@@ -403,6 +451,23 @@ fn fgets(
     } else {
         env.mem.write(tmp, b'\0');
     }
+
+    // BTC_CONFIG_DEBUG_STDIO
+    if env.libc_state.stdio.debug_config_streams.contains(&stream) {
+        let preview_len = read.min(256);
+        let preview = env.mem.bytes_at(str.cast(), preview_len);
+        log!(
+            "BTC CONFIG DEBUG fgets stream={:?} read={} line_bytes={:02x?}",
+            stream,
+            read,
+            preview
+        );
+        log!(
+            "BTC CONFIG DEBUG fgets text={:?}",
+            String::from_utf8_lossy(preview)
+        );
+    }
+
     str
 }
 
@@ -588,6 +653,9 @@ fn fclose(env: &mut Environment, file_ptr: MutPtr<FILE>) -> i32 {
         );
         return EOF;
     }
+
+    // BTC_CONFIG_DEBUG_STDIO
+    State::get_mut(env).debug_config_streams.remove(&file_ptr);
 
     env.mem.free(file_ptr.cast());
 

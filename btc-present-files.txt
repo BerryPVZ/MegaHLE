@@ -1,0 +1,1308 @@
+src/lib.rs:51:mod window;
+src/lib.rs:203:    #[cfg(windows)]
+src/lib.rs:222:    // MegaHLE: Minion Jump / SheepEscape needs true iPad landscape window
+src/lib.rs:378:                    window::show_error_messagebox(None, e.as_str());
+src/lib.rs:392:                window::show_error_messagebox(None, error_string);
+src/gles/gles3_on_gl3.rs:25:use crate::window::{GLContext, GLVersion, Window};
+src/gles/gles3_on_gl3.rs:64:    fn new(window: &mut Window) -> Result<Self, String> {
+src/gles/gles3_on_gl3.rs:65:        Self::new_with_mode(window, /* advertise_es3= */ true)
+src/gles/gles3_on_gl3.rs:70:        window: &'win mut Window,
+src/gles/gles3_on_gl3.rs:80:            window.make_gl_context_current(&self.gl_ctx);
+src/gles/gles3_on_gl3.rs:89:        gl33::load_with(|s| window.gl_get_proc_address(s));
+src/gles/gles3_on_gl3.rs:90:        super::gles2_raw::load_with(|s| window.gl_get_proc_address(s));
+src/gles/gles3_on_gl3.rs:91:        gles11::load_with(|s| window.gl_get_proc_address(s));
+src/gles/gles3_on_gl3.rs:105:    unsafe fn make_current_unchecked_for_window<'gl_ctx>(
+src/gles/gles3_on_gl3.rs:144:    pub fn new_with_mode(window: &mut Window, advertise_es3: bool) -> Result<Self, String> {
+src/gles/gles3_on_gl3.rs:146:            gl_ctx: window.create_gl_context(GLVersion::GL33Core)?,
+src/gles/gles3_on_gl3.rs:286:        // `present_renderbuffer` and friends, so keep it true.
+src/gles/gles3_on_gl3.rs:747:    unsafe fn GenRenderbuffers(&mut self, n: GLsizei, renderbuffers: *mut GLuint) {
+src/gles/gles3_on_gl3.rs:748:        gl33::GenRenderbuffers(n, renderbuffers)
+src/gles/gles3_on_gl3.rs:753:    unsafe fn IsRenderbuffer(&mut self, renderbuffer: GLuint) -> GLboolean {
+src/gles/gles3_on_gl3.rs:754:        gl33::IsRenderbuffer(renderbuffer)
+src/gles/gles3_on_gl3.rs:759:    unsafe fn BindRenderbuffer(&mut self, target: GLenum, renderbuffer: GLuint) {
+src/gles/gles3_on_gl3.rs:760:        gl33::BindRenderbuffer(target, renderbuffer)
+src/gles/gles3_on_gl3.rs:775:        renderbuffertarget: GLenum,
+src/gles/gles3_on_gl3.rs:776:        renderbuffer: GLuint,
+src/gles/gles3_on_gl3.rs:778:        gl33::FramebufferRenderbuffer(target, attachment, renderbuffertarget, renderbuffer)
+src/gles/gles3_on_gl3.rs:796:    unsafe fn DeleteRenderbuffers(&mut self, n: GLsizei, renderbuffers: *const GLuint) {
+src/gles/gles3_on_gl3.rs:797:        gl33::DeleteRenderbuffers(n, renderbuffers)
+src/gles/gles3_on_gl3.rs:839:    // Framebuffers / renderbuffers (mapped via OES naming → core ES 2 calls)
+src/gles/gles3_on_gl3.rs:859:        renderbuffertarget: GLenum,
+src/gles/gles3_on_gl3.rs:860:        renderbuffer: GLuint,
+src/gles/gles3_on_gl3.rs:862:        gl33::FramebufferRenderbuffer(target, attachment, renderbuffertarget, renderbuffer)
+src/gles/gles3_on_gl3.rs:884:    unsafe fn GenRenderbuffersOES(&mut self, n: GLsizei, renderbuffers: *mut GLuint) {
+src/gles/gles3_on_gl3.rs:885:        gl33::GenRenderbuffers(n, renderbuffers)
+src/gles/gles3_on_gl3.rs:887:    unsafe fn DeleteRenderbuffersOES(&mut self, n: GLsizei, renderbuffers: *const GLuint) {
+src/gles/gles3_on_gl3.rs:888:        gl33::DeleteRenderbuffers(n, renderbuffers)
+src/gles/gles3_on_gl3.rs:890:    unsafe fn BindRenderbufferOES(&mut self, target: GLenum, renderbuffer: GLuint) {
+src/gles/gles3_on_gl3.rs:891:        gl33::BindRenderbuffer(target, renderbuffer)
+src/gles/gles3_on_gl3.rs:893:    unsafe fn IsRenderbufferOES(&mut self, renderbuffer: GLuint) -> GLboolean {
+src/gles/gles3_on_gl3.rs:894:        gl33::IsRenderbuffer(renderbuffer)
+src/gles/gles3_on_gl3.rs:1328:    // keeps the existing `present_renderbuffer` save/restore code paths quiet
+src/gles/gles3_on_gl3.rs:1634:    // -- Framebuffer / renderbuffer --
+src/gles/gles1_native.rs:14:use crate::window::{GLContext, GLVersion, Window};
+src/gles/gles1_native.rs:42:    fn new(window: &mut Window) -> Result<Self, String> {
+src/gles/gles1_native.rs:44:            gl_ctx: window.create_gl_context(GLVersion::GLES11)?,
+src/gles/gles1_native.rs:53:        window: &'win mut Window,
+src/gles/gles1_native.rs:64:            window.make_gl_context_current(&self.gl_ctx);
+src/gles/gles1_native.rs:66:        gles11::load_with(|s| window.gl_get_proc_address(s));
+src/gles/gles1_native.rs:93:    unsafe fn make_current_unchecked_for_window<'gl_ctx>(
+src/gles/gles1_native.rs:593:    // GL_OES_draw_texture
+src/gles/gles1_native.rs:1127:    unsafe fn GenRenderbuffersOES(&mut self, n: GLsizei, renderbuffers: *mut GLuint) {
+src/gles/gles1_native.rs:1128:        gles11::GenRenderbuffersOES(n, renderbuffers)
+src/gles/gles1_native.rs:1130:    unsafe fn IsFramebufferOES(&mut self, renderbuffer: GLuint) -> GLboolean {
+src/gles/gles1_native.rs:1131:        gles11::IsFramebufferOES(renderbuffer)
+src/gles/gles1_native.rs:1133:    unsafe fn IsRenderbufferOES(&mut self, renderbuffer: GLuint) -> GLboolean {
+src/gles/gles1_native.rs:1134:        gles11::IsRenderbufferOES(renderbuffer)
+src/gles/gles1_native.rs:1139:    unsafe fn BindRenderbufferOES(&mut self, target: GLenum, renderbuffer: GLuint) {
+src/gles/gles1_native.rs:1140:        gles11::BindRenderbufferOES(target, renderbuffer)
+src/gles/gles1_native.rs:1155:        renderbuffertarget: GLenum,
+src/gles/gles1_native.rs:1156:        renderbuffer: GLuint,
+src/gles/gles1_native.rs:1158:        gles11::FramebufferRenderbufferOES(target, attachment, renderbuffertarget, renderbuffer)
+src/gles/gles1_native.rs:1193:    unsafe fn DeleteRenderbuffersOES(&mut self, n: GLsizei, renderbuffers: *const GLuint) {
+src/gles/gles1_native.rs:1194:        gles11::DeleteRenderbuffersOES(n, renderbuffers)
+src/gles/gles1_native.rs:1204:    unsafe fn GenRenderbuffers(&mut self, n: GLsizei, renderbuffers: *mut GLuint) {
+src/gles/gles1_native.rs:1205:        self.GenRenderbuffersOES(n, renderbuffers)
+src/gles/gles1_native.rs:1210:    unsafe fn IsRenderbuffer(&mut self, renderbuffer: GLuint) -> GLboolean {
+src/gles/gles1_native.rs:1211:        self.IsRenderbufferOES(renderbuffer)
+src/gles/gles1_native.rs:1216:    unsafe fn BindRenderbuffer(&mut self, target: GLenum, renderbuffer: GLuint) {
+src/gles/gles1_native.rs:1217:        self.BindRenderbufferOES(target, renderbuffer)
+src/gles/gles1_native.rs:1232:        renderbuffertarget: GLenum,
+src/gles/gles1_native.rs:1233:        renderbuffer: GLuint,
+src/gles/gles1_native.rs:1235:        self.FramebufferRenderbufferOES(target, attachment, renderbuffertarget, renderbuffer)
+src/gles/gles1_native.rs:1253:    unsafe fn DeleteRenderbuffers(&mut self, n: GLsizei, renderbuffers: *const GLuint) {
+src/gles/gles1_native.rs:1254:        self.DeleteRenderbuffersOES(n, renderbuffers)
+src/gles/gl_bindings/build.rs:21:            // EXT_framebuffer_blit gives us glBlitFramebufferEXT plus the
+src/gles/gl_bindings/build.rs:26:            // (i.e. blit the multisample sample-FB into the resolve-FB whose
+src/gles/gl_bindings/build.rs:27:            // color renderbuffer is the CAEAGLLayer drawable).
+src/gles/gl_bindings/build.rs:28:            "GL_EXT_framebuffer_blit",
+src/gles/gl_bindings/build.rs:29:            // Required so the underlying GL accepts multisample renderbuffer
+src/gles/gl_bindings/build.rs:55:            "GL_OES_draw_texture",
+src/gles/gles_generic.rs:12:use crate::window::{GLContext, Window};
+src/gles/gles_generic.rs:35:    fn new(window: &mut crate::window::Window) -> Result<Self, String>
+src/gles/gles_generic.rs:44:    /// window reference prevents the thread from yielding while the GLES
+src/gles/gles_generic.rs:49:        window: &'win mut Window,
+src/gles/gles_generic.rs:54:    /// this outside of [crate::window::Window], as this is function exists to
+src/gles/gles_generic.rs:58:    /// that the GLES instance does not outlive the self or window
+src/gles/gles_generic.rs:61:    unsafe fn make_current_unchecked_for_window<'gl_ctx>(
+src/gles/gles_generic.rs:86:    /// `EnableClientState`, `Color4f`, …). Used by `present_renderbuffer` so it
+src/gles/gles_generic.rs:95:    /// `present_renderbuffer` to skip state queries / state restores for
+src/gles/gles_generic.rs:453:    /// `glDrawTex{s,i,x,f}OES` from `GL_OES_draw_texture` — blit the
+src/gles/gles_generic.rs:456:    /// software fallback in `present_renderbuffer`-style code paths; concrete
+src/gles/gles_generic.rs:467:        // Default: do nothing. Most apps that use GL_OES_draw_texture also
+src/gles/gles_generic.rs:836:    unsafe fn GenRenderbuffersOES(&mut self, _n: GLsizei, _renderbuffers: *mut GLuint) {
+src/gles/gles_generic.rs:842:    unsafe fn IsRenderbufferOES(&mut self, _renderbuffer: GLuint) -> GLboolean {
+src/gles/gles_generic.rs:848:    unsafe fn BindRenderbufferOES(&mut self, _target: GLenum, _renderbuffer: GLuint) {
+src/gles/gles_generic.rs:864:        _renderbuffertarget: GLenum,
+src/gles/gles_generic.rs:865:        _renderbuffer: GLuint,
+src/gles/gles_generic.rs:902:    unsafe fn DeleteRenderbuffersOES(&mut self, _n: GLsizei, _renderbuffers: *const GLuint) {
+src/gles/gles_generic.rs:912:    // renderbuffer storage, renders to it, and then resolves into a separate
+src/gles/gles_generic.rs:913:    // "resolve" framebuffer whose color renderbuffer is the CAEAGLLayer
+src/gles/gles_generic.rs:914:    // drawable. `presentRenderbuffer:` is then called on the resolve
+src/gles/gles_generic.rs:915:    // renderbuffer. Without an honest resolve, the resolve renderbuffer stays
+src/gles/gles_generic.rs:940:        // multisample storage to single-sample, so the "sample" renderbuffer
+src/gles/gles_generic.rs:945:        // targets without the extension), so `presentRenderbuffer:`'s
+src/gles/gles_generic.rs:954:             and the bound-FBO source in presentRenderbuffer:"
+src/gles/gles_generic.rs:963:    unsafe fn GenRenderbuffers(&mut self, _n: GLsizei, _renderbuffers: *mut GLuint) {
+src/gles/gles_generic.rs:969:    unsafe fn IsRenderbuffer(&mut self, _renderbuffer: GLuint) -> GLboolean {
+src/gles/gles_generic.rs:975:    unsafe fn BindRenderbuffer(&mut self, _target: GLenum, _renderbuffer: GLuint) {
+src/gles/gles_generic.rs:991:        _renderbuffertarget: GLenum,
+src/gles/gles_generic.rs:992:        _renderbuffer: GLuint,
+src/gles/gles_generic.rs:1012:    unsafe fn DeleteRenderbuffers(&mut self, _n: GLsizei, _renderbuffers: *const GLuint) {
+src/gles/gles_generic.rs:1707:    // -- Framebuffer / renderbuffer (3.0) --
+src/gles/gles2_on_gl3.rs:44:use crate::window::Window;
+src/gles/gles2_on_gl3.rs:58:    fn new(window: &mut Window) -> Result<Self, String> {
+src/gles/gles2_on_gl3.rs:60:            inner: GLES3OnGL3Context::new_with_mode(window, /* advertise_es3= */ false)?,
+src/gles/gles2_on_gl3.rs:66:        window: &'win mut Window,
+src/gles/gles2_on_gl3.rs:71:        self.inner.make_current(window)
+src/gles/gles2_on_gl3.rs:74:    unsafe fn make_current_unchecked_for_window<'gl_ctx>(
+src/gles/gles2_on_gl3.rs:76:        make_current_fn: &mut dyn FnMut(&crate::window::GLContext),
+src/gles/gles2_on_gl3.rs:80:            .make_current_unchecked_for_window(make_current_fn, loader_fn)
+src/gles/gles2_native.rs:18:use crate::window::{GLContext, GLVersion, Window};
+src/gles/gles2_native.rs:47:    fn new(window: &mut Window) -> Result<Self, String> {
+src/gles/gles2_native.rs:49:            gl_ctx: window.create_gl_context(GLVersion::GLES20)?,
+src/gles/gles2_native.rs:59:        window: &'win mut Window,
+src/gles/gles2_native.rs:69:            window.make_gl_context_current(&self.gl_ctx);
+src/gles/gles2_native.rs:71:        gles2::load_with(|s| window.gl_get_proc_address(s));
+src/gles/gles2_native.rs:75:        gles11::load_with(|s| window.gl_get_proc_address(s));
+src/gles/gles2_native.rs:89:    unsafe fn make_current_unchecked_for_window<'gl_ctx>(
+src/gles/gles2_native.rs:829:    unsafe fn GenRenderbuffers(&mut self, n: GLsizei, renderbuffers: *mut GLuint) {
+src/gles/gles2_native.rs:830:        gles2::GenRenderbuffers(n, renderbuffers)
+src/gles/gles2_native.rs:835:    unsafe fn IsRenderbuffer(&mut self, renderbuffer: GLuint) -> GLboolean {
+src/gles/gles2_native.rs:836:        gles2::IsRenderbuffer(renderbuffer)
+src/gles/gles2_native.rs:841:    unsafe fn BindRenderbuffer(&mut self, target: GLenum, renderbuffer: GLuint) {
+src/gles/gles2_native.rs:842:        gles2::BindRenderbuffer(target, renderbuffer)
+src/gles/gles2_native.rs:857:        renderbuffertarget: GLenum,
+src/gles/gles2_native.rs:858:        renderbuffer: GLuint,
+src/gles/gles2_native.rs:860:        gles2::FramebufferRenderbuffer(target, attachment, renderbuffertarget, renderbuffer)
+src/gles/gles2_native.rs:878:    unsafe fn DeleteRenderbuffers(&mut self, n: GLsizei, renderbuffers: *const GLuint) {
+src/gles/gles2_native.rs:879:        gles2::DeleteRenderbuffers(n, renderbuffers)
+src/gles/gles2_native.rs:929:    // Framebuffers / renderbuffers (mapped via OES naming → core ES 2 calls)
+src/gles/gles2_native.rs:949:        renderbuffertarget: GLenum,
+src/gles/gles2_native.rs:950:        renderbuffer: GLuint,
+src/gles/gles2_native.rs:952:        gles2::FramebufferRenderbuffer(target, attachment, renderbuffertarget, renderbuffer)
+src/gles/gles2_native.rs:974:    unsafe fn GenRenderbuffersOES(&mut self, n: GLsizei, renderbuffers: *mut GLuint) {
+src/gles/gles2_native.rs:975:        gles2::GenRenderbuffers(n, renderbuffers)
+src/gles/gles2_native.rs:977:    unsafe fn DeleteRenderbuffersOES(&mut self, n: GLsizei, renderbuffers: *const GLuint) {
+src/gles/gles2_native.rs:978:        gles2::DeleteRenderbuffers(n, renderbuffers)
+src/gles/gles2_native.rs:980:    unsafe fn BindRenderbufferOES(&mut self, target: GLenum, renderbuffer: GLuint) {
+src/gles/gles2_native.rs:981:        gles2::BindRenderbuffer(target, renderbuffer)
+src/gles/gles2_native.rs:983:    unsafe fn IsRenderbufferOES(&mut self, renderbuffer: GLuint) -> GLboolean {
+src/gles/gles2_native.rs:984:        gles2::IsRenderbuffer(renderbuffer)
+src/gles/gles2_native.rs:1445:    // keeps the existing `present_renderbuffer` save/restore code paths quiet
+src/gles/gles1_on_gl2.rs:30:use crate::window::{GLContext, GLVersion, Window};
+src/gles/gles1_on_gl2.rs:434:    fn new(window: &mut Window) -> Result<Self, String> {
+src/gles/gles1_on_gl2.rs:436:            gl_ctx: window.create_gl_context(GLVersion::GL21Compat)?,
+src/gles/gles1_on_gl2.rs:449:        window: &'win mut Window,
+src/gles/gles1_on_gl2.rs:458:            window.make_gl_context_current(&self.gl_ctx);
+src/gles/gles1_on_gl2.rs:460:        gl21::load_with(|s| window.gl_get_proc_address(s));
+src/gles/gles1_on_gl2.rs:468:    unsafe fn make_current_unchecked_for_window<'gl_ctx>(
+src/gles/gles1_on_gl2.rs:2488:    unsafe fn GenRenderbuffersOES(&mut self, n: GLsizei, renderbuffers: *mut GLuint) {
+src/gles/gles1_on_gl2.rs:2489:        gl21::GenRenderbuffersEXT(n, renderbuffers)
+src/gles/gles1_on_gl2.rs:2491:    unsafe fn IsFramebufferOES(&mut self, renderbuffer: GLuint) -> GLboolean {
+src/gles/gles1_on_gl2.rs:2492:        gl21::IsFramebufferEXT(renderbuffer)
+src/gles/gles1_on_gl2.rs:2494:    unsafe fn IsRenderbufferOES(&mut self, renderbuffer: GLuint) -> GLboolean {
+src/gles/gles1_on_gl2.rs:2495:        gl21::IsRenderbufferEXT(renderbuffer)
+src/gles/gles1_on_gl2.rs:2500:    unsafe fn BindRenderbufferOES(&mut self, target: GLenum, renderbuffer: GLuint) {
+src/gles/gles1_on_gl2.rs:2501:        gl21::BindRenderbufferEXT(target, renderbuffer)
+src/gles/gles1_on_gl2.rs:2516:        renderbuffertarget: GLenum,
+src/gles/gles1_on_gl2.rs:2517:        renderbuffer: GLuint,
+src/gles/gles1_on_gl2.rs:2519:        gl21::FramebufferRenderbufferEXT(target, attachment, renderbuffertarget, renderbuffer)
+src/gles/gles1_on_gl2.rs:2554:    unsafe fn DeleteRenderbuffersOES(&mut self, n: GLsizei, renderbuffers: *const GLuint) {
+src/gles/gles1_on_gl2.rs:2555:        gl21::DeleteRenderbuffersEXT(n, renderbuffers)
+src/gles/gles1_on_gl2.rs:2562:    // GL_EXT_framebuffer_blit, which are baseline on every desktop GL that
+src/gles/gles1_on_gl2.rs:2582:        // Figure out the rectangle to blit from the READ framebuffer's color
+src/gles/gles1_on_gl2.rs:2583:        // attachment so that the blit covers exactly the rendered area.
+src/gles/gles1_on_gl2.rs:2591:        // Remember and restore the renderbuffer binding so we don't perturb
+src/gles/gles1_on_gl2.rs:2629:    unsafe fn GenRenderbuffers(&mut self, n: GLsizei, renderbuffers: *mut GLuint) {
+src/gles/gles1_on_gl2.rs:2630:        self.GenRenderbuffersOES(n, renderbuffers)
+src/gles/gles1_on_gl2.rs:2635:    unsafe fn IsRenderbuffer(&mut self, renderbuffer: GLuint) -> GLboolean {
+src/gles/gles1_on_gl2.rs:2636:        self.IsRenderbufferOES(renderbuffer)
+src/gles/gles1_on_gl2.rs:2641:    unsafe fn BindRenderbuffer(&mut self, target: GLenum, renderbuffer: GLuint) {
+src/gles/gles1_on_gl2.rs:2642:        self.BindRenderbufferOES(target, renderbuffer)
+src/gles/gles1_on_gl2.rs:2657:        renderbuffertarget: GLenum,
+src/gles/gles1_on_gl2.rs:2658:        renderbuffer: GLuint,
+src/gles/gles1_on_gl2.rs:2660:        self.FramebufferRenderbufferOES(target, attachment, renderbuffertarget, renderbuffer)
+src/gles/gles1_on_gl2.rs:2678:    unsafe fn DeleteRenderbuffers(&mut self, n: GLsizei, renderbuffers: *const GLuint) {
+src/gles/gles1_on_gl2.rs:2679:        self.DeleteRenderbuffersOES(n, renderbuffers)
+src/gles/present.rs:6://! Utilities for presenting frames to the window using an abstract OpenGL ES
+src/gles/present.rs:43:/// the window. It may be rotated, scaled and/or letterboxed as necessary. The
+src/gles/present.rs:49:    mut viewport: (u32, u32, u32, u32),
+src/gles/present.rs:50:    rotation_matrix: Matrix<2>,
+src/gles/present.rs:54:    // crate::frameworks::opengles::eagl::present_renderbuffer, which handles
+src/gles/present.rs:59:    // Final host blit tuning. This affects the actual quad presenter.
+src/gles/present.rs:61:        let (mut x, mut y, mut w, mut h) = viewport;
+src/gles/present.rs:76:        viewport = (x, y, w, h);
+src/gles/present.rs:77:        println!("MEGAHLE PRESENT FRAME TUNE viewport={:?}", viewport);
+src/gles/present.rs:84:        viewport.0 as _,
+src/gles/present.rs:85:        viewport.1 as _,
+src/gles/present.rs:86:        viewport.2 as _,
+src/gles/present.rs:87:        viewport.3 as _,
+src/gles/present.rs:98:    // Direct final-presenter texture-coordinate rotation. This is stronger than
+src/gles/present.rs:99:    // the EAGL rotation_matrix path because it changes the actual sampled UVs.
+src/gles/present.rs:166:    // Apply the device-rotation matrix to the TEXTURE matrix, but rotate
+src/gles/present.rs:168:    // origin. The naive `LoadMatrixf(rotation_matrix)` rotates around (0, 0),
+src/gles/present.rs:169:    // which sends standard [0, 1]² UVs out of range — e.g. for a 90° rotation
+src/gles/present.rs:173:    // resulting sample of an NPOT texture (renderbuffer is typically
+src/gles/present.rs:176:    // [0, 1]² for any 90°/180°/270°/identity device rotation while
+src/gles/present.rs:178:    let r = Matrix::<4>::from(&rotation_matrix);
+src/gles/present.rs:185:    let centered_rotation = to_center.multiply(&r).multiply(&from_center);
+src/gles/present.rs:187:    gles.LoadMatrixf(centered_rotation.columns().as_ptr() as *const _);
+src/gles/present.rs:195:        let (vx, vy, vw, vh) = viewport;
+src/gles/gles3_native.rs:25:use crate::window::{GLContext, GLVersion, Window};
+src/gles/gles3_native.rs:51:    fn new(window: &mut Window) -> Result<Self, String> {
+src/gles/gles3_native.rs:53:            gl_ctx: window.create_gl_context(GLVersion::GLES30)?,
+src/gles/gles3_native.rs:62:        window: &'win mut Window,
+src/gles/gles3_native.rs:71:            window.make_gl_context_current(&self.gl_ctx);
+src/gles/gles3_native.rs:80:        gles30::load_with(|s| window.gl_get_proc_address(s));
+src/gles/gles3_native.rs:81:        super::gles2_raw::load_with(|s| window.gl_get_proc_address(s));
+src/gles/gles3_native.rs:82:        gles11::load_with(|s| window.gl_get_proc_address(s));
+src/gles/gles3_native.rs:94:    unsafe fn make_current_unchecked_for_window<'gl_ctx>(
+src/gles/gles3_native.rs:224:        // `present_renderbuffer` and friends, so keep it true.
+src/gles/gles3_native.rs:681:    unsafe fn GenRenderbuffers(&mut self, n: GLsizei, renderbuffers: *mut GLuint) {
+src/gles/gles3_native.rs:682:        gles30::GenRenderbuffers(n, renderbuffers)
+src/gles/gles3_native.rs:687:    unsafe fn IsRenderbuffer(&mut self, renderbuffer: GLuint) -> GLboolean {
+src/gles/gles3_native.rs:688:        gles30::IsRenderbuffer(renderbuffer)
+src/gles/gles3_native.rs:693:    unsafe fn BindRenderbuffer(&mut self, target: GLenum, renderbuffer: GLuint) {
+src/gles/gles3_native.rs:694:        gles30::BindRenderbuffer(target, renderbuffer)
+src/gles/gles3_native.rs:709:        renderbuffertarget: GLenum,
+src/gles/gles3_native.rs:710:        renderbuffer: GLuint,
+src/gles/gles3_native.rs:712:        gles30::FramebufferRenderbuffer(target, attachment, renderbuffertarget, renderbuffer)
+src/gles/gles3_native.rs:730:    unsafe fn DeleteRenderbuffers(&mut self, n: GLsizei, renderbuffers: *const GLuint) {
+src/gles/gles3_native.rs:731:        gles30::DeleteRenderbuffers(n, renderbuffers)
+src/gles/gles3_native.rs:781:    // Framebuffers / renderbuffers (mapped via OES naming → core ES 2 calls)
+src/gles/gles3_native.rs:801:        renderbuffertarget: GLenum,
+src/gles/gles3_native.rs:802:        renderbuffer: GLuint,
+src/gles/gles3_native.rs:804:        gles30::FramebufferRenderbuffer(target, attachment, renderbuffertarget, renderbuffer)
+src/gles/gles3_native.rs:826:    unsafe fn GenRenderbuffersOES(&mut self, n: GLsizei, renderbuffers: *mut GLuint) {
+src/gles/gles3_native.rs:827:        gles30::GenRenderbuffers(n, renderbuffers)
+src/gles/gles3_native.rs:829:    unsafe fn DeleteRenderbuffersOES(&mut self, n: GLsizei, renderbuffers: *const GLuint) {
+src/gles/gles3_native.rs:830:        gles30::DeleteRenderbuffers(n, renderbuffers)
+src/gles/gles3_native.rs:832:    unsafe fn BindRenderbufferOES(&mut self, target: GLenum, renderbuffer: GLuint) {
+src/gles/gles3_native.rs:833:        gles30::BindRenderbuffer(target, renderbuffer)
+src/gles/gles3_native.rs:835:    unsafe fn IsRenderbufferOES(&mut self, renderbuffer: GLuint) -> GLboolean {
+src/gles/gles3_native.rs:836:        gles30::IsRenderbuffer(renderbuffer)
+src/gles/gles3_native.rs:1195:    // keeps the existing `present_renderbuffer` save/restore code paths quiet
+src/gles/gles3_native.rs:1501:    // -- Framebuffer / renderbuffer --
+src/matrix.rs:11://!   (e.g. when the screen is rotated)
+src/matrix.rs:113:    pub fn z_rotation(angle: f32) -> Matrix<2> {
+src/matrix.rs:152:    pub fn x_rotation(angle: f32) -> Matrix<3> {
+src/matrix.rs:159:    pub fn y_rotation(angle: f32) -> Matrix<3> {
+src/matrix.rs:333:        // A non-trivial invertible matrix: scale * rotation-like * translation.
+src/audio/openal_soft_wrapper/build.rs:73:    link_lib(if os.eq_ignore_ascii_case("windows") {
+src/libc/netdb.rs:56:const AF_INET_NBO: u16 = (AF_INET as u16).rotate_right(8);
+src/libc/sysctl.rs:121:        let machine_bytes: &'static [u8] = env.window().device_family().machine_name().as_bytes();
+src/libc/string.rs:635:        let window = &haystack_str[i..i + needle_len];
+src/libc/string.rs:636:        if window.eq_ignore_ascii_case(needle_str) {
+src/libc/stdlib.rs:1540:/// `int inflateReset2(z_streamp strm, int windowBits)`
+src/libc/stdlib.rs:1550:/// guest's `inflateReset` (same as calling inflateReset on the stream — window
+src/libc/stdlib.rs:1555:fn inflateReset2(_env: &mut Environment, _strm: MutVoidPtr, _window_bits: i32) -> i32 {
+src/libc/stdlib.rs:1559:    // (which already set window bits) or before any actual inflate call.
+src/libc/stdlib.rs:1563:        "inflateReset2(strm={:?}, windowBits={}) -> Z_OK (stubbed)",
+src/libc/stdlib.rs:1565:        _window_bits
+src/libc/socket.rs:709:                            if cfg!(target_os = "windows") && e.raw_os_error() == Some(10040) =>
+src/libc/socket.rs:788:                            if cfg!(target_os = "windows") && e.raw_os_error() == Some(10040) =>
+src/paths.rs:123:        // directly from src/window.rs. This is just too distant from windowing
+src/paths.rs:176:        let path = if std::env::consts::OS == "windows" {
+src/libc/sys/utsname.rs:47:    let machine_str = env.window().device_family().machine_name();
+src/mem/host.rs:15:#[cfg(windows)]
+src/mem/host.rs:17:    use windows_sys::Win32::System::Memory::{
+src/mem/host.rs:65:#[cfg(windows)]
+src/mem/host.rs:67:    use windows_sys::Win32::System::Memory::{VirtualAlloc, MEM_RESERVE, PAGE_READWRITE};
+src/mem/host.rs:88:#[cfg(windows)]
+src/mem/host.rs:93:    use windows_sys::Win32::System::Memory::{VirtualFree, MEM_RELEASE};
+src/mem/host.rs:120:#[cfg(windows)]
+src/mem/host.rs:137:#[cfg(windows)]
+src/mem/host.rs:140:    use windows_sys::Win32::Foundation::EXCEPTION_ACCESS_VIOLATION;
+src/mem/host.rs:141:    use windows_sys::Win32::System::Diagnostics::Debug::{
+src/mem/host.rs:145:    use windows_sys::Win32::System::Memory::{VirtualAlloc, MEM_COMMIT, PAGE_READWRITE};
+src/audio.rs:66:            .windows(2)
+src/libc/sys/socket.rs:757:                            if cfg!(target_os = "windows") && e.raw_os_error() == Some(10040) =>
+src/libc/sys/socket.rs:831:                            if cfg!(target_os = "windows") && e.raw_os_error() == Some(10040) =>
+src/options.rs:9:use crate::window::{DeviceFamily, DeviceOrientation};
+src/options.rs:39:    pub initial_orientation: DeviceOrientation,
+src/options.rs:58:    pub force_composition: bool,
+src/options.rs:115:            initial_orientation: DeviceOrientation::Portrait,
+src/options.rs:134:            force_composition: false,
+src/options.rs:165:        } else if arg == "--landscape-left" {
+src/options.rs:166:            self.initial_orientation = DeviceOrientation::LandscapeLeft;
+src/options.rs:167:        } else if arg == "--landscape-right" {
+src/options.rs:168:            self.initial_orientation = DeviceOrientation::LandscapeRight;
+src/options.rs:288:            self.force_composition = true;
+src/environment.rs:22:    window,
+src/environment.rs:31:use crate::window::DeviceFamily;
+src/environment.rs:96:    /// The window is only absent when running in headless mode.
+src/environment.rs:97:    pub window: Option<Box<window::Window>>,
+src/environment.rs:270:        // Certain apps need to launch in a non-portrait orientation, and this
+src/environment.rs:271:        // should be handled before creating the window because handling of
+src/environment.rs:272:        // window rotation after-the-fact is somewhat glitchy.
+src/environment.rs:275:        // Only force a non-portrait orientation when the app explicitly
+src/environment.rs:277:        // other modern UIKit binary) routinely declare every orientation
+src/environment.rs:280:        // landscape even when portrait is perfectly fine. Apple's own
+src/environment.rs:284:            .supported_interface_orientations()
+src/environment.rs:286:        if options.initial_orientation == window::DeviceOrientation::Portrait && !portrait_supported
+src/environment.rs:288:            if let Some(&non_portrait_orientation) = bundle
+src/environment.rs:289:                .supported_interface_orientations()
+src/environment.rs:294:                //       to distinguish this kind of orientation change from
+src/environment.rs:296:                options.initial_orientation = match non_portrait_orientation {
+src/environment.rs:298:                    // (UI)DeviceOrientation values (content has to rotate in
+src/environment.rs:299:                    // the opposite direction to how the device rotates).
+src/environment.rs:301:                        window::DeviceOrientation::LandscapeRight
+src/environment.rs:304:                        window::DeviceOrientation::LandscapeLeft
+src/environment.rs:306:                    // This appears to be an older way set the orientation.
+src/environment.rs:308:                    "UIInterfaceOrientationLandscape" => window::DeviceOrientation::LandscapeLeft,
+src/environment.rs:312:                        window::DeviceOrientation::Portrait
+src/environment.rs:317:                            "Warning: Unsupported startup orientation: {:?}; defaulting to Portrait.",
+src/environment.rs:320:                        window::DeviceOrientation::Portrait
+src/environment.rs:323:                log!("App needs non-portrait user interface orientation {:?}, applying device orientation {:?}.", non_portrait_orientation, options.initial_orientation);
+src/environment.rs:373:        let window = if options.headless {
+src/environment.rs:397:            Some(Box::new(window::Window::new(
+src/environment.rs:621:            window,
+src/environment.rs:719:        let window = Some(Box::new(window::Window::new(
+src/environment.rs:764:            window,
+src/environment.rs:825:            window: None,
+src/environment.rs:894:    /// Get a shared reference to the window. Panics if touchHLE is running in
+src/environment.rs:896:    pub fn window(&self) -> &window::Window {
+src/environment.rs:897:        self.window.as_ref().expect(
+src/environment.rs:898:            "Tried to do something that needs a window, but touchHLE is running in headless mode!",
+src/environment.rs:902:    /// Get a mutable reference to the window. Panics if touchHLE is running
+src/environment.rs:904:    pub fn window_mut(&mut self) -> &mut window::Window {
+src/environment.rs:905:        self.window.as_mut().expect(
+src/environment.rs:906:            "Tried to do something that needs a window, but touchHLE is running in headless mode!",
+src/environment.rs:1299:            self.window
+src/environment.rs:1338:            if let Some(w) = self.window.as_mut() {
+src/environment.rs:1357:                    if let Some(window) = env.window.as_mut() {
+src/environment.rs:1358:                        window.on_main_stack = true;
+src/environment.rs:1373:                        window::show_error_messagebox(env.window.as_deref(), error_string);
+src/environment.rs:1402:            if let Some(w) = self.window.as_mut() {
+src/environment.rs:1407:                // To maintain responsiveness when moving the window and so on,
+src/environment.rs:1413:                if let Some(ref mut window) = self.window {
+src/environment.rs:1414:                    window.poll_for_events(&self.options);
+src/environment.rs:1477:                    if let Some(window) = self.window.as_mut() {
+src/environment.rs:1478:                        window.on_main_stack = true;
+src/environment.rs:1488:                        window::show_error_messagebox(self.window.as_deref(), error_string);
+src/environment.rs:2092:    /// Run a function using window and options on the parent stack if we are
+src/environment.rs:2094:    /// [window::Window] functions require to be called inside this function.
+src/environment.rs:2104:        F: FnOnce(&mut window::Window, &mut options::Options) -> R + Send,
+src/environment.rs:2107:            window: &'a mut window::Window,
+src/environment.rs:2117:                    window: self.window.as_mut().unwrap(),
+src/environment.rs:2121:                    wrapped.window.on_main_stack = true;
+src/environment.rs:2122:                    f(wrapped.window, self.options.as_mut())
+src/environment.rs:2124:                self.window.as_mut().unwrap().on_main_stack = false;
+src/environment.rs:2128:            if let Some(w) = self.window.as_mut() {
+src/environment.rs:2131:            f(self.window.as_mut().unwrap(), self.options.as_mut())
+src/environment.rs:2144:        if let Some(w) = self.window.as_mut() {
+src/dyld.rs:257:    // Scan a bounded window of the function body.
+src/window.rs:6://! Abstraction of window setup, OpenGL context creation and event handling.
+src/window.rs:11://! There is currently no separation of concerns between a single window and
+src/window.rs:12://! window system interaction in general, because it is assumed only one window
+src/window.rs:99:fn size_for_orientation(
+src/window.rs:101:    orientation: DeviceOrientation,
+src/window.rs:106:    match orientation {
+src/window.rs:112:fn rotate_fullscreen_size(orientation: DeviceOrientation, screen_size: (u32, u32)) -> (u32, u32) {
+src/window.rs:118:    match orientation {
+src/window.rs:125:/// Tell SDL2 what orientation we want. Only useful on Android.
+src/window.rs:126:fn set_sdl2_orientation(orientation: DeviceOrientation) {
+src/window.rs:130:        match orientation {
+src/window.rs:133:            // iPhone OS content orientations?
+src/window.rs:238:    window: sdl2::video::Window,
+src/window.rs:249:    viewport_y_offset: u32,
+src/window.rs:257:    device_orientation: DeviceOrientation,
+src/window.rs:276:    /// display fullscreen, but SDL2 will let us control the orientation, i.e.
+src/window.rs:298:            // It's important to set context version BEFORE window creation
+src/window.rs:317:        // TODO: some apps specify their orientation in Info.plist, we could use
+src/window.rs:320:        let device_orientation = options.initial_orientation;
+src/window.rs:323:        let mut window = if Self::rotatable_fullscreen() {
+src/window.rs:325:            set_sdl2_orientation(device_orientation);
+src/window.rs:327:            let (width, height) = rotate_fullscreen_size(device_orientation, screen_size);
+src/window.rs:328:            let window = video_ctx
+src/window.rs:329:                .window(title, width, height)
+src/window.rs:334:            window
+src/window.rs:337:            let window = video_ctx
+src/window.rs:338:                .window(title, width, height)
+src/window.rs:343:            window
+src/window.rs:346:                size_for_orientation(device_family, device_orientation, scale_hack);
+src/window.rs:347:            let window = video_ctx
+src/window.rs:348:                .window(title, width, height)
+src/window.rs:353:            window
+src/window.rs:364:            window.set_icon(surface_from_image(&icon));
+src/window.rs:386:        let max_height = window.size().1;
+src/window.rs:388:        let mut window = Window {
+src/window.rs:391:            window,
+src/window.rs:400:            viewport_y_offset: 0,
+src/window.rs:406:            device_orientation,
+src/window.rs:428:        // window, and we also need OpenGL ES for the app's own rendering.
+src/window.rs:429:        let mut gl_ins = create_gles1_ctx_no_parent_stack(&mut window, options);
+src/window.rs:431:            let gl_ctx = gl_ins.make_current(&mut window);
+src/window.rs:434:        window.internal_gl_ins = Some(gl_ins);
+src/window.rs:436:        if window.splash_image.is_some() {
+src/window.rs:437:            window.display_splash();
+src/window.rs:440:        window
+src/window.rs:463:            window: &Window,
+src/window.rs:465:            independent_of_viewport: bool,
+src/window.rs:467:            let (vx, vy, vw, vh) = if independent_of_viewport {
+src/window.rs:468:                let (width, height) = size_for_orientation(
+src/window.rs:469:                    window.device_family,
+src/window.rs:470:                    window.device_orientation,
+src/window.rs:475:                window.viewport()
+src/window.rs:477:            // Clamp into the viewport. On hosts (Android, large desktops) the
+src/window.rs:479:            // letterboxed inside the viewport. Touches landing in the
+src/window.rs:480:            // letterbox bars used to produce out-of-window iOS coordinates
+src/window.rs:481:            // (e.g. y == -91 or y == 570 for a 320x460 portrait window),
+src/window.rs:484:            // the touch directly into the window object, bypassing all
+src/window.rs:485:            // subviews — so taps near the very top/bottom of a landscape
+src/window.rs:487:            // or the in-game chat field. Clamping to the viewport keeps the
+src/window.rs:494:            // rotate
+src/window.rs:495:            let matrix = window.rotation_matrix().inverse().unwrap();
+src/window.rs:498:            let (out_w, out_h) = window.size_unrotated_unscaled();
+src/window.rs:501:            // Keep the result strictly *inside* the iOS window. CGRect
+src/window.rs:504:            // exclusive size of the window — e.g. y == 480 on an iPhone
+src/window.rs:505:            // 480-pt landscape screen — would still cause -[UIWindow
+src/window.rs:514:        fn transform_virt_accel_coords(window: &Window, (in_x, in_y): (i32, i32)) -> (f32, f32) {
+src/window.rs:515:            let (_, _, vw, vh) = window.viewport();
+src/window.rs:537:        fn finger_absolute_coords(window: &Window, (x, y): (f32, f32)) -> (f32, f32) {
+src/window.rs:538:            let (screen_width, screen_height) = window.window.drawable_size();
+src/window.rs:1061:        // Correct for window rotation
+src/window.rs:1062:        let [x, y] = self.rotation_matrix().inverse().unwrap().transform([x, y]);
+src/window.rs:1078:        let x_rotation_range = options.x_tilt_range.to_radians() / 2.0;
+src/window.rs:1079:        let y_rotation_range = options.y_tilt_range.to_radians() / 2.0;
+src/window.rs:1083:        let x_rotation = neutral_x - x_rotation_range * y;
+src/window.rs:1084:        let y_rotation = neutral_y - y_rotation_range * x;
+src/window.rs:1086:            Matrix::<3>::y_rotation(y_rotation).multiply(&Matrix::<3>::x_rotation(x_rotation));
+src/window.rs:1125:        let (vx, vy, vw, vh) = self.viewport();
+src/window.rs:1140:        // Convert to on-screen window co-ordinates
+src/window.rs:1264:        let gl_ctx = self.window.gl_create_context()?;
+src/window.rs:1282:        self.window.gl_make_current(&gl_ctx.0).unwrap();
+src/window.rs:1290:        // bound to the lifetime of window, it can't outlive the internal GL
+src/window.rs:1291:        // context and can't outlive the window.
+src/window.rs:1296:                .make_current_unchecked_for_window(
+src/window.rs:1297:                    &mut |gl_ctx| self.window.gl_make_current(&gl_ctx.0).unwrap(),
+src/window.rs:1309:        let matrix = self.rotation_matrix().multiply(&Matrix::y_flip());
+src/window.rs:1310:        let (vx, vy, vw, vh) = self.viewport();
+src/window.rs:1311:        let viewport = (vx, vy + self.viewport_y_offset(), vw, vh);
+src/window.rs:1320:                .make_current_unchecked_for_window(
+src/window.rs:1321:                    &mut |gl_ctx| self.window.gl_make_current(&gl_ctx.0).unwrap(),
+src/window.rs:1355:                viewport,
+src/window.rs:1363:        self.window.gl_swap_window();
+src/window.rs:1366:        // onto image so we can rotate later if necessary
+src/window.rs:1371:    pub fn swap_window(&self) {
+src/window.rs:1372:        self.window.gl_swap_window();
+src/window.rs:1375:    /// Consider the emulated device to be rotated to a particular orientation.
+src/window.rs:1377:    /// On a PC or laptop, this will make the window be rotated so the app
+src/window.rs:1379:    /// else, because the user can physically rotate the screen.
+src/window.rs:1380:    pub fn rotate_device(&mut self, new_orientation: DeviceOrientation) {
+src/window.rs:1382:            log!("Warning: rotate_device called off main stack, skipping");
+src/window.rs:1385:        if new_orientation == self.device_orientation {
+src/window.rs:1391:                set_sdl2_orientation(new_orientation);
+src/window.rs:1392:                rotate_fullscreen_size(new_orientation, self.window.size())
+src/window.rs:1394:                size_for_orientation(self.device_family, new_orientation, self.scale_hack)
+src/window.rs:1397:            // macOS quirk: when resizing the window, the new framebuffer's size
+src/window.rs:1399:            // viewport is positioned wrong on the y axis for some reason, so we
+src/window.rs:1406:                let (_old_width, old_height) = self.window.size();
+src/window.rs:1408:                self.viewport_y_offset = self.max_height - height;
+src/window.rs:1411:            self.window.set_size(width, height).unwrap();
+src/window.rs:1415:            set_sdl2_orientation(new_orientation);
+src/window.rs:1417:            // only re-do the orientation when changing whether a window is
+src/window.rs:1418:            // "resizeable" (can be rotated). You can't set the resizeable state
+src/window.rs:1419:            // on a fullscreen window, so it must be temporarily stop being
+src/window.rs:1421:            // Apparently, doing this does result in resizing the window.
+src/window.rs:1422:            self.window
+src/window.rs:1426:                let window_raw = self.window.raw();
+src/window.rs:1427:                sdl2_sys::SDL_SetWindowResizable(window_raw, sdl2_sys::SDL_bool::SDL_FALSE);
+src/window.rs:1428:                sdl2_sys::SDL_SetWindowResizable(window_raw, sdl2_sys::SDL_bool::SDL_TRUE);
+src/window.rs:1430:            self.window
+src/window.rs:1435:        self.device_orientation = new_orientation;
+src/window.rs:1446:    /// Returns the current device orientation
+src/window.rs:1447:    pub fn current_rotation(&self) -> DeviceOrientation {
+src/window.rs:1448:        self.device_orientation
+src/window.rs:1451:    /// Get the size in pixels of the window without rotation or scaling.
+src/window.rs:1453:    /// The aspect ratio, scale and orientation reflect the guest app's view of
+src/window.rs:1455:    pub fn size_unrotated_unscaled(&self) -> (u32, u32) {
+src/window.rs:1456:        size_for_orientation(
+src/window.rs:1463:    /// Get the region of the on-screen window (x, y, width, height) used to
+src/window.rs:1467:    /// the world, but the scale and orientation might not.
+src/window.rs:1468:    pub fn viewport(&self) -> (u32, u32, u32, u32) {
+src/window.rs:1470:            size_for_orientation(self.device_family, self.device_orientation, self.scale_hack);
+src/window.rs:1476:        let (screen_width, screen_height) = self.window.drawable_size();
+src/window.rs:1497:    pub fn viewport_y_offset(&self) -> u32 {
+src/window.rs:1499:        return self.viewport_y_offset;
+src/window.rs:1504:    /// Transformation matrix for transforming between the window's co-ordinate
+src/window.rs:1505:    /// space and the app's original co-ordinate space when rotation is in use
+src/window.rs:1506:    /// (see [Self::rotate_device]). This returns a matrix appropriate for
+src/window.rs:1507:    /// rotating texture co-ordinates to display the image in the window; when
+src/window.rs:1509:    pub fn rotation_matrix(&self) -> Matrix<2> {
+src/window.rs:1510:        match self.device_orientation {
+src/window.rs:1512:            DeviceOrientation::LandscapeLeft => Matrix::z_rotation(-FRAC_PI_2),
+src/window.rs:1513:            DeviceOrientation::LandscapeRight => Matrix::z_rotation(FRAC_PI_2),
+src/window.rs:1561:/// The window argument allows for passing in the parent window for the
+src/window.rs:1563:pub fn show_error_messagebox(window: Option<&Window>, error_message: &str) {
+src/window.rs:1564:    if window.is_some_and(|win| !win.on_main_stack) {
+src/window.rs:1587:        window.map(|win| &win.window),
+src/window.rs:1647:    // In headless mode there is no window, and the parent-stack machinery
+src/window.rs:1649:    // closure below doesn't actually use the window, but routing through it
+src/window.rs:1650:    // would still unwrap the absent window and panic. There is no meaningful
+src/window.rs:1653:    if env.window.is_none() {
+src/window.rs:1665:    if env.window.is_none() {
+src/window.rs:1687:    env.on_parent_stack_in_coroutine(move |window, _options| {
+src/window.rs:1705:            Some(&window.window),
+src/bundle.rs:16:use crate::window::DeviceFamily;
+src/bundle.rs:418:    pub fn supported_interface_orientations(&self) -> Vec<&str> {
+src/bundle.rs:420:        // (https://developer.apple.com/documentation/bundleresources/information-property-list/uisupportedinterfaceorientations)
+src/font.rs:505:        // order in order to support rotation. This is worked around by creating
+src/font.rs:598:        // transform and then resample to apply rotation/mirror/etc.
+src/gles.rs:14://!   rotation and scaling.
+src/gles.rs:33://! - [present] provides utilities for presenting frames to the window using an
+src/gles.rs:122:        window: &mut crate::window::Window,
+src/gles.rs:128:            Self::GLES1Native => GLES1NativeContext::new(window).map(boxer),
+src/gles.rs:129:            Self::GLES1OnGL2 => GLES1OnGL2Context::new(window).map(boxer),
+src/gles.rs:137:    env.on_parent_stack_in_coroutine(|window, options| {
+src/gles.rs:138:        create_gles1_ctx_no_parent_stack(window, options)
+src/gles.rs:163:    env.on_parent_stack_in_coroutine(|window, _options| {
+src/gles.rs:164:        assert!(window.on_main_stack());
+src/gles.rs:168:        match GLES2NativeContext::new(window) {
+src/gles.rs:183:        match GLES2OnGL3Context::new(window) {
+src/gles.rs:198:        match GLES1OnGL2Context::new(window) {
+src/gles.rs:218:    env.on_parent_stack_in_coroutine(|window, _options| {
+src/gles.rs:219:        assert!(window.on_main_stack());
+src/gles.rs:223:        match GLES3NativeContext::new(window) {
+src/gles.rs:238:        match GLES3OnGL3Context::new(window) {
+src/gles.rs:253:    window: &mut crate::window::Window,
+src/gles.rs:256:    assert!(window.on_main_stack());
+src/gles.rs:266:        match implementation.construct(window) {
+src/cpu/dynarmic_wrapper/build.rs:19:fn build_type_windows() -> &'static str {
+src/cpu/dynarmic_wrapper/build.rs:21:    if os.eq_ignore_ascii_case("windows") {
+src/cpu/dynarmic_wrapper/build.rs:47:    if (os.eq_ignore_ascii_case("windows") || os.eq_ignore_ascii_case("android"))
+src/cpu/dynarmic_wrapper/build.rs:104:            .join(build_type_windows()),
+src/cpu/dynarmic_wrapper/build.rs:114:            .join(build_type_windows()),
+src/cpu/dynarmic_wrapper/build.rs:122:                .join(build_type_windows()),
+src/fs.rs:348:        if let Some(dup_start) = components.windows(marker.len()).position(|w| w == marker) {
+src/fs.rs:351:                .windows(marker.len())
+src/environment/app_picker.rs:35:use crate::window::DeviceOrientation;
+src/environment/app_picker.rs:145:    orientation_default: bool,
+src/environment/app_picker.rs:146:    orientation_landscape_left: bool,
+src/environment/app_picker.rs:147:    orientation_landscape_right: bool,
+src/environment/app_picker.rs:218:- (())orientationDefault {
+src/environment/app_picker.rs:219:    env.objc.borrow_mut::<AppPickerDelegateHostObject>(this).orientation_default = true;
+src/environment/app_picker.rs:221:- (())orientationLandscapeLeft {
+src/environment/app_picker.rs:222:    env.objc.borrow_mut::<AppPickerDelegateHostObject>(this).orientation_landscape_left = true;
+src/environment/app_picker.rs:224:- (())orientationLandscapeRight {
+src/environment/app_picker.rs:225:    env.objc.borrow_mut::<AppPickerDelegateHostObject>(this).orientation_landscape_right = true;
+src/environment/app_picker.rs:257:            let url_res = crate::window::open_url(env, &url);
+src/environment/app_picker.rs:335:    let window: id = msg_class![env; UIWindow alloc];
+src/environment/app_picker.rs:336:    let window: id = msg![env; window initWithFrame:bounds];
+src/environment/app_picker.rs:341:    () = msg![env; window addSubview:main_view];
+src/environment/app_picker.rs:540:    let mut quick_options_orientation: Option<DeviceOrientation> = None;
+src/environment/app_picker.rs:558:    fn update_orientation_buttons(
+src/environment/app_picker.rs:592:    update_orientation_buttons(
+src/environment/app_picker.rs:594:        &quick_options_stuff.orientation_buttons,
+src/environment/app_picker.rs:595:        quick_options_orientation,
+src/environment/app_picker.rs:603:    () = msg![env; window makeKeyAndVisible];
+src/environment/app_picker.rs:712:        } else if std::mem::take(&mut host_obj.orientation_default) {
+src/environment/app_picker.rs:713:            quick_options_orientation = None;
+src/environment/app_picker.rs:714:            update_orientation_buttons(
+src/environment/app_picker.rs:716:                &quick_options_stuff.orientation_buttons,
+src/environment/app_picker.rs:717:                quick_options_orientation,
+src/environment/app_picker.rs:719:        } else if std::mem::take(&mut host_obj.orientation_landscape_left) {
+src/environment/app_picker.rs:720:            quick_options_orientation = Some(DeviceOrientation::LandscapeLeft);
+src/environment/app_picker.rs:721:            update_orientation_buttons(
+src/environment/app_picker.rs:723:                &quick_options_stuff.orientation_buttons,
+src/environment/app_picker.rs:724:                quick_options_orientation,
+src/environment/app_picker.rs:726:        } else if std::mem::take(&mut host_obj.orientation_landscape_right) {
+src/environment/app_picker.rs:727:            quick_options_orientation = Some(DeviceOrientation::LandscapeRight);
+src/environment/app_picker.rs:728:            update_orientation_buttons(
+src/environment/app_picker.rs:730:                &quick_options_stuff.orientation_buttons,
+src/environment/app_picker.rs:731:                quick_options_orientation,
+src/environment/app_picker.rs:770:    if let Some(orientation) = quick_options_orientation {
+src/environment/app_picker.rs:772:            match orientation {
+src/environment/app_picker.rs:773:                DeviceOrientation::LandscapeLeft => "--landscape-left",
+src/environment/app_picker.rs:774:                DeviceOrientation::LandscapeRight => "--landscape-right",
+src/environment/app_picker.rs:1310:    orientation_buttons: [id; 3],
+src/environment/app_picker.rs:1402:            ("Default", "orientationDefault"),
+src/environment/app_picker.rs:1403:            ("←", "orientationLandscapeLeft"),
+src/environment/app_picker.rs:1404:            ("→", "orientationLandscapeRight"),
+src/environment/app_picker.rs:1421:    let rows = if crate::window::Window::rotatable_fullscreen() {
+src/environment/app_picker.rs:1489:        orientation_buttons: button_rows[1][..].try_into().unwrap(),
+src/objc/messages.rs:1382:                // These are raw 1024x768-ish coords from the current clean orientation.
+src/objc/messages.rs:1542:    // BTC iPad: the app keeps getting a portrait 768x1024 drawable even with --landscape-left.
+src/objc/messages.rs:1543:    // Force the UIKit/EAGLView frame/bounds to real landscape, but do NOT force GL viewport.
+src/objc/messages.rs:1571:    // The host/screen needs to be landscape, but Kobold2D's DeviceOrientation.LandscapeLeft
+src/objc/messages.rs:1572:    // then rotates the Cocos scene inside that landscape surface. Force startup config to
+src/objc/messages.rs:1573:    // not do the internal CCDirector rotation.
+src/objc/messages.rs:1579:            // DeviceOrientation.Portrait = 1. On an already-landscape host surface,
+src/objc/messages.rs:1580:            // this prevents the extra Cocos landscape rotation.
+src/objc/messages.rs:1585:        if btc_sel_name == "setAutorotationType:" {
+src/objc/messages.rs:1586:            // Autorotation.None = 0.
+src/objc/messages.rs:1587:            log!("BTC KKStartupConfig: force setAutorotationType: None(0)");
+src/objc/messages.rs:1591:        if btc_sel_name == "setShouldAutorotateToLandscapeOrientations:" {
+src/objc/messages.rs:1592:            log!("BTC KKStartupConfig: force landscape autorotate false");
+src/objc/messages.rs:1596:        if btc_sel_name == "setShouldAutorotateToPortraitOrientations:" {
+src/objc/messages.rs:1597:            log!("BTC KKStartupConfig: force portrait autorotate true");
+src/objc/messages.rs:1604:    // BTC iPad visual tuning after orientation is mostly sane.
+src/objc/messages.rs:2844:            || sel.contains("viewport")
+src/objc/messages.rs:2995:            || sel_name == "initWithTexture:rect:rotated:"
+src/frameworks/core_location.rs:96:    heading_orientation: CLDeviceOrientation,
+src/frameworks/core_location.rs:153:        heading_orientation: CL_DEVICE_ORIENTATION_PORTRAIT,
+src/frameworks/core_location.rs:241:    env.objc.borrow::<CLLocationManagerHostObject>(this).heading_orientation
+src/frameworks/core_location.rs:248:- (())setHeadingOrientation:(CLDeviceOrientation)orientation {
+src/frameworks/core_location.rs:249:    env.objc.borrow_mut::<CLLocationManagerHostObject>(this).heading_orientation = orientation;
+src/frameworks/uikit/ui_event.rs:96:- (id)touchesForWindow:(id)window {
+src/frameworks/uikit/ui_event.rs:105:            let touch_window: id = msg![env; touch_view window];
+src/frameworks/uikit/ui_event.rs:106:            if touch_window == window {
+src/frameworks/uikit/ui_touch.rs:17:use crate::window::{Coords, Event, FingerId};
+src/frameworks/uikit/ui_touch.rs:36:    pub(super) window: id,
+src/frameworks/uikit/ui_touch.rs:53:        window: nil,
+src/frameworks/uikit/ui_touch.rs:63:    let &mut UITouchHostObject { view, window, .. } = env.objc.borrow_mut(this);
+src/frameworks/uikit/ui_touch.rs:65:    release(env, window);
+src/frameworks/uikit/ui_touch.rs:71:    let &UITouchHostObject { location, window, .. } = env.objc.borrow(this);
+src/frameworks/uikit/ui_touch.rs:73:    let location_in_window: CGPoint = msg![env; window
+src/frameworks/uikit/ui_touch.rs:77:        location_in_window
+src/frameworks/uikit/ui_touch.rs:79:        msg![env; that_view convertPoint:location_in_window fromView:window]
+src/frameworks/uikit/ui_touch.rs:188:    let &UITouchHostObject { previous_location, window, .. } = env.objc.borrow(this);
+src/frameworks/uikit/ui_touch.rs:190:    let location_in_window: CGPoint = msg![env; window
+src/frameworks/uikit/ui_touch.rs:194:        location_in_window
+src/frameworks/uikit/ui_touch.rs:196:        msg![env; that_view convertPoint:location_in_window fromView:window]
+src/frameworks/uikit/ui_touch.rs:249:- (id)window {
+src/frameworks/uikit/ui_touch.rs:250:    env.objc.borrow::<UITouchHostObject>(this).window
+src/frameworks/uikit/ui_touch.rs:275:    // BTC is currently visually rotated/off, but the game logic is still a 640x480 Cocos world.
+src/frameworks/uikit/ui_touch.rs:339:    // In BTC crop mode, subtract the 1024x768 shell's original 640x480 window offset.
+src/frameworks/uikit/ui_touch.rs:364:                "portrait_to_landscape_left" | "pll" => (oy, 480.0 - ox),
+src/frameworks/uikit/ui_touch.rs:366:                // Opposite landscape direction.
+src/frameworks/uikit/ui_touch.rs:367:                "portrait_to_landscape_right" | "plr" => (640.0 - oy, ox),
+src/frameworks/uikit/ui_touch.rs:370:                "landscape_180" | "180" => (640.0 - ox, 480.0 - oy),
+src/frameworks/uikit/ui_touch.rs:471:            window: nil,
+src/frameworks/uikit/ui_touch.rs:522:        let windows = env.framework_state.uikit.ui_view.ui_window.windows.clone();
+src/frameworks/uikit/ui_touch.rs:523:        let found_window = windows.iter().rev().find_map(|&window| {
+src/frameworks/uikit/ui_touch.rs:524:            let location_in_window: CGPoint = msg![env; window
+src/frameworks/uikit/ui_touch.rs:526:            if msg![env; window pointInside:location_in_window withEvent:event] {
+src/frameworks/uikit/ui_touch.rs:527:                Some((window, location_in_window))
+src/frameworks/uikit/ui_touch.rs:534:        let Some((window, location_in_window)) = found_window.or_else(|| {
+src/frameworks/uikit/ui_touch.rs:535:            windows.last().map(|&window| {
+src/frameworks/uikit/ui_touch.rs:539:                    "SUPER HACK: Forcing rejected touch at ({}, {}) into window",
+src/frameworks/uikit/ui_touch.rs:543:                let loc: CGPoint = msg![env; window convertPoint:location fromWindow:nil];
+src/frameworks/uikit/ui_touch.rs:544:                (window, loc)
+src/frameworks/uikit/ui_touch.rs:550:                "Couldn't find ANY window for touch at ({}, {}), discarding",
+src/frameworks/uikit/ui_touch.rs:556:        let mut view: id = msg![env; window hitTest:location_in_window withEvent:event];
+src/frameworks/uikit/ui_touch.rs:558:            log!("SUPER HACK: hitTest failed, forcing touch directly into the window");
+src/frameworks/uikit/ui_touch.rs:559:            view = window;
+src/frameworks/uikit/ui_touch.rs:565:            let lx = location_in_window.x;
+src/frameworks/uikit/ui_touch.rs:566:            let ly = location_in_window.y;
+src/frameworks/uikit/ui_touch.rs:618:        retain(env, window);
+src/frameworks/uikit/ui_touch.rs:622:            t_obj.window = window;
+src/frameworks/foundation/ns_objc_runtime.rs:90:    // state (observed: an app whose main window was never created). Delegate
+src/frameworks/uikit/ui_accelerometer.rs:77:            env.window().print_accelerometer_notice(&env.options);
+src/frameworks/uikit/ui_accelerometer.rs:202:    let (x, y, z) = env.window().get_acceleration(&env.options);
+src/frameworks/foundation/ns_locale.rs:17:use crate::window::{get_preferred_country_codes, get_preferred_language_codes};
+src/frameworks/uikit/ui_keyboard.rs:170:+ (CGSize)defaultSizeForOrientation:(NSInteger)_orientation {
+src/frameworks/uikit/ui_keyboard.rs:175:+ (CGSize)defaultSizeForInterfaceOrientation:(NSInteger)_orientation {
+src/frameworks/foundation/ns_invocation.rs:479:            if selector_name == "setAutorotationType:" {
+src/frameworks/foundation/ns_invocation.rs:480:                let v: i32 = 1; // Autorotation.CCDirector
+src/frameworks/foundation/ns_invocation.rs:482:                log!("BTC FORCE ORIENT ARG: setAutorotationType -> {}", v);
+src/frameworks/foundation/ns_invocation.rs:484:            if selector_name == "setShouldAutorotateToLandscapeOrientations:" {
+src/frameworks/foundation/ns_invocation.rs:487:                log!("BTC FORCE ORIENT ARG: landscape autorotate -> {}", v);
+src/frameworks/foundation/ns_invocation.rs:489:            if selector_name == "setShouldAutorotateToPortraitOrientations:" {
+src/frameworks/foundation/ns_invocation.rs:492:                log!("BTC FORCE ORIENT ARG: portrait autorotate -> {}", v);
+src/frameworks/foundation/ns_invocation.rs:641:            // rotated. Let us test orientation/autrotation config values without
+src/frameworks/foundation/ns_invocation.rs:659:                if sel_name == "setAutorotationType:" {
+src/frameworks/foundation/ns_invocation.rs:699:                    // Tune the BTC Cocos/Kobold view frame after fixing rotation.
+src/frameworks/uikit/ui_application.rs:18:use crate::window::DeviceOrientation;
+src/frameworks/uikit/ui_application.rs:51:// rotates in the opposite direction to how the device is rotated).
+src/frameworks/uikit/ui_application.rs:158:    match env.window().current_rotation() {
+src/frameworks/uikit/ui_application.rs:169:- (())setStatusBarOrientation:(UIInterfaceOrientation)orientation {
+src/frameworks/uikit/ui_application.rs:170:    match orientation {
+src/frameworks/uikit/ui_application.rs:173:            // orientation cannot be determined.  Ignore it.
+src/frameworks/uikit/ui_application.rs:176:            env.on_parent_stack_in_coroutine(|window, _| window.rotate_device(DeviceOrientation::Portrait));
+src/frameworks/uikit/ui_application.rs:179:            env.on_parent_stack_in_coroutine(|window, _| window.rotate_device(DeviceOrientation::LandscapeLeft));
+src/frameworks/uikit/ui_application.rs:182:            env.on_parent_stack_in_coroutine(|window, _| window.rotate_device(DeviceOrientation::LandscapeRight));
+src/frameworks/uikit/ui_application.rs:185:            log!("Warning: Orientation {} not handled yet (ignoring to prevent panic)", orientation);
+src/frameworks/uikit/ui_application.rs:190:- (())setStatusBarOrientation:(UIInterfaceOrientation)orientation
+src/frameworks/uikit/ui_application.rs:193:    msg![env; this setStatusBarOrientation:orientation]
+src/frameworks/uikit/ui_application.rs:197:    !env.window().is_screen_saver_enabled()
+src/frameworks/uikit/ui_application.rs:200:    env.on_parent_stack_in_coroutine(|window, _| window.set_screen_saver_enabled(!disabled))
+src/frameworks/uikit/ui_application.rs:300:    if let Err(e) = crate::window::open_url(env, &url_string) {
+src/frameworks/uikit/ui_application.rs:332:    log_dbg!("UIApplication sendEvent: forwarding to key window");
+src/frameworks/uikit/ui_application.rs:333:    let window: id = msg![env; this keyWindow];
+src/frameworks/uikit/ui_application.rs:334:    if window != nil {
+src/frameworks/uikit/ui_application.rs:335:        msg![env; window sendEvent:event]
+src/frameworks/uikit/ui_application.rs:467:    let Some(key_window) = env
+src/frameworks/uikit/ui_application.rs:471:        .ui_window
+src/frameworks/uikit/ui_application.rs:472:        .key_window else {
+src/frameworks/uikit/ui_application.rs:479:        .ui_window
+src/frameworks/uikit/ui_application.rs:480:        .windows
+src/frameworks/uikit/ui_application.rs:481:        .contains(&key_window));
+src/frameworks/uikit/ui_application.rs:482:    key_window
+src/frameworks/uikit/ui_application.rs:485:- (id)windows {
+src/frameworks/uikit/ui_application.rs:486:    let windows: Vec<id> = (*env
+src/frameworks/uikit/ui_application.rs:490:        .ui_window
+src/frameworks/uikit/ui_application.rs:491:        .windows).to_vec();
+src/frameworks/uikit/ui_application.rs:492:    for window in &windows {
+src/frameworks/uikit/ui_application.rs:493:        retain(env, *window);
+src/frameworks/uikit/ui_application.rs:495:    let windows = ns_array::from_vec(env, windows);
+src/frameworks/uikit/ui_application.rs:496:    autorelease(env, windows)
+src/frameworks/uikit/ui_application.rs:684:        //   4. Set that view controller as the window's rootViewController.
+src/frameworks/uikit/ui_application.rs:685:        //   5. Send -makeKeyAndVisible to the window.
+src/frameworks/uikit/ui_application.rs:686:        //   6. Assign the window to the app delegate's `window` property
+src/frameworks/uikit/ui_application.rs:688:        //      delegates can return the window from `-window` without any
+src/frameworks/uikit/ui_application.rs:706:                    let window: id = msg_class![env; UIWindow alloc];
+src/frameworks/uikit/ui_application.rs:707:                    let window: id = msg![env; window initWithFrame:bounds];
+src/frameworks/uikit/ui_application.rs:709:                    let _: () = msg![env; window setRootViewController:initial_vc];
+src/frameworks/uikit/ui_application.rs:710:                    let _: () = msg![env; window makeKeyAndVisible];
+src/frameworks/uikit/ui_application.rs:714:                        let window_key: id = get_static_str(env, "window");
+src/frameworks/uikit/ui_application.rs:715:                        let _: () = msg![env; delegate setValue:window forKey:window_key];
+src/frameworks/uikit/ui_application.rs:720:                         skipping window setup.",
+src/frameworks/uikit/ui_application.rs:800:                let window: id = msg_class![env; UIWindow alloc];
+src/frameworks/uikit/ui_application.rs:801:                let window: id = msg![env; window initWithFrame:bounds];
+src/frameworks/uikit/ui_application.rs:814:                    () = msg![env; window addSubview:koza_view];
+src/frameworks/uikit/ui_application.rs:817:                let _: () = msg![env; window makeKeyAndVisible];
+src/frameworks/uikit/ui_application.rs:821:                    let window_key: id = get_static_str(env, "window");
+src/frameworks/uikit/ui_application.rs:822:                    let _: () = msg![env; delegate setValue:window forKey:window_key];
+src/frameworks/uikit/ui_application.rs:859:    // the device, so the very first orientation event practically always
+src/frameworks/uikit/ui_application.rs:865:    //   https://developer.apple.com/documentation/uikit/uidevice/1620018-beginGeneratingdeviceorientationn
+src/frameworks/uikit/ui_application.rs:874:                 so apps observing device orientation can finish initializing."
+src/frameworks/uikit/ui_view/ui_alert_view.rs:15:use crate::window;
+src/frameworks/uikit/ui_view/ui_alert_view.rs:270:    let clicked = window::show_alert_dialog(env, &title_str, &message_str, &btn_refs);
+src/frameworks/uikit/ui_view/ui_web_view.rs:601:        .arg(format!("--window-size={},{}", width, height))
+src/frameworks/foundation/ns_object.rs:289:        "window"
+src/frameworks/foundation/ns_object.rs:290:            | "_window"
+src/frameworks/foundation/ns_object.rs:725:        "window"
+src/frameworks/foundation/ns_object.rs:726:            | "_window"
+src/frameworks/uikit/ui_view/ui_window.rs:9://! - [Technical Q&A QA1588: Automatic orientation support for iPhone and iPad apps](https://developer.apple.com/library/archive/qa/qa1588/_index.html)
+src/frameworks/uikit/ui_view/ui_window.rs:10://! - [Technical Q&A QA1688: Why won't my UIViewController rotate with the device?](https://developer.apple.com/library/archive/qa/qa1688/_index.html)
+src/frameworks/uikit/ui_view/ui_window.rs:32:    /// List of visible windows for internal purposes. Non-retaining!
+src/frameworks/uikit/ui_view/ui_window.rs:35:    pub windows: Vec<id>,
+src/frameworks/uikit/ui_view/ui_window.rs:36:    /// The most recent window which received `makeKeyAndVisible` message.
+src/frameworks/uikit/ui_view/ui_window.rs:38:    pub key_window: Option<id>,
+src/frameworks/uikit/ui_view/ui_window.rs:39:    /// Per-window `rootViewController` association (iOS 4+).
+src/frameworks/uikit/ui_view/ui_window.rs:43:    /// of the per-view struct and indexed by window pointer instead. The VC
+src/frameworks/uikit/ui_view/ui_window.rs:44:    /// is retained while the window holds it, mirroring Apple's documented
+src/frameworks/uikit/ui_view/ui_window.rs:61:    // Real UIKit gives the main app window a usable screen-sized frame.
+src/frameworks/uikit/ui_view/ui_window.rs:64:        let (width, height) = env.window().device_family().portrait_size();
+src/frameworks/uikit/ui_view/ui_window.rs:79:    // Undocumented: windows seem to be hidden by default on iOS, unlike views.
+src/frameworks/uikit/ui_view/ui_window.rs:84:    let list = &mut env.framework_state.uikit.ui_view.ui_window.windows;
+src/frameworks/uikit/ui_view/ui_window.rs:87:        "New window: {:?}. New list of all windows: {:?}",
+src/frameworks/uikit/ui_view/ui_window.rs:97:            "MegaHLE: UIWindow setRootViewController window={:?} vc={:?}",
+src/frameworks/uikit/ui_view/ui_window.rs:117:        let window_frame: CGRect = msg![env; this frame];
+src/frameworks/uikit/ui_view/ui_window.rs:122:                "MegaHLE: root VC view had zero frame; setting to window frame {:?}",
+src/frameworks/uikit/ui_view/ui_window.rs:123:                window_frame
+src/frameworks/uikit/ui_view/ui_window.rs:125:            () = msg![env; view setFrame:window_frame];
+src/frameworks/uikit/ui_view/ui_window.rs:139:    // Undocumented: windows seem to be hidden by default on iOS, unlike views.
+src/frameworks/uikit/ui_view/ui_window.rs:147:    // window loaded from a NIB will normally come out at 320x460 and miss
+src/frameworks/uikit/ui_view/ui_window.rs:150:    // sized to the truncated window, producing a visible offset/shift.
+src/frameworks/uikit/ui_view/ui_window.rs:167:    let list = &mut env.framework_state.uikit.ui_view.ui_window.windows;
+src/frameworks/uikit/ui_view/ui_window.rs:170:        "New window: {:?}. New list of all windows: {:?}",
+src/frameworks/uikit/ui_view/ui_window.rs:179:    if let Some(key_window) = env.framework_state.uikit.ui_view.ui_window.key_window {
+src/frameworks/uikit/ui_view/ui_window.rs:180:        if key_window == this {
+src/frameworks/uikit/ui_view/ui_window.rs:181:            env.framework_state.uikit.ui_view.ui_window.key_window = None;
+src/frameworks/uikit/ui_view/ui_window.rs:189:        .ui_window
+src/frameworks/uikit/ui_view/ui_window.rs:195:    let list = &mut env.framework_state.uikit.ui_view.ui_window.windows;
+src/frameworks/uikit/ui_view/ui_window.rs:199:        "Deallocating window {:?}. New list of all windows: {:?}",
+src/frameworks/uikit/ui_view/ui_window.rs:213:// Permissive hit-testing for the application window.
+src/frameworks/uikit/ui_view/ui_window.rs:217:// In touchHLE, however, the host window can be larger than the iPhone's
+src/frameworks/uikit/ui_view/ui_window.rs:218:// virtual screen (Android phones, large desktop windows). Even with the
+src/frameworks/uikit/ui_view/ui_window.rs:220:// the rootViewController's view being rotated for landscape orientation
+src/frameworks/uikit/ui_view/ui_window.rs:222:// that a touch landing on them produces a window-coordinate point just
+src/frameworks/uikit/ui_view/ui_window.rs:231:// the touch we return it; otherwise we fall back to the window itself so
+src/frameworks/uikit/ui_view/ui_window.rs:258:    // TODO: post UIWindowDidResignKeyNotification for previous key window
+src/frameworks/uikit/ui_view/ui_window.rs:259:    env.framework_state.uikit.ui_view.ui_window.key_window = Some(this);
+src/frameworks/uikit/ui_view/ui_window.rs:267:    env.framework_state.uikit.ui_view.ui_window.key_window == Some(this)
+src/frameworks/uikit/ui_view/ui_window.rs:271:    // TODO: We don't currently have send any non-touch events to windows,
+src/frameworks/uikit/ui_view/ui_window.rs:274:    // FIXME: This should also bump the window to the top of the list.
+src/frameworks/uikit/ui_view/ui_window.rs:282:// Legacy iOS 2/3 pattern: [window setContentView:someView]
+src/frameworks/uikit/ui_view/ui_window.rs:296:// Per Apple's [UIWindow Reference](https://developer.apple.com/documentation/uikit/uiwindow/1621581-rootviewcontroller):
+src/frameworks/uikit/ui_view/ui_window.rs:298:// controller installs its `-view` as a full-bounds subview of the window,
+src/frameworks/uikit/ui_view/ui_window.rs:310:        .ui_window
+src/frameworks/uikit/ui_view/ui_window.rs:337:        // the window's bounds. Match the window bounds before adding so
+src/frameworks/uikit/ui_view/ui_window.rs:345:            .ui_window
+src/frameworks/uikit/ui_view/ui_window.rs:352:            .ui_window
+src/frameworks/uikit/ui_view/ui_window.rs:362:        .ui_window
+src/frameworks/uikit/ui_view/ui_window.rs:379:            let window_frame: CGRect = msg![env; this frame];
+src/frameworks/uikit/ui_view/ui_window.rs:382:            if window_frame.size.width != 0.0
+src/frameworks/uikit/ui_view/ui_window.rs:383:                && window_frame.size.height != 0.0
+src/frameworks/uikit/ui_view/ui_window.rs:388:                    "MegaHLE: UIWindow addSubview zero-frame child {:?}; setting to window frame {:?}",
+src/frameworks/uikit/ui_view/ui_window.rs:390:                    window_frame
+src/frameworks/uikit/ui_view/ui_window.rs:392:                () = msg![env; view setFrame:window_frame];
+src/frameworks/uikit/ui_view/ui_window.rs:404:    // to a window, in order to generate the appropriate display-related
+src/frameworks/uikit/ui_view/ui_window.rs:445:    // Support auto-rotation. This is currently only for apps that request a
+src/frameworks/uikit/ui_view/ui_window.rs:446:    // non-portrait interface orientation via Info.plist, as we do not yet
+src/frameworks/uikit/ui_view/ui_window.rs:447:    // support changes of orientation caused by device rotation (TODO).
+src/frameworks/uikit/ui_view/ui_window.rs:448:    // FIXME: It's unclear when and where this auto-rotation is supposed to
+src/frameworks/uikit/ui_view/ui_window.rs:450:    //        controller to a window, so we do it here. QA1688 (see top of file)
+src/frameworks/uikit/ui_view/ui_window.rs:452:    //        auto-rotation rely on rootViewController (a property only found in
+src/frameworks/uikit/ui_view/ui_window.rs:454:    // FIXME: Are we supposed to notify the view somehow of the rotation?
+src/frameworks/uikit/ui_view/ui_window.rs:455:    // FIXME: What do we do if shouldAutorotateToInterfaceOrientation:
+src/frameworks/uikit/ui_view/ui_window.rs:456:    //        returns false? The status bar has already been rotated…
+src/frameworks/uikit/ui_view/ui_window.rs:457:    // FIXME: The device orientation stored on env.window can come from one of
+src/frameworks/uikit/ui_view/ui_window.rs:460:    //        are really equivalent and should all trigger autorotation.
+src/frameworks/uikit/ui_view/ui_window.rs:461:    if let Some(orientation) = match env.window.as_ref().unwrap().current_rotation() {
+src/frameworks/uikit/ui_view/ui_window.rs:462:        crate::window::DeviceOrientation::LandscapeLeft => Some(UIDeviceOrientationLandscapeLeft),
+src/frameworks/uikit/ui_view/ui_window.rs:463:        crate::window::DeviceOrientation::LandscapeRight => Some(UIDeviceOrientationLandscapeRight),
+src/frameworks/uikit/ui_view/ui_window.rs:465:        crate::window::DeviceOrientation::Portrait => None,
+src/frameworks/uikit/ui_view/ui_window.rs:469:        let should = msg![env; vc shouldAutorotateToInterfaceOrientation:orientation];
+src/frameworks/uikit/ui_view/ui_window.rs:470:        log_dbg!("[{:?} shouldAutorotateToInterfaceOrientation:{:?}] => {:?}", vc, orientation, should);
+src/frameworks/uikit/ui_view/ui_window.rs:472:            log_dbg!("App requested autorotation; applying orientation transform to view {:?}.", view);
+src/frameworks/uikit/ui_view/ui_window.rs:473:            let transform = match orientation {
+src/frameworks/uikit/ui_view/ui_window.rs:474:                UIInterfaceOrientationLandscapeLeft => CGAffineTransform::make_rotation(-std::f32::consts::FRAC_PI_2),
+src/frameworks/uikit/ui_view/ui_window.rs:475:                UIInterfaceOrientationLandscapeRight => CGAffineTransform::make_rotation(std::f32::consts::FRAC_PI_2),
+src/frameworks/uikit/ui_view/ui_window.rs:480:                    // isn't reachable from window::DeviceOrientation today).
+src/frameworks/uikit/ui_view/ui_window.rs:482:                    // orientation can't take down the host.
+src/frameworks/uikit/ui_view/ui_window.rs:484:                        "Warning: UIWindow autorotation: unsupported interface orientation {}; using identity transform.",
+src/frameworks/uikit/ui_view/ui_window.rs:491:            let window_frame: CGRect = msg![env; this frame];
+src/frameworks/uikit/ui_view/ui_window.rs:492:            log_dbg!("Window frame: {window_frame:?}");
+src/frameworks/uikit/ui_view/ui_window.rs:498:            // Re-apply the view's old frame to compensate for the rotation
+src/frameworks/uikit/ui_view/ui_window.rs:506:            () = msg![env; view setFrame:window_frame];
+src/frameworks/uikit/ui_view/ui_window.rs:530:// <https://developer.apple.com/documentation/uikit/uiwindow/1621597-screen>:
+src/frameworks/uikit/ui_view/ui_window.rs:531:// `screen` returns the `UIScreen` the window is currently displayed on,
+src/frameworks/uikit/ui_view/ui_window.rs:533:// move a window to an external display. We emulate a single main screen
+src/frameworks/uikit/ui_view/ui_window.rs:537:// unconditionally call `window.screen = UIScreen.mainScreen` during
+src/frameworks/uikit/ui_view/ui_window.rs:561:/// * Apple [UIWindow notifications](https://developer.apple.com/documentation/uikit/uiwindow)
+src/frameworks/uikit/ui_view/ui_control/ui_text_field.rs:13:use crate::frameworks::uikit::ui_view::ui_window::{
+src/frameworks/uikit/ui_view/ui_control/ui_text_field.rs:439:    env.on_parent_stack_in_coroutine(|window, _| window.start_text_input());
+src/frameworks/uikit/ui_view/ui_control/ui_text_field.rs:476:    env.on_parent_stack_in_coroutine(|window, _| window.stop_text_input());
+src/frameworks/uikit/ui_rotation_gesture_recognizer.rs:16://! корректным поведением свойств `rotation` / `velocity`, чтобы приложения
+src/frameworks/uikit/ui_rotation_gesture_recognizer.rs:22://! - <https://developer.apple.com/documentation/uikit/uirotationgesturerecognizer>
+src/frameworks/uikit/ui_rotation_gesture_recognizer.rs:23://! - Свойство `rotation` хранится в радианах, относительно начала жеста.
+src/frameworks/uikit/ui_rotation_gesture_recognizer.rs:37:    rotation: CGFloat,
+src/frameworks/uikit/ui_rotation_gesture_recognizer.rs:57:        rotation: 0.0,
+src/frameworks/uikit/ui_rotation_gesture_recognizer.rs:65:- (CGFloat)rotation {
+src/frameworks/uikit/ui_rotation_gesture_recognizer.rs:66:    env.objc.borrow::<UIRotationGestureRecognizerHostObject>(this).rotation
+src/frameworks/uikit/ui_rotation_gesture_recognizer.rs:69:- (())setRotation:(CGFloat)rotation {
+src/frameworks/uikit/ui_rotation_gesture_recognizer.rs:70:    env.objc.borrow_mut::<UIRotationGestureRecognizerHostObject>(this).rotation = rotation;
+src/frameworks/uikit/ui_image.rs:45:    orientation: NSInteger, // UIImageOrientation
+src/frameworks/uikit/ui_image.rs:70:        orientation: 0, // UIImageOrientationUp
+src/frameworks/uikit/ui_image.rs:144:+ (id)imageWithCGImage:(CGImageRef)cg_image scale:(CGFloat)_scale orientation:(NSInteger)orientation {
+src/frameworks/uikit/ui_image.rs:147:    // the regular initializer and store the orientation. Apps on iOS 5/6
+src/frameworks/uikit/ui_image.rs:149:    // returning `nil` from `[UIImage imageWithCGImage:scale:orientation:]`
+src/frameworks/uikit/ui_image.rs:154:        env.objc.borrow_mut::<UIImageHostObject>(new).orientation = orientation;
+src/frameworks/uikit/ui_image.rs:161:    msg![env; this imageWithCGImage:cg_image scale:scale orientation:(0i32)]
+src/frameworks/uikit/ui_image.rs:170:    host.orientation = 0;
+src/frameworks/uikit/ui_image.rs:261:    env.objc.borrow::<UIImageHostObject>(this).orientation
+src/frameworks/uikit/ui_image.rs:319:// them to the bitmap blit path is not yet implemented. The standard, opaque
+src/frameworks/uikit/ui_device.rs:13:use crate::window::{get_battery_status, BatteryState, DeviceOrientation};
+src/frameworks/uikit/ui_device.rs:53:    generates_device_orientation_notifications: bool,
+src/frameworks/uikit/ui_device.rs:124:    env.framework_state.uikit.ui_device.generates_device_orientation_notifications = true;
+src/frameworks/uikit/ui_device.rs:128:    env.framework_state.uikit.ui_device.generates_device_orientation_notifications = false;
+src/frameworks/uikit/ui_device.rs:131:- (UIDeviceOrientation)orientation {
+src/frameworks/uikit/ui_device.rs:138:    match env.window().current_rotation() {
+src/frameworks/uikit/ui_device.rs:145:- (())setOrientation:(UIDeviceOrientation)orientation {
+src/frameworks/uikit/ui_device.rs:146:    env.window_mut().rotate_device(match orientation {
+src/frameworks/uikit/ui_device.rs:151:            log!("Warning: UIDevice setOrientation:{} not handled, ignoring", orientation);
+src/frameworks/uikit/ui_device.rs:158:    env.framework_state.uikit.ui_device.generates_device_orientation_notifications
+src/frameworks/uikit/ui_screen.rs:69:    // Break the Cookie Sports is a landscape-only Kobold2D/Cocos2D app.
+src/frameworks/uikit/ui_screen.rs:71:    // and Cocos builds a portrait projection even if GL viewport is forced later.
+src/frameworks/uikit/ui_screen.rs:96:    let (width, height) = env.window().device_family().portrait_size();
+src/frameworks/uikit/ui_screen.rs:124:    env.window().device_family().scale_factor() as CGFloat
+src/frameworks/uikit/ui_screen.rs:153:    let (width, height) = env.window().device_family().portrait_size();
+src/frameworks/avfoundation/av_capture.rs:900:- (i32)orientation { 1 /* AVCaptureVideoOrientationPortrait */ }
+src/frameworks/avfoundation/av_capture.rs:901:- (())setOrientation:(i32)_orientation {}
+src/frameworks/uikit/ui_view.rs:25:pub mod ui_window;
+src/frameworks/uikit/ui_view.rs:78:    pub ui_window: ui_window::State,
+src/frameworks/uikit/ui_view.rs:186:fn megahle_minionjump_force_landscape_ccglview(env: &mut Environment, this: id) -> bool {
+src/frameworks/uikit/ui_view.rs:197:fn megahle_minionjump_landscape_rect() -> CGRect {
+src/frameworks/uikit/ui_view.rs:1069:- (id)window {
+src/frameworks/uikit/ui_view.rs:1070:    let mut window: id = env.objc.borrow::<UIViewHostObject>(this).superview;
+src/frameworks/uikit/ui_view.rs:1071:    let window_class = env.objc.get_known_class("UIWindow", &mut env.mem);
+src/frameworks/uikit/ui_view.rs:1072:    while window != nil {
+src/frameworks/uikit/ui_view.rs:1073:        let current_class: Class = msg![env; window class];
+src/frameworks/uikit/ui_view.rs:1074:        if env.objc.class_is_subclass_of(current_class, window_class) { break; }
+src/frameworks/uikit/ui_view.rs:1075:        window = env.objc.borrow::<UIViewHostObject>(window).superview;
+src/frameworks/uikit/ui_view.rs:1077:    window
+src/frameworks/uikit/ui_view.rs:1451:    if megahle_minionjump_force_landscape_ccglview(env, this) {
+src/frameworks/uikit/ui_view.rs:1452:        return megahle_minionjump_landscape_rect();
+src/frameworks/uikit/ui_view.rs:1492:    let frame = if megahle_minionjump_force_landscape_ccglview(env, this) {
+src/frameworks/uikit/ui_view.rs:1493:        megahle_minionjump_landscape_rect()
+src/frameworks/uikit/ui_view.rs:1578:        let window: id = msg![env; this window];
+src/frameworks/uikit/ui_view.rs:1579:        if window == nil { return point; }
+src/frameworks/uikit/ui_view.rs:1580:        return msg![env; this convertPoint:point fromView:window]
+src/frameworks/uikit/ui_view.rs:1603:        let window: id = msg![env; this window];
+src/frameworks/uikit/ui_view.rs:1604:        if window == nil { return point; }
+src/frameworks/uikit/ui_view.rs:1605:        return msg![env; this convertPoint:point toView:window]
+src/frameworks/uikit/ui_view.rs:1628:        let window: id = msg![env; this window];
+src/frameworks/uikit/ui_view.rs:1629:        if window == nil { return rect; }
+src/frameworks/uikit/ui_view.rs:1630:        return msg![env; this convertRect:rect fromView:window]
+src/frameworks/uikit/ui_view.rs:1653:        let window: id = msg![env; this window];
+src/frameworks/uikit/ui_view.rs:1654:        if window == nil { return rect; }
+src/frameworks/uikit/ui_view.rs:1655:        return msg![env; this convertRect:rect toView:window]
+src/frameworks/uikit/ui_storyboard.rs:33:use crate::window::DeviceFamily;
+src/frameworks/uikit/ui_view_controller.rs:96:    //   "Attempts to rotate all windows to the orientation of the device.
+src/frameworks/uikit/ui_view_controller.rs:98:    //    determine what interface orientations are supported. If your view
+src/frameworks/uikit/ui_view_controller.rs:100:    //    call this class method. The system immediately attempts to rotate
+src/frameworks/uikit/ui_view_controller.rs:101:    //    to the new orientation."
+src/frameworks/uikit/ui_view_controller.rs:103:    // touchHLE does not currently perform live device-orientation
+src/frameworks/uikit/ui_view_controller.rs:104:    // rotations — the window is pinned to the orientation the app launched
+src/frameworks/uikit/ui_view_controller.rs:105:    // in. Re-querying supported orientations would therefore not result in
+src/frameworks/uikit/ui_view_controller.rs:108:    // ran in case they wire up rotation handling later.
+src/frameworks/uikit/ui_view_controller.rs:111:         rotation system; treating as a no-op."
+src/frameworks/uikit/ui_view_controller.rs:236:            Some(crate::window::DeviceFamily::iPad) => "~ipad",
+src/frameworks/uikit/ui_view_controller.rs:238:                crate::window::DeviceFamily::iPhone | crate::window::DeviceFamily::iPhone5,
+src/frameworks/uikit/ui_view_controller.rs:484:- (bool)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interface_orientation {
+src/frameworks/uikit/ui_view_controller.rs:485:    interface_orientation == 3 || interface_orientation == 4
+src/frameworks/uikit/ui_view_controller.rs:597:    // Locate a window to host the modal view. Prefer the presenting view's
+src/frameworks/uikit/ui_view_controller.rs:598:    // window (matches Apple's behaviour of presenting on top of the existing
+src/frameworks/uikit/ui_view_controller.rs:599:    // hierarchy). Fall back to the application's key window when the
+src/frameworks/uikit/ui_view_controller.rs:602:    let mut window: id = if presenter_view != nil {
+src/frameworks/uikit/ui_view_controller.rs:603:        msg![env; presenter_view window]
+src/frameworks/uikit/ui_view_controller.rs:607:    if window == nil {
+src/frameworks/uikit/ui_view_controller.rs:609:        window = msg![env; app keyWindow];
+src/frameworks/uikit/ui_view_controller.rs:611:    if window == nil {
+src/frameworks/uikit/ui_view_controller.rs:613:            "WARNING: presentModalViewController: no window found for {:?}",
+src/frameworks/uikit/ui_view_controller.rs:620:    // UIWindow's -addSubview: applies the auto-rotation transform when the
+src/frameworks/uikit/ui_view_controller.rs:622:    // appearance hooks for the new view, so we route through the window
+src/frameworks/uikit/ui_view_controller.rs:624:    () = msg![env; window addSubview:modal_view];
+src/frameworks/uikit/ui_view_controller.rs:750:- (bool)shouldAutorotate {
+src/frameworks/core_motion.rs:18://!   accelerometer + gyroscope: attitude, rotationRate, gravity,
+src/frameworks/core_motion.rs:24://! window's accelerometer reading) to provide real accelerometer data when
+src/frameworks/core_motion.rs:137:    rotation_rate: CMRotationRate,
+src/frameworks/core_motion.rs:149:    rotation_rate: CMRotationRate,
+src/frameworks/core_motion.rs:155:// Helper: read real accelerometer data from SDL sensor via window
+src/frameworks/core_motion.rs:192:    let window = env.window.as_ref()?;
+src/frameworks/core_motion.rs:193:    let (x, y, z) = window.get_acceleration(&env.options);
+src/frameworks/core_motion.rs:270://   - rotationRate (CMRotationRate): measured rotation rate in rad/s
+src/frameworks/core_motion.rs:278:        rotation_rate: CMRotationRate { x: 0.0, y: 0.0, z: 0.0 },
+src/frameworks/core_motion.rs:288:- (f64)_rotationRateX {
+src/frameworks/core_motion.rs:289:    env.objc.borrow::<CMGyroDataHostObject>(this).rotation_rate.x
+src/frameworks/core_motion.rs:291:- (f64)_rotationRateY {
+src/frameworks/core_motion.rs:292:    env.objc.borrow::<CMGyroDataHostObject>(this).rotation_rate.y
+src/frameworks/core_motion.rs:294:- (f64)_rotationRateZ {
+src/frameworks/core_motion.rs:295:    env.objc.borrow::<CMGyroDataHostObject>(this).rotation_rate.z
+src/frameworks/core_motion.rs:305://   - rotationRate (CMRotationRate)
+src/frameworks/core_motion.rs:317:        rotation_rate: CMRotationRate { x: 0.0, y: 0.0, z: 0.0 },
+src/frameworks/core_motion.rs:350:- (f64)_rotationRateX {
+src/frameworks/core_motion.rs:351:    env.objc.borrow::<CMDeviceMotionHostObject>(this).rotation_rate.x
+src/frameworks/core_motion.rs:353:- (f64)_rotationRateY {
+src/frameworks/core_motion.rs:354:    env.objc.borrow::<CMDeviceMotionHostObject>(this).rotation_rate.y
+src/frameworks/core_motion.rs:356:- (f64)_rotationRateZ {
+src/frameworks/core_motion.rs:357:    env.objc.borrow::<CMDeviceMotionHostObject>(this).rotation_rate.z
+src/frameworks/core_motion.rs:583:    // Return zero rotation rate (device is stationary).
+src/frameworks/core_motion.rs:590:        data_host.rotation_rate = CMRotationRate { x: 0.0, y: 0.0, z: 0.0 };
+src/frameworks/core_motion.rs:605:    // - rotationRate = zero
+src/frameworks/core_motion.rs:616:        data_host.rotation_rate = CMRotationRate { x: 0.0, y: 0.0, z: 0.0 };
+src/frameworks/core_animation/ca_keyframe_animation.rs:65:    rotation_mode: id,
+src/frameworks/core_animation/ca_keyframe_animation.rs:277:            rotation_mode: nil, tension_values: nil, continuity_values: nil, bias_values: nil,
+src/frameworks/core_animation/ca_keyframe_animation.rs:295:            rotation_mode, tension_values, continuity_values, bias_values
+src/frameworks/core_animation/ca_keyframe_animation.rs:301:                host.rotation_mode, host.tension_values, host.continuity_values, host.bias_values
+src/frameworks/core_animation/ca_keyframe_animation.rs:315:        if rotation_mode != nil { release(env, rotation_mode); }
+src/frameworks/core_animation/ca_keyframe_animation.rs:417:    - (id)rotationMode { env.objc.borrow::<CAKeyframeAnimationHostObject>(this).rotation_mode }
+src/frameworks/core_animation/ca_keyframe_animation.rs:419:        let old = env.objc.borrow::<CAKeyframeAnimationHostObject>(this).rotation_mode;
+src/frameworks/core_animation/ca_keyframe_animation.rs:421:        env.objc.borrow_mut::<CAKeyframeAnimationHostObject>(this).rotation_mode = val;
+src/frameworks/core_animation/ca_eagl_layer.rs:190:    if env.options.force_composition {
+src/frameworks/core_animation/ca_eagl_layer.rs:194:    let windows = env.framework_state.uikit.ui_view.ui_window.windows.clone();
+src/frameworks/core_animation/ca_eagl_layer.rs:195:    let Some(top_window) = windows
+src/frameworks/core_animation/ca_eagl_layer.rs:198:        .find(|&window| !msg![env; window isHidden])
+src/frameworks/core_animation/ca_eagl_layer.rs:208:    let mut layer: id = msg![env; top_window layer];
+src/frameworks/core_animation/ca_transform3d.rs:211:    /// Build a rotation of `angle` radians about the axis `(x, y, z)`.
+src/frameworks/core_animation/ca_transform3d.rs:216:    pub fn make_rotation(angle: CGFloat, x: CGFloat, y: CGFloat, z: CGFloat) -> Self {
+src/frameworks/core_animation/ca_transform3d.rs:280:    pub fn rotate(self, angle: CGFloat, x: CGFloat, y: CGFloat, z: CGFloat) -> Self {
+src/frameworks/core_animation/ca_transform3d.rs:281:        Self::make_rotation(angle, x, y, z).concat(self)
+src/frameworks/core_animation/ca_transform3d.rs:392:    CATransform3D::make_rotation(angle, x, y, z)
+src/frameworks/core_animation/ca_transform3d.rs:423:    t.rotate(angle, x, y, z)
+src/frameworks/core_animation/ca_transform3d.rs:539:            .rotate(std::f32::consts::FRAC_PI_3, 0.0, 0.0, 1.0);
+src/frameworks/opengles/eagl.rs:40:/// requesting a sRGB-encoded color renderbuffer (per
+src/frameworks/opengles/eagl.rs:94:    /// [super::gles_guest] dispatches calls and how the present-renderbuffer
+src/frameworks/opengles/eagl.rs:97:    /// Mapping of OpenGL ES renderbuffer names to `EAGLDrawable` instances
+src/frameworks/opengles/eagl.rs:99:    renderbuffer_drawable_bindings: Rc<RefCell<HashMap<GLuint, id>>>,
+src/frameworks/opengles/eagl.rs:116:        renderbuffer_drawable_bindings: Rc::new(RefCell::new(HashMap::new())),
+src/frameworks/opengles/eagl.rs:163:    let window = env.window.as_mut().expect("OpenGL ES is not supported in headless mode");
+src/frameworks/opengles/eagl.rs:171:        let _prev_ctx = prev_context.make_current(window);
+src/frameworks/opengles/eagl.rs:173:    env.window.as_mut().unwrap().set_share_with_current_context(true);
+src/frameworks/opengles/eagl.rs:183:    let window = env.window.as_mut().expect("OpenGL ES is not supported in headless mode");
+src/frameworks/opengles/eagl.rs:185:        let gles_ctx = gles_ins.make_current(window);
+src/frameworks/opengles/eagl.rs:192:    env.window.as_mut().unwrap().set_share_with_current_context(false);
+src/frameworks/opengles/eagl.rs:194:    env.objc.borrow_mut::<EAGLContextHostObject>(this).renderbuffer_drawable_bindings = env.objc.borrow::<EAGLContextHostObject>(group).renderbuffer_drawable_bindings.clone();
+src/frameworks/opengles/eagl.rs:218:    let window = env.window.as_mut().expect("OpenGL ES is not supported in headless mode");
+src/frameworks/opengles/eagl.rs:220:        let gles_ctx = gles_ins.make_current(window);
+src/frameworks/opengles/eagl.rs:245:    if Rc::strong_count(&host_obj.renderbuffer_drawable_bindings) == 1 {
+src/frameworks/opengles/eagl.rs:246:        let bindings = std::mem::take(&mut host_obj.renderbuffer_drawable_bindings);
+src/frameworks/opengles/eagl.rs:247:        for (_renderbuffer, drawable) in bindings.take() {
+src/frameworks/opengles/eagl.rs:254:- (bool)renderbufferStorage:(NSUInteger)target
+src/frameworks/opengles/eagl.rs:256:    log!("[EAGLContext renderbufferStorage:{:#x} fromDrawable:{:?}]", target, drawable);
+src/frameworks/opengles/eagl.rs:261:    // `-renderbufferStorage:fromDrawable:` states that passing `nil` for the
+src/frameworks/opengles/eagl.rs:263:    // renderbuffer to a drawable and returns `YES`. touchHLE used to
+src/frameworks/opengles/eagl.rs:266:    // HyperHLE log #5 — calls `renderbufferStorage:fromDrawable:nil`
+src/frameworks/opengles/eagl.rs:269:    // Spec behaviour: look up the currently bound renderbuffer (via
+src/frameworks/opengles/eagl.rs:271:    // (renderbuffer -> drawable) map, and release the retained drawable.
+src/frameworks/opengles/eagl.rs:274:        let window = env
+src/frameworks/opengles/eagl.rs:275:            .window
+src/frameworks/opengles/eagl.rs:278:        let current_renderbuffer = {
+src/frameworks/opengles/eagl.rs:282:                window,
+src/frameworks/opengles/eagl.rs:286:                // renderbuffer binding to remove. Apple-style soft failure.
+src/frameworks/opengles/eagl.rs:288:                    "[EAGLContext renderbufferStorage:{:#x} fromDrawable:nil] \
+src/frameworks/opengles/eagl.rs:296:            let mut renderbuffer: gles11::types::GLint = 0;
+src/frameworks/opengles/eagl.rs:298:                gles.GetIntegerv(gles11::RENDERBUFFER_BINDING_OES, &mut renderbuffer);
+src/frameworks/opengles/eagl.rs:300:            renderbuffer as gles11::types::GLuint
+src/frameworks/opengles/eagl.rs:306:                .renderbuffer_drawable_bindings
+src/frameworks/opengles/eagl.rs:308:                .remove(&current_renderbuffer)
+src/frameworks/opengles/eagl.rs:314:                "[EAGLContext renderbufferStorage:{:#x} fromDrawable:nil]: \
+src/frameworks/opengles/eagl.rs:315:                 no drawable was bound to renderbuffer {} — nothing to unbind.",
+src/frameworks/opengles/eagl.rs:317:                current_renderbuffer
+src/frameworks/opengles/eagl.rs:339:        log!("[renderbufferStorage:{:?} fromDrawable:{:?}] Warning: unhandled format {:?}, using RGBA8", target, drawable, format);
+src/frameworks/opengles/eagl.rs:348:            log!("BTC FORCE EAGL: forcing renderbuffer storage to 1024x768");
+src/frameworks/opengles/eagl.rs:354:            log!("BTC FORCE EAGL: forcing renderbuffer storage to 640x480");
+src/frameworks/opengles/eagl.rs:357:            // MegaHLE: Minion Jump / SheepEscape is a fixed iPad-landscape
+src/frameworks/opengles/eagl.rs:359:            // 1024x768, so the EAGL renderbuffer must match too. If storage
+src/frameworks/opengles/eagl.rs:362:            log!("MegaHLE: Minion Jump forcing EAGL renderbuffer storage to 1024x768");
+src/frameworks/opengles/eagl.rs:374:    let window = env.window.as_mut().expect("OpenGL ES is not supported in headless mode");
+src/frameworks/opengles/eagl.rs:376:    let renderbuffer = {
+src/frameworks/opengles/eagl.rs:383:            window,
+src/frameworks/opengles/eagl.rs:387:                "[EAGLContext renderbufferStorage:{:#x} fromDrawable:{:?}] \
+src/frameworks/opengles/eagl.rs:414:                        "[EAGLContext renderbufferStorage:{:#x} fromDrawable:{:?}] \
+src/frameworks/opengles/eagl.rs:415:                         failed to allocate renderbuffer storage (tried RGBA8 and RGBA4)",
+src/frameworks/opengles/eagl.rs:422:            let mut renderbuffer = 0;
+src/frameworks/opengles/eagl.rs:423:            gles.GetIntegerv(gles11::RENDERBUFFER_BINDING_OES, &mut renderbuffer);
+src/frameworks/opengles/eagl.rs:424:            renderbuffer as _
+src/frameworks/opengles/eagl.rs:430:    let maybe_old_drawable = host_obj.renderbuffer_drawable_bindings.borrow_mut().insert(
+src/frameworks/opengles/eagl.rs:431:        renderbuffer,
+src/frameworks/opengles/eagl.rs:441:- (bool)presentRenderbuffer:(NSUInteger)target {
+src/frameworks/opengles/eagl.rs:447:        env.on_parent_stack_in_coroutine(|window, options| {
+src/frameworks/opengles/eagl.rs:448:            window.poll_for_events(options);
+src/frameworks/opengles/eagl.rs:453:    // First-frame breadcrumb. presentRenderbuffer is called every frame, so a
+src/frameworks/opengles/eagl.rs:456:    log_once!("[EAGLContext presentRenderbuffer:] first call (app reached first frame)");
+src/frameworks/opengles/eagl.rs:458:    // Frame-count milestones. presentRenderbuffer is called every frame, so we
+src/frameworks/opengles/eagl.rs:470:                "[EAGLContext presentRenderbuffer:] frame {} reached (render loop is alive)",
+src/frameworks/opengles/eagl.rs:495:    let window = env.window.as_mut().expect("OpenGL ES is not supported in headless mode");
+src/frameworks/opengles/eagl.rs:496:    let Some(mut gles) = super::sync_context(&mut env.framework_state.opengles, &mut env.objc, window, env.current_thread) else {
+src/frameworks/opengles/eagl.rs:498:        // the current context for `presentRenderbuffer:` to succeed; the
+src/frameworks/opengles/eagl.rs:504:            "[EAGLContext presentRenderbuffer:{:#x}] called with no current \
+src/frameworks/opengles/eagl.rs:515:    let renderbuffer: GLuint = unsafe {
+src/frameworks/opengles/eagl.rs:516:        let mut renderbuffer = 0;
+src/frameworks/opengles/eagl.rs:517:        gles.GetIntegerv(gles11::RENDERBUFFER_BINDING_OES, &mut renderbuffer);
+src/frameworks/opengles/eagl.rs:518:        renderbuffer as _
+src/frameworks/opengles/eagl.rs:526:        .renderbuffer_drawable_bindings
+src/frameworks/opengles/eagl.rs:528:        .get(&renderbuffer) else {
+src/frameworks/opengles/eagl.rs:529:        log_dbg!("Can't present a renderbuffer {:?} not bound to a drawable!", renderbuffer);
+src/frameworks/opengles/eagl.rs:537:            "Layer {:?} is the fullscreen layer, presenting renderbuffer {:?} directly (fast path).",
+src/frameworks/opengles/eagl.rs:539:            renderbuffer,
+src/frameworks/opengles/eagl.rs:543:            present_renderbuffer(env);
+src/frameworks/opengles/eagl.rs:552:                "Layer {:?} is not the fullscreen layer {:?}, skipping presentation of renderbuffer {:?}!",
+src/frameworks/opengles/eagl.rs:555:                renderbuffer,
+src/frameworks/opengles/eagl.rs:569:            "There is no fullscreen layer, presenting renderbuffer {:?} to layer {:?} by copying to RAM (slow path).",
+src/frameworks/opengles/eagl.rs:570:            renderbuffer,
+src/frameworks/opengles/eagl.rs:579:                env.window.as_mut().unwrap(),
+src/frameworks/opengles/eagl.rs:583:                Some(mut gles) => Some(unsafe { read_renderbuffer(gles.as_mut(), pixels_vec) }),
+src/frameworks/opengles/eagl.rs:586:                        "[EAGLContext presentRenderbuffer:{:#x}] lost GL \
+src/frameworks/opengles/eagl.rs:606:        // Animation compositor runs. The compositor is normally driven from
+src/frameworks/opengles/eagl.rs:612:        // Apple's documentation for `-[EAGLContext presentRenderbuffer:]`
+src/frameworks/opengles/eagl.rs:613:        // states that the contents of the renderbuffer are displayed when
+src/frameworks/opengles/eagl.rs:616:        // in step with the rendered frame — drive the compositor here
+src/frameworks/opengles/eagl.rs:618:        // so the compositor's 60Hz throttle doesn't suppress this tick;
+src/frameworks/opengles/eagl.rs:637:/// The real iPhone OS seems to force 60Hz v-sync in `presentRenderbuffer:`.
+src/frameworks/opengles/eagl.rs:733:unsafe fn get_renderbuffer_size(gles: &mut dyn GLES) -> (GLsizei, GLsizei) {
+src/frameworks/opengles/eagl.rs:749:/// Copies the pixels in a renderbuffer bound to `GL_RENDERBUFFER_BINDING_OES`
+src/frameworks/opengles/eagl.rs:758:unsafe fn read_renderbuffer(gles: &mut dyn GLES, mut pixel_buffer: Vec<u8>) -> (Vec<u8>, u32, u32) {
+src/frameworks/opengles/eagl.rs:759:    let renderbuffer: GLuint = get_int(gles, gles11::RENDERBUFFER_BINDING_OES) as _;
+src/frameworks/opengles/eagl.rs:760:    let (width, height) = get_renderbuffer_size(gles);
+src/frameworks/opengles/eagl.rs:768:    // Create a framebuffer we can use to read from the renderbuffer
+src/frameworks/opengles/eagl.rs:776:        renderbuffer,
+src/frameworks/opengles/eagl.rs:780:    // isn't guaranteed to be resolved to the renderbuffer's main memory
+src/frameworks/opengles/eagl.rs:822:/// Shader-based variant of the renderbuffer presenter, used when the
+src/frameworks/opengles/eagl.rs:830:unsafe fn present_renderbuffer_es2(
+src/frameworks/opengles/eagl.rs:832:    viewport: (u32, u32, u32, u32),
+src/frameworks/opengles/eagl.rs:833:    rotation_matrix: crate::matrix::Matrix<2>,
+src/frameworks/opengles/eagl.rs:851:    let mut old_viewport = [0i32; 4];
+src/frameworks/opengles/eagl.rs:852:    gles.GetIntegerv(gles2::VIEWPORT, old_viewport.as_mut_ptr());
+src/frameworks/opengles/eagl.rs:870:    // Resolve renderbuffer → texture via a temporary FBO + glCopyTexImage2D,
+src/frameworks/opengles/eagl.rs:872:    let mut renderbuffer: GLint = 0;
+src/frameworks/opengles/eagl.rs:873:    gles.GetIntegerv(gles2::RENDERBUFFER_BINDING, &mut renderbuffer);
+src/frameworks/opengles/eagl.rs:889:        renderbuffer as GLuint,
+src/frameworks/opengles/eagl.rs:921:    // Configure the destination viewport (the window) and clear.
+src/frameworks/opengles/eagl.rs:923:        viewport.0 as _,
+src/frameworks/opengles/eagl.rs:924:        viewport.1 as _,
+src/frameworks/opengles/eagl.rs:925:        viewport.2 as _,
+src/frameworks/opengles/eagl.rs:926:        viewport.3 as _,
+src/frameworks/opengles/eagl.rs:940:        log!("Warning: present_renderbuffer_es2: present shader unavailable, skipping frame.");
+src/frameworks/opengles/eagl.rs:961:            old_viewport[0],
+src/frameworks/opengles/eagl.rs:962:            old_viewport[1],
+src/frameworks/opengles/eagl.rs:963:            old_viewport[2] as _,
+src/frameworks/opengles/eagl.rs:964:            old_viewport[3] as _,
+src/frameworks/opengles/eagl.rs:988:    let m = crate::matrix::Matrix::<4>::from(&rotation_matrix);
+src/frameworks/opengles/eagl.rs:997:    // Pixel-coordinate quad covering the whole viewport.
+src/frameworks/opengles/eagl.rs:1031:        let (vx, vy, vw, vh) = viewport;
+src/frameworks/opengles/eagl.rs:1073:        old_viewport[0],
+src/frameworks/opengles/eagl.rs:1074:        old_viewport[1],
+src/frameworks/opengles/eagl.rs:1075:        old_viewport[2] as _,
+src/frameworks/opengles/eagl.rs:1076:        old_viewport[3] as _,
+src/frameworks/opengles/eagl.rs:1218:/// Copies the pixels in a renderbuffer bound to `GL_RENDERBUFFER_BINDING_OES`
+src/frameworks/opengles/eagl.rs:1222:unsafe fn present_renderbuffer(env: &mut Environment) {
+src/frameworks/opengles/eagl.rs:1228:    let mut viewport = env.window.as_mut().unwrap().viewport();
+src/frameworks/opengles/eagl.rs:1232:    // orientation/renderbuffer are fixed. This affects only the host blit.
+src/frameworks/opengles/eagl.rs:1234:        let (mut vx, mut vy, mut vw, mut vh) = viewport;
+src/frameworks/opengles/eagl.rs:1249:        viewport = (vx, vy, vw, vh);
+src/frameworks/opengles/eagl.rs:1250:        log!("BTC PRESENT VIEWPORT: {:?}", viewport);
+src/frameworks/opengles/eagl.rs:1252:    let device_family = env.window.as_mut().unwrap().device_family();
+src/frameworks/opengles/eagl.rs:1253:    let device_orientation = env.window.as_mut().unwrap().current_rotation();
+src/frameworks/opengles/eagl.rs:1254:    // For iPad apps in a non-portrait orientation, the UIKit auto-rotation
+src/frameworks/opengles/eagl.rs:1255:    // path (`UIWindow addSubview:` in ui_window.rs) applies a rotation
+src/frameworks/opengles/eagl.rs:1258:    // bounds, ends up rotated for landscape display when Core Animation
+src/frameworks/opengles/eagl.rs:1260:    // call `presentRenderbuffer:` directly, so we have to replicate that
+src/frameworks/opengles/eagl.rs:1261:    // additional rotation here. Without it, iPad landscape games (e.g.
+src/frameworks/opengles/eagl.rs:1262:    // Plants vs. Zombies HD) render upside-down. iPhone-only landscape
+src/frameworks/opengles/eagl.rs:1263:    // games (e.g. Plants vs. Zombies, the iPhone version) typically rotate
+src/frameworks/opengles/eagl.rs:1264:    // their drawing themselves, so we must NOT apply the extra rotation
+src/frameworks/opengles/eagl.rs:1272:    let needs_autorotation_compensation = !is_minionjump && !is_btc_sports
+src/frameworks/opengles/eagl.rs:1273:        && matches!(device_family, crate::window::DeviceFamily::iPad)
+src/frameworks/opengles/eagl.rs:1275:            device_orientation,
+src/frameworks/opengles/eagl.rs:1276:            crate::window::DeviceOrientation::Portrait
+src/frameworks/opengles/eagl.rs:1279:    let rotation_matrix = if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/eagl.rs:1281:        // Use the same iPad landscape presenter compensation as normal apps.
+src/frameworks/opengles/eagl.rs:1282:        // The raw 90/270 test path was not correcting BTC's final orientation.
+src/frameworks/opengles/eagl.rs:1289:            "identity" | "0" => crate::matrix::Matrix::z_rotation(0.0),
+src/frameworks/opengles/eagl.rs:1290:            "90" => env.window.as_mut().unwrap().rotation_matrix(),
+src/frameworks/opengles/eagl.rs:1291:            "-90" | "270" => env.window.as_mut().unwrap().rotation_matrix()
+src/frameworks/opengles/eagl.rs:1292:                .multiply(&crate::matrix::Matrix::z_rotation(std::f32::consts::PI)),
+src/frameworks/opengles/eagl.rs:1293:            "180" => crate::matrix::Matrix::z_rotation(std::f32::consts::PI),
+src/frameworks/opengles/eagl.rs:1294:            "normal" | "compensated" => env.window.as_mut().unwrap().rotation_matrix()
+src/frameworks/opengles/eagl.rs:1295:                .multiply(&crate::matrix::Matrix::z_rotation(std::f32::consts::PI)),
+src/frameworks/opengles/eagl.rs:1298:                env.window.as_mut().unwrap().rotation_matrix()
+src/frameworks/opengles/eagl.rs:1299:                    .multiply(&crate::matrix::Matrix::z_rotation(std::f32::consts::PI))
+src/frameworks/opengles/eagl.rs:1303:        crate::matrix::Matrix::z_rotation(0.0)
+src/frameworks/opengles/eagl.rs:1304:    } else if needs_autorotation_compensation {
+src/frameworks/opengles/eagl.rs:1305:        env.window
+src/frameworks/opengles/eagl.rs:1308:            .rotation_matrix()
+src/frameworks/opengles/eagl.rs:1309:            .multiply(&crate::matrix::Matrix::z_rotation(std::f32::consts::PI))
+src/frameworks/opengles/eagl.rs:1311:        env.window.as_mut().unwrap().rotation_matrix()
+src/frameworks/opengles/eagl.rs:1313:    let virtual_cursor_visible_at = env.window.as_mut().unwrap().virtual_cursor_visible_at();
+src/frameworks/opengles/eagl.rs:1321:        // returned `true` from `presentRenderbuffer:` (since the renderbuffer
+src/frameworks/opengles/eagl.rs:1322:        // existed in `renderbuffer_drawable_bindings`), so the only thing
+src/frameworks/opengles/eagl.rs:1324:        // a single SDL swap so the window keeps animating. Without this
+src/frameworks/opengles/eagl.rs:1329:            "present_renderbuffer: no current GL context for thread {}; \
+src/frameworks/opengles/eagl.rs:1330:             skipping host present and swapping window only.",
+src/frameworks/opengles/eagl.rs:1333:        if let Some(window) = env.window.as_ref() {
+src/frameworks/opengles/eagl.rs:1334:            window.swap_window();
+src/frameworks/opengles/eagl.rs:1339:    let mut gles_boxed = gles_ctx.make_current(env.window.as_mut().unwrap());
+src/frameworks/opengles/eagl.rs:1344:    // present_renderbuffer and logs the *first* time each named section
+src/frameworks/opengles/eagl.rs:1372:                "[--trace-gl-errors] present_renderbuffer: section {:?} produced GL error {:#x} [this log will only be shown once]",
+src/frameworks/opengles/eagl.rs:1382:    // happened before presentRenderbuffer:.
+src/frameworks/opengles/eagl.rs:1396:        present_renderbuffer_es2(gles, viewport, rotation_matrix, virtual_cursor_visible_at);
+src/frameworks/opengles/eagl.rs:1398:        env.window.as_ref().unwrap().swap_window();
+src/frameworks/opengles/eagl.rs:1402:    // We can't directly copy the content of the renderbuffer to the default
+src/frameworks/opengles/eagl.rs:1403:    // framebuffer (the window), but if we attach it to a framebuffer object, we
+src/frameworks/opengles/eagl.rs:1406:    // rotated, scaled or letterboxed as appropriate.
+src/frameworks/opengles/eagl.rs:1408:    let renderbuffer: GLuint = get_int(gles, gles11::RENDERBUFFER_BINDING_OES) as _;
+src/frameworks/opengles/eagl.rs:1409:    let (width, height) = get_renderbuffer_size(gles);
+src/frameworks/opengles/eagl.rs:1417:            "after renderbuffer-size queries",
+src/frameworks/opengles/eagl.rs:1426:                "First present_renderbuffer ES1.1 path: renderbuffer={} size={}x{} (npot_w={} npot_h={}) [this log will only be shown once]",
+src/frameworks/opengles/eagl.rs:1427:                renderbuffer,
+src/frameworks/opengles/eagl.rs:1452:    // the draws the app issued into the renderbuffer may still live in
+src/frameworks/opengles/eagl.rs:1454:    // -presentRenderbuffer:. They are only "resolved" to the
+src/frameworks/opengles/eagl.rs:1455:    // renderbuffer's actual main-memory storage at well-defined points,
+src/frameworks/opengles/eagl.rs:1460:    // attach the app's renderbuffer to it, and CopyTexImage2D from
+src/frameworks/opengles/eagl.rs:1464:    // produces an all-zero renderbuffer. The renderbuffer-content probe
+src/frameworks/opengles/eagl.rs:1471:    // resolving it to the renderbuffer's main memory. By the time
+src/frameworks/opengles/eagl.rs:1472:    // CopyTexImage2D runs against `src_framebuffer`, the renderbuffer
+src/frameworks/opengles/eagl.rs:1479:    // FBO already has the renderbuffer attached at color attachment 0
+src/frameworks/opengles/eagl.rs:1487:    // a renderbuffer-attached attachment, since FBO 0 has no such
+src/frameworks/opengles/eagl.rs:1490:    // the renderbuffer to it — this matches the pre-fix behaviour and
+src/frameworks/opengles/eagl.rs:1501:            renderbuffer,
+src/frameworks/opengles/eagl.rs:1523:    // Force completion of any pending draws targeting the renderbuffer
+src/frameworks/opengles/eagl.rs:1530:    // colour from the renderbuffer probe even though every guest GL
+src/frameworks/opengles/eagl.rs:1536:    // path that needs to display a renderbuffer is *already* on the
+src/frameworks/opengles/eagl.rs:1561:    // Diagnostic probe: read a few pixels of the renderbuffer the guest
+src/frameworks/opengles/eagl.rs:1562:    // just rendered into, so we can tell apart "renderbuffer is empty /
+src/frameworks/opengles/eagl.rs:1564:    // "renderbuffer has content but present_frame is mis-displaying it"
+src/frameworks/opengles/eagl.rs:1621:            // the *app* was set up at presentRenderbuffer entry, which
+src/frameworks/opengles/eagl.rs:1623:            // Useful for diagnosing "renderbuffer is uniform colour"
+src/frameworks/opengles/eagl.rs:1667:                "[--trace-gl-errors] present_renderbuffer renderbuffer-content probe \
+src/frameworks/opengles/eagl.rs:1668:                 (frame={}, used_app_fbo={}, viewport={:?}, renderbuffer={}x{}): \
+src/frameworks/opengles/eagl.rs:1679:                viewport,
+src/frameworks/opengles/eagl.rs:1729:    // GL_CLAMP_TO_EDGE wrap because the renderbuffer is typically a
+src/frameworks/opengles/eagl.rs:1730:    // non-power-of-two size (e.g. 480x320 for an iPhone landscape app)
+src/frameworks/opengles/eagl.rs:1768:    // to the default framebuffer (the SDL window) instead of the
+src/frameworks/opengles/eagl.rs:1769:    // renderbuffer / our throwaway FBO. In the no-FBO-switch path we
+src/frameworks/opengles/eagl.rs:1903:                "[--trace-gl-errors] present_renderbuffer driver rejected {} ES1.1 caps \
+src/frameworks/opengles/eagl.rs:1954:    let old_viewport: (GLint, GLint, GLsizei, GLsizei) = {
+src/frameworks/opengles/eagl.rs:1981:            "after viewport/clear/blend/array-pointer state save",
+src/frameworks/opengles/eagl.rs:2001:    present_frame(gles, viewport, rotation_matrix, virtual_cursor_visible_at);
+src/frameworks/opengles/eagl.rs:2060:        old_viewport.0,
+src/frameworks/opengles/eagl.rs:2061:        old_viewport.1,
+src/frameworks/opengles/eagl.rs:2062:        old_viewport.2,
+src/frameworks/opengles/eagl.rs:2063:        old_viewport.3,
+src/frameworks/opengles/eagl.rs:2115:    // when swapping the window, so this is the perfect moment.
+src/frameworks/opengles/eagl.rs:2116:    env.window.as_ref().unwrap().swap_window();
+src/frameworks/opengles/eagl.rs:2118:    let mut gles_boxed = gles_ctx.make_current(env.window.as_mut().unwrap());
+src/frameworks/opengles/eagl.rs:2127:            "after swap_window + re-make-current",
+src/frameworks/opengles/eagl.rs:2164:                "Note: present_renderbuffer left GL error {:#x} in queue; \
+src/frameworks/libxml2.rs:2465:        .windows(n.len())
+src/frameworks/media_player/movie_player.rs:855:- (())setOrientation:(UIDeviceOrientation)_orientation animated:(bool)_animated {
+src/frameworks/opengles/gles_guest.rs:72:        env.window
+src/frameworks/opengles/gles_guest.rs:118:        env.window
+src/frameworks/opengles/gles_guest.rs:436:            gles11::EXTENSIONS => b"GL_APPLE_framebuffer_multisample GL_APPLE_texture_max_level GL_EXT_discard_framebuffer GL_EXT_texture_filter_anisotropic GL_EXT_texture_lod_bias GL_IMG_read_format GL_IMG_texture_compression_pvrtc GL_IMG_texture_format_BGRA8888 GL_OES_blend_subtract GL_OES_compressed_paletted_texture GL_OES_depth24 GL_OES_draw_texture GL_OES_framebuffer_object GL_OES_mapbuffer GL_OES_point_size_array GL_OES_point_sprite GL_OES_read_format GL_OES_rgb8_rgba8 GL_OES_texture_mirrored_repeat GL_OES_vertex_array_object ",
+src/frameworks/opengles/gles_guest.rs:586:    // BTC viewport modes.
+src/frameworks/opengles/gles_guest.rs:587:    // Sports is a 1024x768 landscape game. The old 640x480 force makes the
+src/frameworks/opengles/gles_guest.rs:624:    // MegaHLE direct Minion Jump / SheepEscape viewport fix.
+src/frameworks/opengles/gles_guest.rs:625:    // The app is iPad landscape, but the current path hands GL portrait 768x1024.
+src/frameworks/opengles/gles_guest.rs:633:        println!("MegaHLE: Minion Jump viewport swap 768x1024 -> 1024x768");
+src/frameworks/opengles/gles_guest.rs:639:    // MegaHLE Minion Jump / SheepEscape iPad landscape viewport fix.
+src/frameworks/opengles/gles_guest.rs:641:    // In iPad landscape mode this app should render to 1024x768, but the
+src/frameworks/opengles/gles_guest.rs:642:    // current orientation path can hand GL a portrait 768x1024 viewport.
+src/frameworks/opengles/gles_guest.rs:1449:    // Apply --scale-hack so an MSAA renderbuffer matches the size of the
+src/frameworks/opengles/gles_guest.rs:1460:    // (whose color renderbuffer is the CAEAGLLayer drawable) to
+src/frameworks/opengles/gles_guest.rs:1462:    // into the drawable. Without this copy the resolve renderbuffer stays
+src/frameworks/opengles/gles_guest.rs:1463:    // empty and `presentRenderbuffer:` has nothing to display.
+src/frameworks/opengles/gles_guest.rs:2603:fn glGenRenderbuffersOES(env: &mut Environment, n: GLsizei, renderbuffers: MutPtr<GLuint>) {
+src/frameworks/opengles/gles_guest.rs:2612:                .write(renderbuffers + (i as GuestUSize), (i + 1) as GLuint);
+src/frameworks/opengles/gles_guest.rs:2618:        let renderbuffers = mem.ptr_at_mut(renderbuffers, n_usize);
+src/frameworks/opengles/gles_guest.rs:2619:        unsafe { gles.GenRenderbuffersOES(n, renderbuffers) }
+src/frameworks/opengles/gles_guest.rs:2627:fn glIsRenderbufferOES(env: &mut Environment, renderbuffer: GLuint) -> GLboolean {
+src/frameworks/opengles/gles_guest.rs:2629:        gles.IsRenderbufferOES(renderbuffer)
+src/frameworks/opengles/gles_guest.rs:2637:fn glBindRenderbufferOES(env: &mut Environment, target: GLenum, renderbuffer: GLuint) {
+src/frameworks/opengles/gles_guest.rs:2639:        gles.BindRenderbufferOES(target, renderbuffer)
+src/frameworks/opengles/gles_guest.rs:2659:    renderbuffertarget: GLenum,
+src/frameworks/opengles/gles_guest.rs:2660:    renderbuffer: GLuint,
+src/frameworks/opengles/gles_guest.rs:2663:        gles.FramebufferRenderbufferOES(target, attachment, renderbuffertarget, renderbuffer);
+src/frameworks/opengles/gles_guest.rs:2664:        // When an iOS app attaches its drawable color renderbuffer to an FBO,
+src/frameworks/opengles/gles_guest.rs:2665:        // it commonly forgets to also attach a depth renderbuffer. On real iOS
+src/frameworks/opengles/gles_guest.rs:2670:        // depth renderbuffer the first time a color attachment is set up on a
+src/frameworks/opengles/gles_guest.rs:2674:            && renderbuffertarget == gles11::RENDERBUFFER_OES
+src/frameworks/opengles/gles_guest.rs:2675:            && renderbuffer != 0
+src/frameworks/opengles/gles_guest.rs:2688:                // Query renderbuffer size from the just-attached color RB.
+src/frameworks/opengles/gles_guest.rs:2691:                gles.BindRenderbufferOES(gles11::RENDERBUFFER_OES, renderbuffer);
+src/frameworks/opengles/gles_guest.rs:2721:                        "Auto-attached depth renderbuffer ({}x{}) to FBO target={:#x} attach={:#x}",
+src/frameworks/opengles/gles_guest.rs:2785:fn glDeleteRenderbuffersOES(env: &mut Environment, n: GLsizei, renderbuffers: ConstPtr<GLuint>) {
+src/frameworks/opengles/gles_guest.rs:2788:        let renderbuffers = mem.ptr_at(renderbuffers, n_usize);
+src/frameworks/opengles/gles_guest.rs:2789:        unsafe { gles.DeleteRenderbuffersOES(n, renderbuffers) }
+src/frameworks/opengles/gles_guest.rs:2799:fn glGenRenderbuffers(env: &mut Environment, n: GLsizei, renderbuffers: MutPtr<GLuint>) {
+src/frameworks/opengles/gles_guest.rs:2800:    glGenRenderbuffersOES(env, n, renderbuffers)
+src/frameworks/opengles/gles_guest.rs:2805:fn glIsRenderbuffer(env: &mut Environment, renderbuffer: GLuint) -> GLboolean {
+src/frameworks/opengles/gles_guest.rs:2806:    glIsRenderbufferOES(env, renderbuffer)
+src/frameworks/opengles/gles_guest.rs:2811:fn glBindRenderbuffer(env: &mut Environment, target: GLenum, renderbuffer: GLuint) {
+src/frameworks/opengles/gles_guest.rs:2812:    glBindRenderbufferOES(env, target, renderbuffer)
+src/frameworks/opengles/gles_guest.rs:2827:    renderbuffertarget: GLenum,
+src/frameworks/opengles/gles_guest.rs:2828:    renderbuffer: GLuint,
+src/frameworks/opengles/gles_guest.rs:2830:    glFramebufferRenderbufferOES(env, target, attachment, renderbuffertarget, renderbuffer)
+src/frameworks/opengles/gles_guest.rs:2865:fn glDeleteRenderbuffers(env: &mut Environment, n: GLsizei, renderbuffers: ConstPtr<GLuint>) {
+src/frameworks/opengles/gles_guest.rs:2866:    glDeleteRenderbuffersOES(env, n, renderbuffers)
+src/frameworks/opengles/gles_guest.rs:4182:// -- Framebuffer blits / multisample / layered attachments --
+src/frameworks/opengles.rs:45:/// Bind the calling thread's current EAGL context to the host window and
+src/frameworks/opengles.rs:64:    window: &'win mut crate::window::Window,
+src/frameworks/opengles.rs:68:    Some(gles_ctx.make_current(window))
+src/frameworks/core_animation/composition.rs:67:    // Compositing requires a window/render target. In headless mode there is
+src/frameworks/core_animation/composition.rs:69:    // absent window further down.
+src/frameworks/core_animation/composition.rs:70:    if env.window.is_none() {
+src/frameworks/core_animation/composition.rs:75:    let windows = env.framework_state.uikit.ui_view.ui_window.windows.clone();
+src/frameworks/core_animation/composition.rs:76:    if !windows.iter().any(|&window| !msg![env; window isHidden]) {
+src/frameworks/core_animation/composition.rs:77:        log_dbg!("No visible windows, skipping composition");
+src/frameworks/core_animation/composition.rs:93:            .count_frame(format_args!("Core Animation compositor"));
+src/frameworks/core_animation/composition.rs:117:            log_dbg!("Warning: compositor is lagging. It is overdue by {}s and has missed {} interval(s)!", overdue_by.as_secs_f64(), advance_by - 1);
+src/frameworks/core_animation/composition.rs:143:    let window_layers: Vec<id> = windows
+src/frameworks/core_animation/composition.rs:145:        .map(|window| {
+src/frameworks/core_animation/composition.rs:146:            let layer: id = msg![env; window layer];
+src/frameworks/core_animation/composition.rs:161:        env.window().viewport(),
+src/frameworks/core_animation/composition.rs:162:        env.window().rotation_matrix(),
+src/frameworks/core_animation/composition.rs:163:        env.window().virtual_cursor_visible_at(),
+src/frameworks/core_animation/composition.rs:172:    let window = env.window.as_mut().unwrap();
+src/frameworks/core_animation/composition.rs:173:    let mut gles = window.make_internal_gl_ctx_current();
+src/frameworks/core_animation/composition.rs:347:    // Assumes the windows in the list are ordered back-to-front.
+src/frameworks/core_animation/composition.rs:348:    // TODO: this may not be correct once we support windowLevel.
+src/frameworks/core_animation/composition.rs:349:    for root_layer in window_layers {
+src/frameworks/core_animation/composition.rs:363:    let window = env.window.as_mut().unwrap();
+src/frameworks/core_animation/composition.rs:364:    let mut gles = window.make_internal_gl_ctx_current();
+src/frameworks/core_animation/composition.rs:396:    window.swap_window();
+src/frameworks/core_animation/composition.rs:449:    let window = env.window.as_mut().unwrap();
+src/frameworks/core_animation/composition.rs:450:    let mut gles = window.make_internal_gl_ctx_current();
+src/frameworks/core_animation/composition.rs:855:    // window appear black on Mali and similar tile-based GPUs even though
+src/frameworks/common_crypto.rs:70:        b = b.wrapping_add(f.rotate_left(s[i]));
+src/frameworks/common_crypto.rs:264:            temp = temp.rotate_left(8);
+src/frameworks/common_crypto.rs:1049:        w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
+src/frameworks/common_crypto.rs:1061:            .rotate_left(5)
+src/frameworks/common_crypto.rs:1068:        c = b.rotate_left(30);
+src/frameworks/common_crypto.rs:1139:        let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
+src/frameworks/common_crypto.rs:1140:        let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
+src/frameworks/common_crypto.rs:1148:        let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+src/frameworks/common_crypto.rs:1155:        let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+src/frameworks/core_animation/ca_layer.rs:190:// matrix transform components (e.g. `rotation.x`, `translation.y`).
+src/frameworks/core_animation/ca_layer.rs:191:pub const kCAValueFunctionRotateX: &str = "rotateX";
+src/frameworks/core_animation/ca_layer.rs:192:pub const kCAValueFunctionRotateY: &str = "rotateY";
+src/frameworks/core_animation/ca_layer.rs:193:pub const kCAValueFunctionRotateZ: &str = "rotateZ";
+src/frameworks/core_animation/ca_layer.rs:624:// touchHLE's full layer compositor lives in
+src/frameworks/core_animation/ca_layer.rs:633://   * If the layer has CGImage contents, blit them via `CGContextDrawImage`
+src/frameworks/core_animation/ca_layer.rs:640:// only render through the GPU compositor. The result of this method is
+src/frameworks/core_animation/ca_layer.rs:1000:/// is intentionally narrower than the GPU compositor in `composition.rs`:
+src/frameworks/core_animation/ca_layer.rs:1076:    // its CGImage via `-CGImage` — match how the GPU compositor handles
+src/frameworks/uikit.rs:43:pub mod ui_rotation_gesture_recognizer;
+src/frameworks/uikit.rs:68:fn ui_window_level_normal(env: &mut Environment) -> ConstVoidPtr {
+src/frameworks/uikit.rs:74:fn ui_window_level_status_bar(env: &mut Environment) -> ConstVoidPtr {
+src/frameworks/uikit.rs:80:fn ui_window_level_alert(env: &mut Environment) -> ConstVoidPtr {
+src/frameworks/uikit.rs:318:        HostConstant::Custom(ui_window_level_normal),
+src/frameworks/uikit.rs:322:        HostConstant::Custom(ui_window_level_status_bar),
+src/frameworks/uikit.rs:326:        HostConstant::Custom(ui_window_level_alert),
+src/frameworks/uikit.rs:915:        ui_rotation_gesture_recognizer::CLASSES,
+src/frameworks/uikit.rs:946:        ui_view::ui_window::CLASSES,
+src/frameworks/uikit.rs:958:        ui_view::ui_window::CONSTANTS,
+src/frameworks/uikit.rs:991:    use crate::window::Event;
+src/frameworks/uikit.rs:992:    use crate::window::TextInputEvent;
+src/frameworks/uikit.rs:994:    // In headless mode there is no window to pull events from. This used to be
+src/frameworks/uikit.rs:995:    // assumed unreachable without a window, but an app that fully finishes
+src/frameworks/uikit.rs:997:    // so guard explicitly instead of unwrapping the absent window and panicking.
+src/frameworks/uikit.rs:998:    if env.window.is_none() {
+src/frameworks/uikit.rs:1003:        let Some(event) = env.window_mut().pop_event() else {
+src/frameworks/libxml2_wrapper/build.rs:122:    if cfg!(feature = "static") && os.eq_ignore_ascii_case("windows") {
+src/frameworks/libxml2_wrapper/build.rs:124:    } else if os.eq_ignore_ascii_case("windows") {
+src/frameworks/libxml2_wrapper/build.rs:133:    if !os.eq_ignore_ascii_case("windows") && !os.eq_ignore_ascii_case("android") {
+src/frameworks/libxml2_wrapper/build.rs:141:    if os.eq_ignore_ascii_case("windows") {
+src/frameworks/core_graphics/cg_path.rs:425:    // Normal of (u1x, u1y) rotated 90° toward p2.
+src/frameworks/core_graphics/cg_context.rs:794:    for pair in points.windows(2) {
+src/frameworks/core_graphics/cg_context.rs:942:    host_obj.transform = host_obj.transform.rotate(angle);
+src/frameworks/core_graphics/cg_affine_transform.rs:125:    pub fn make_rotation(angle: CGFloat) -> Self {
+src/frameworks/core_graphics/cg_affine_transform.rs:126:        affine_transform_from_matrix_unchecked(Matrix::<3>::from(&Matrix::<2>::z_rotation(angle)))
+src/frameworks/core_graphics/cg_affine_transform.rs:137:    pub fn rotate(self, angle: CGFloat) -> Self {
+src/frameworks/core_graphics/cg_affine_transform.rs:138:        Self::make_rotation(angle).concat(self)
+src/frameworks/core_graphics/cg_affine_transform.rs:235:    CGAffineTransform::make_rotation(angle)
+src/frameworks/core_graphics/cg_affine_transform.rs:261:    existing.rotate(angle)

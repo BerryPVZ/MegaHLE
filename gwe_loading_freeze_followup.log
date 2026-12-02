@@ -1,0 +1,692 @@
+touchHLE 0d8e40b9 — https://touchhle.org/
+
+touchHLE: Base path for touchHLE files: .
+App bundle info:
+- Display name: 植物大戰殭屍
+- Version: 181.0.0
+- Identifier: com.popcap.ios.chs.PvZGreatWall
+- Internal name (canonical): PvZ-iPhone_ZH_CHT.app
+- Minimum OS version: 4.3
+- Required device capabilities: (not specified)
+- Device family: iPhone
+
+Using options from touchHLE_default_options.txt for this app: --device-family=iphone --landscape-right --fullscreen --force-composition --preferred-languages=zh-Hant,zh-Hans,zh,en --zero-stack-after-guest-to-host-call=8192
+No options found for this app in ./touchHLE_options.txt
+
+touchHLE::environment: iPhone device family is chosen.
+touchHLE::bundle: Using launch image: Default@2x.png
+touchHLE::gles: Creating an OpenGL ES 1.1 context:
+touchHLE::gles: Trying: Native OpenGL ES 1.1
+touchHLE::gles: => Failed: Could not create GL context: BadAlloc (insufficient resources for operation).
+touchHLE::gles: Trying: OpenGL ES 1.1 via touchHLE GLES1-on-GL2 layer
+touchHLE::gles: => Success!
+touchHLE::window: Driver info: OpenGL 4.6 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.1 / AMD / AMD Radeon 660M (radeonsi, rembrandt, LLVM 20.1.2, DRM 3.64, 6.17.0-35-generic)
+touchHLE::mach_o: Loading armv7 slice for "PvZ-iPhone_ZH_CHT"
+touchHLE::mach_o: Loading armv7 slice for "libstdc++.6.dylib"
+touchHLE::mach_o: Loading armv7 slice for "libgcc_s.1.dylib"
+touchHLE::objc::classes: Note: substituting fake class for Flurry to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryEvent to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryFileCache to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryHeartBeater to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryReachability to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryImageCache to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryPageViewDelegate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryProtocolData to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurrySession to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryUtil to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryConnectionDelegate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryHTTPEater to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryHTTPResponse to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryAutoIncrement to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryNetworkUtil to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FlurryHttpAsyncTask to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADSearchRequestPrivate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADCachedFile to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADNetworkChecker to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADTiming to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADTimingManager to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADRequestError to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADNetworkUtilities to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GAD_SBJSON to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADPrivateUtilities to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADRequest to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADIdentifierUtilities to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADRequestPrivate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMacros to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADClickTracker to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADViewController to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADViewControllerPrivate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADBrowserController to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADBrowserControllerPrivate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADIntrinsicImages to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADWebAppViewController to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADWebAppViewControllerPrivate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADWebViewDelegate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADNumberUtilities to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADOpener to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADBrowserWebViewDelegate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADWebAppWebViewDelegate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADBannerWebViewDelegate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADNotification to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADNotificationCenter to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADStatistics to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADStatisticsCore to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADInterstitial to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADBannerView to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADObjectPrivate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADLocation to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADDelegateManager to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADInterstitialAppController to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMView to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMAdManager to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMAdNetworkConfig to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMToGADGlue to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMInterstitial to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMSharedContext to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMNSURLConnectionFactory to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMConfig to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMAdNetworkConnectorImpl to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMAdapterGoogleAdMobAds to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADSearchObjectPrivate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADSearchBannerView to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADSearchRequest to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GAD_GTMStringEncoding to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADWebView to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADWebViewPrivate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADClickTrackerCollection to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADJavaScriptController to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADAdFetcher to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADCachedURLResponse to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADURLConnection to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADImpressionTicketGestureRecognizer to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMRAIDInterceptor to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADAdURLStash to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMUtilities to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADMAdapterCustomEvents to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADCustomEventRequest to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADUIWebViewGestureDelgate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADAdMobExtras to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADCustomEventExtras to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADAdType to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADImpressionTicketGestureRecognizerPrivate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for GADGestureUtil to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FBDriverDelegate to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FBDialog to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FBLoginDialog to improve compatibility
+touchHLE::objc::classes: Note: substituting fake class for FBRequest to improve compatibility
+touchHLE::dyld: Patched 11 libstdc++ std::__throw_* helpers to return instead of throwing (avoids host-process abort when guest C++ code hits soft failures like std::string(NULL)).
+touchHLE::dyld: Patched libstdc++ std::string _S_construct in libstdc++.6.dylib so std::string((char*)NULL) yields an empty string instead of looping/corrupting (b 0xe7d8 -> 0xe7d3).
+CPU emulation begins now.
+touchHLE::environment: Found sorted order ["libgcc_s.1.dylib", "libstdc++.6.dylib", "PvZ-iPhone_ZH_CHT"]
+touchHLE::environment: Applying zeroing of stack after guest to host call. [this log will only be shown once]
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::foundation::ns_locale: The app requested your preferred languages. ["zh-Hant", "zh-Hans", "zh", "en"] will reported based on your --preferred-languages= option.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::uikit::ui_application: MegaHLE launch callback debug: delegate=0x3005f210 happy_goat=false new=true old=true
+touchHLE::gles: Creating an OpenGL ES 2.0 context:
+touchHLE::gles: Trying: Native OpenGL ES 2.0
+touchHLE::gles: => Success!
+touchHLE::frameworks::opengles::eagl: Driver info: OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.1 / AMD / AMD Radeon 660M (radeonsi, rembrandt, LLVM 20.1.2, DRM 3.64, 6.17.0-35-generic)
+touchHLE::gles: Creating an OpenGL ES 2.0 context:
+touchHLE::gles: Trying: Native OpenGL ES 2.0
+touchHLE::gles: => Success!
+touchHLE::frameworks::opengles::eagl: Driver info: OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.1 / AMD / AMD Radeon 660M (radeonsi, rembrandt, LLVM 20.1.2, DRM 3.64, 6.17.0-35-generic)
+touchHLE::frameworks::uikit::ui_view: MegaHLE Happy Goat UIView addSubview parent=0x3005f630 parent_frame=CGRect { origin: CGPoint { x: 0.0, y: 0.0 }, size: CGSize { width: 10.0, height: 10.0 } } child=0x3005f7c0 child_frame=CGRect { origin: CGPoint { x: 0.0, y: 0.0 }, size: CGSize { width: 0.0, height: 0.0 } }
+touchHLE::frameworks::opengles::gles_guest: First glTexParameteri(target=0xde1, pname=0x2802, param=0x812f) [this log will only be shown once]
+touchHLE::frameworks::opengles::gles_guest: First glTexImage2D(1x1, internalformat=0x1908, format=0x1908, type=0x8033) (app uploading texture data) [this log will only be shown once]
+touchHLE::frameworks::opengles::gles_guest: First glViewport(0, 0, 320, 480) [this log will only be shown once]
+touchHLE::frameworks::uikit::ui_view: MegaHLE Happy Goat UIView addSubview parent=0x3005f290 parent_frame=CGRect { origin: CGPoint { x: 0.0, y: 0.0 }, size: CGSize { width: 320.0, height: 480.0 } } child=0x3005f360 child_frame=CGRect { origin: CGPoint { x: 0.0, y: 0.0 }, size: CGSize { width: 320.0, height: 480.0 } }
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+MOREGAMES: MoreGamesManager Reset()
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+Formatting 0x4c8468 ("Logging Server: %d")
+Formatting 0x4c7938 ("%@/%@")
+Formatting 0x4c7958 ("Data Loaded -- Key: %@")
+[0x30023d50 length]: converted string to UTF-16
+[0x4c7ad8 length]: converted string to UTF-16
+PvZ-iPhone_ZH_CHT[0] IPSP SDK Version: 4.3.1
+Formatting 0x4c7928 ("%s %s")
+PvZ-iPhone_ZH_CHT[0] SDK BUILD: Nov 16 2011 17:10:15
+PvZ-iPhone_ZH_CHT[0] Phone Model: iPhone1,1
+PvZ-iPhone_ZH_CHT[0] Phone Name: iPhone
+PvZ-iPhone_ZH_CHT[0] Phone System Name: iPhone OS
+Formatting 0x4c7988 ("CheckMTXUserInfo: EAMobileUId is: %@")
+Formatting 0x4c7938 ("%@/%@")
+Formatting 0x4c7938 ("%@/%@")
+Formatting 0x4c7958 ("Data Loaded -- Key: %@")
+Formatting 0x4c79a8 ("%@/_CodeSignature")
+Formatting 0x4c79c8 ("%@/CodeResources")
+Formatting 0x4c79f8 ("%@/%Info.plist")
+Formatting 0x4c7938 ("%@/%@")
+Formatting 0x4c7a48 ("%@%@%@%@%@")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c85e8 ("apiVer=%@")
+Formatting 0x4c8608 ("%@/director/api/iphone/getDirectionByBundle?%@&deviceString=%@&bundleId=%@&sdkVer=%@&sdkCfg=%@&serverEnvironment=%@&uid=%@")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+[0x30796740 length]: converted string to UTF-16
+Formatting 0x4c3d68 ("%@")
+[0x307967c0 length]: converted string to UTF-16
+Formatting 0x4c3b08 ("%d")
+[0x30796890 length]: converted string to UTF-16
+Formatting 0x4c3b08 ("%d")
+[0x307968b0 length]: converted string to UTF-16
+Formatting 0x4c3b08 ("%d")
+[0x307968d0 length]: converted string to UTF-16
+Formatting 0x4c3b08 ("%d")
+[0x307968f0 length]: converted string to UTF-16
+Formatting 0x4c3b08 ("%d")
+[0x30796910 length]: converted string to UTF-16
+Formatting 0x4c3b08 ("%d")
+[0x30796930 length]: converted string to UTF-16
+Formatting 0x4c3b08 ("%d")
+[0x30796950 length]: converted string to UTF-16
+Formatting 0x4c3b08 ("%d")
+[0x30796970 length]: converted string to UTF-16
+Formatting 0x4c3b08 ("%d")
+[0x30796990 length]: converted string to UTF-16
+Formatting 0x4c3b08 ("%d")
+[0x307969b0 length]: converted string to UTF-16
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c85b8 ("hwId=%d&apiVer=%@")
+Formatting 0x4c85d8 ("%@/tracking/api/core/getSellIdStatus?%@&sellId=%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c85b8 ("hwId=%d&apiVer=%@")
+Formatting 0x4c8628 ("%@/user/api/iphone/getLatestUid?%@&udid=%@")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3d68 ("%@")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c7918 ("%d-%d-%@")
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hant", "zh-Hans"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hans", "zh-Hant"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hans", "zh-Hant"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hans", "zh-Hant"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hant", "zh-Hans"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hans", "zh-Hant"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hant", "zh-Hans"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hant", "zh-Hans"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hant", "zh-Hans"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hant", "zh-Hans"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hans", "zh-Hant"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hans", "zh-Hant"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hans", "zh-Hant"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::foundation::ns_bundle: TODO: language codes {"zh-Hans", "zh-Hant"} aren't mapped to a language name, falling back to English
+touchHLE::frameworks::uikit::ui_view: MegaHLE Happy Goat UIView addSubview parent=0x3005f360 parent_frame=CGRect { origin: CGPoint { x: 0.0, y: 0.0 }, size: CGSize { width: 320.0, height: 480.0 } } child=0x30797030 child_frame=CGRect { origin: CGPoint { x: 0.0, y: 0.0 }, size: CGSize { width: 320.0, height: 480.0 } }
+touchHLE::frameworks::core_foundation::cf_preferences: Warning: CFPreferences called with applicationID "com.popcap.pvz", which is neither kCFPreferencesCurrentApplication nor this app's bundle id ("com.popcap.ios.chs.PvZGreatWall"); routing to NSUserDefaults anyway.
+[0x30023ee0 substringWithRange]: converted string to UTF-16
+touchHLE::objc::messages: Call to faked class "Flurry" (0x49f2e8) class method "setAppVersion:". Behaving as if message was sent to nil.
+touchHLE::objc::messages: Call to faked class "Flurry" (0x49f2e8) class method "setUserID:". Behaving as if message was sent to nil.
+touchHLE::objc::messages: Call to faked class "Flurry" (0x49f2e8) class method "setSessionReportsOnCloseEnabled:". Behaving as if message was sent to nil.
+touchHLE::objc::messages: Call to faked class "Flurry" (0x49f2e8) class method "startSession:". Behaving as if message was sent to nil.
+touchHLE::objc::messages: Call to faked class "Flurry" (0x49f2e8) class method "setSessionReportsOnPauseEnabled:". Behaving as if message was sent to nil.
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c8468 ("Logging Server: %d")
+touchHLE::frameworks::foundation::ns_thread: First [NSThread start] (app spawned a worker thread) [this log will only be shown once]
+touchHLE::libc::pthread::thread: First pthread_create (app spawned a worker thread via raw pthread) [this log will only be shown once]
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c7918 ("%d-%d-%@")
+touchHLE::frameworks::opengles::eagl: [EAGLContext renderbufferStorage:0x8d41 fromDrawable:0x3005f3a0]
+touchHLE::frameworks::core_animation::ca_display_link: [CADisplayLink displayLinkWithTarget:0x3005f210 selector:mainLoop] => 0x30796e90
+touchHLE::frameworks::core_animation::ca_display_link: [(CADisplayLink*)0x30796e90 addToRunLoop:0x30796500 forMode:0x3001fcf0]
+touchHLE::objc::messages: Call to faked class "Flurry" (0x49f2e8) class method "logEvent:withParameters:". Behaving as if message was sent to nil.
+touchHLE::frameworks::foundation::ns_run_loop: Main NSRunLoop reached its first iteration (app finished launching) [this log will only be shown once]
+touchHLE::frameworks::audio_toolbox::audio_unit: render_audio_unit: skipped (started=false) [this log will only be shown once]
+Formatting 0x4c8c18 ("asotrack1.fluentmobile.com/")
+[0x30796b60 length]: converted string to UTF-16
+[0x30796b40 length]: converted string to UTF-16
+Formatting 0x4c8be8 ("%@/ios/%@/%@")
+[0x30023f40 length]: converted string to UTF-16
+Formatting 0x4c8bf8 ("%@?appid=%@")
+[0x30796b60 length]: converted string to UTF-16
+[0x30796a20 length]: converted string to UTF-16
+Formatting 0x4c8c08 ("&event=%@")
+[0x30796b60 length]: converted string to UTF-16
+[0x30796a20 length]: converted string to UTF-16
+Formatting 0x4c8d28 ("&udid=%@")
+[0x30796b60 length]: converted string to UTF-16
+[0x307968e0 length]: converted string to UTF-16
+Formatting 0x4c8d38 ("&device=%@")
+[0x30796b60 length]: converted string to UTF-16
+[0x30796830 length]: converted string to UTF-16
+Formatting 0x4c8d48 ("&app_version=%@")
+[0x30796b60 length]: converted string to UTF-16
+[0x30796830 length]: converted string to UTF-16
+Formatting 0x4c8d58 ("&app_name=%@")
+[0x30796b60 length]: converted string to UTF-16
+[0x30796830 length]: converted string to UTF-16
+Formatting 0x4c8d68 ("&system_name=%@")
+[0x30796b60 length]: converted string to UTF-16
+[0x30796830 length]: converted string to UTF-16
+Formatting 0x4c8d78 ("&system_version=%@")
+[0x30796b60 length]: converted string to UTF-16
+[0x30796830 length]: converted string to UTF-16
+touchHLE::frameworks::foundation::ns_locale: The app requested your current locale. ["US"] will be reported based on your system region settings.
+touchHLE::frameworks::foundation::ns_locale: The app requested your preferred languages. ["zh-Hant", "zh-Hans", "zh", "en"] will reported based on your --preferred-languages= option.
+Formatting 0x4c8d88 ("&country=%@")
+[0x30796b60 length]: converted string to UTF-16
+[0x307965e0 length]: converted string to UTF-16
+Formatting 0x4c8d98 ("&lang=%@")
+[0x30796b60 length]: converted string to UTF-16
+[0x307965e0 length]: converted string to UTF-16
+Formatting 0x4c8da8 ("&timezone=%@")
+[0x30796b60 length]: converted string to UTF-16
+[0x30796580 length]: converted string to UTF-16
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c8db8 ("&gmtoffset=%@")
+[0x30796b60 length]: converted string to UTF-16
+[0x307963e0 length]: converted string to UTF-16
+Formatting 0x4c8dc8 ("&s9=%d")
+[0x30796b60 length]: converted string to UTF-16
+[0x307963e0 length]: converted string to UTF-16
+touchHLE::frameworks::foundation::ns_url_connection: NSURLConnection sendSynchronousRequest: stub called (returning empty data + error)
+PvZ-iPhone_ZH_CHT[1] Failed to upload tracking information to Fluent Mobile -- 
+http://asotrack1.fluentmobile.com/20069/ios/com.popcap.ios.chs.PvZGreatWall/event?appid=581834077&event=Launch&udid=touchHLEdevice..........................&device=Edge%20iPhone&app_version=181.0.0&app_name=%E6%A4%8D%E7%89%A9%E5%A4%A7%E6%88%B0%E6%AE%AD%E5%B1%8D&system_name=iPhone%20OS&system_version=6.1&country=US&lang=zh-Hant&timezone=Canada/Eastern&gmtoffset=-18000&s9=0
+touchHLE::frameworks::foundation::ns_timer: First NSTimer fired (run loop is delivering scheduled events) [this log will only be shown once]
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::frameworks::opengles::gles_guest: First glDrawArrays(mode=0x4, first=0, count=6) (app submitting first draw) [this log will only be shown once]
+touchHLE::audio: audio: lazy REAL CAF open: 715291 compressed bytes, hint 7710720 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy CAF decode on first read: 715291 compressed bytes
+touchHLE::audio::caf_decoder: caf_decoder: Mpeg4Aac CAF packet table: 3765 packets, data=686619 bytes, aot=2, sample_rate=44100, channels=1
+touchHLE::audio::caf_decoder: caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream (3765 packets, 712974 bytes, 44100 Hz, 1 ch), decoding via Symphonia
+touchHLE::audio::caf_decoder: caf_decoder: decoded Mpeg4Aac CAF ADTS to 7710720 bytes PCM (44100 Hz, 1 ch)
+touchHLE::audio: audio: lazy CAF decode finished: 7710720 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::mem: WARNING: memmove from NULL (dest=0x0, size=0x56220) — skipping
+touchHLE::mem: WARNING: memmove from NULL (dest=0x0, size=0x56220) — skipping
+touchHLE::mem: WARNING: memmove from NULL (dest=0x0, size=0x56220) — skipping
+touchHLE::frameworks::opengles::gles_guest: First glClearColor(0, 0, 0, 1) [this log will only be shown once]
+touchHLE::frameworks::opengles::gles_guest: First glClear(mask=0x4000) [this log will only be shown once]
+Formatting 0x4c7cb8 ("sendRequest::Request Id: %d")
+[0x30796ac0 length]: converted string to UTF-16
+[0x30796ac0 length]: converted string to UTF-16
+[0x4c7658 length]: converted string to UTF-16
+[0x4c76e8 length]: converted string to UTF-16
+[0x30796b40 length]: converted string to UTF-16
+Formatting 0x4c8838 ("%@%@&%@%@&")
+Formatting 0x4c8588 ("REQUEST ID: %d")
+Formatting 0x4c88b8 ("URL: %@")
+Formatting 0x4c8918 ("TYPE: %@")
+Formatting 0x4c88e8 ("KEY: %@ :: VALUE: %@")
+Formatting 0x4c88e8 ("KEY: %@ :: VALUE: %@")
+Formatting 0x4c3b08 ("%d")
+touchHLE::frameworks::opengles::eagl: [EAGLContext presentRenderbuffer:] first call (app reached first frame) [this log will only be shown once]
+[0x307970b0 length]: converted string to UTF-16
+[0x30796ae0 length]: converted string to UTF-16
+PvZ-iPhone_ZH_CHT[0] WARNING!!!! Connection Error. REQUEST ID: 1 - Please check network settings and server address.
+PvZ-iPhone_ZH_CHT[0] WARNING!!!! Connection Error. Description: The network connection was lost. (touchHLE: networking not supported) 
+PvZ-iPhone_ZH_CHT[0] WARNING!!!! Connection Error. Domain: NSURLErrorDomain 
+PvZ-iPhone_ZH_CHT[0] WARNING!!!! Connection Error. Failure: (null) 
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c8588 ("REQUEST ID: %d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+touchHLE::frameworks::opengles::eagl: [EAGLContext presentRenderbuffer:] frame 10 reached (render loop is alive)
+Formatting 0x4c7cb8 ("sendRequest::Request Id: %d")
+[0x30796ef0 length]: converted string to UTF-16
+[0x30796ef0 length]: converted string to UTF-16
+[0x307b1540 length]: converted string to UTF-16
+Formatting 0x4c8838 ("%@%@&%@%@&")
+Formatting 0x4c8588 ("REQUEST ID: %d")
+Formatting 0x4c88b8 ("URL: %@")
+Formatting 0x4c8918 ("TYPE: %@")
+Formatting 0x4c88e8 ("KEY: %@ :: VALUE: %@")
+Formatting 0x4c88e8 ("KEY: %@ :: VALUE: %@")
+Formatting 0x4c3b08 ("%d")
+PvZ-iPhone_ZH_CHT[0] WARNING!!!! Connection Error. REQUEST ID: 2 - Please check network settings and server address.
+PvZ-iPhone_ZH_CHT[0] WARNING!!!! Connection Error. Description: The network connection was lost. (touchHLE: networking not supported) 
+PvZ-iPhone_ZH_CHT[0] WARNING!!!! Connection Error. Domain: NSURLErrorDomain 
+PvZ-iPhone_ZH_CHT[0] WARNING!!!! Connection Error. Failure: (null) 
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c7cb8 ("sendRequest::Request Id: %d")
+[0x3005fd30 length]: converted string to UTF-16
+[0x3005fd30 length]: converted string to UTF-16
+[0x307963d0 length]: converted string to UTF-16
+Formatting 0x4c8838 ("%@%@&%@%@&")
+Formatting 0x4c8588 ("REQUEST ID: %d")
+Formatting 0x4c88b8 ("URL: %@")
+Formatting 0x4c8918 ("TYPE: %@")
+Formatting 0x4c88e8 ("KEY: %@ :: VALUE: %@")
+Formatting 0x4c88e8 ("KEY: %@ :: VALUE: %@")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c8588 ("REQUEST ID: %d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+PvZ-iPhone_ZH_CHT[0] WARNING!!!! Connection Error. REQUEST ID: 3 - Please check network settings and server address.
+PvZ-iPhone_ZH_CHT[0] WARNING!!!! Connection Error. Description: The network connection was lost. (touchHLE: networking not supported) 
+PvZ-iPhone_ZH_CHT[0] WARNING!!!! Connection Error. Domain: NSURLErrorDomain 
+PvZ-iPhone_ZH_CHT[0] WARNING!!!! Connection Error. Failure: (null) 
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c8588 ("REQUEST ID: %d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+Formatting 0x4c3b08 ("%d")
+touchHLE::frameworks::opengles::eagl: [EAGLContext presentRenderbuffer:] frame 60 reached (render loop is alive)
+touchHLE::audio: audio: lazy REAL CAF open: 1125864 compressed bytes, hint 12328960 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy CAF decode on first read: 1125864 compressed bytes
+touchHLE::audio::caf_decoder: caf_decoder: Mpeg4Aac CAF packet table: 6020 packets, data=1097192 bytes, aot=2, sample_rate=44100, channels=1
+touchHLE::audio::caf_decoder: caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream (6020 packets, 1139332 bytes, 44100 Hz, 1 ch), decoding via Symphonia
+touchHLE::audio::caf_decoder: caf_decoder: decoded Mpeg4Aac CAF ADTS to 12328960 bytes PCM (44100 Hz, 1 ch)
+touchHLE::audio: audio: lazy CAF decode finished: 12328960 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy REAL CAF open: 910567 compressed bytes, hint 9875456 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy CAF decode on first read: 910567 compressed bytes
+touchHLE::audio::caf_decoder: caf_decoder: Mpeg4Aac CAF packet table: 4822 packets, data=881895 bytes, aot=2, sample_rate=44100, channels=1
+touchHLE::audio::caf_decoder: caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream (4822 packets, 915649 bytes, 44100 Hz, 1 ch), decoding via Symphonia
+touchHLE::audio::caf_decoder: caf_decoder: decoded Mpeg4Aac CAF ADTS to 9875456 bytes PCM (44100 Hz, 1 ch)
+touchHLE::audio: audio: lazy CAF decode finished: 9875456 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy REAL CAF open: 839407 compressed bytes, hint 8945664 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy CAF decode on first read: 839407 compressed bytes
+touchHLE::audio::caf_decoder: caf_decoder: Mpeg4Aac CAF packet table: 4368 packets, data=810735 bytes, aot=2, sample_rate=44100, channels=1
+touchHLE::audio::caf_decoder: caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream (4368 packets, 841311 bytes, 44100 Hz, 1 ch), decoding via Symphonia
+touchHLE::audio::caf_decoder: caf_decoder: decoded Mpeg4Aac CAF ADTS to 8945664 bytes PCM (44100 Hz, 1 ch)
+touchHLE::audio: audio: lazy CAF decode finished: 8945664 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy REAL CAF open: 920315 compressed bytes, hint 9830400 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy CAF decode on first read: 920315 compressed bytes
+touchHLE::audio::caf_decoder: caf_decoder: Mpeg4Aac CAF packet table: 4800 packets, data=891643 bytes, aot=2, sample_rate=44100, channels=1
+touchHLE::audio::caf_decoder: caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream (4800 packets, 925243 bytes, 44100 Hz, 1 ch), decoding via Symphonia
+touchHLE::audio::caf_decoder: caf_decoder: decoded Mpeg4Aac CAF ADTS to 9830400 bytes PCM (44100 Hz, 1 ch)
+touchHLE::audio: audio: lazy CAF decode finished: 9830400 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy REAL CAF open: 901537 compressed bytes, hint 9529344 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy CAF decode on first read: 901537 compressed bytes
+touchHLE::audio::caf_decoder: caf_decoder: Mpeg4Aac CAF packet table: 4653 packets, data=872865 bytes, aot=2, sample_rate=44100, channels=1
+touchHLE::audio::caf_decoder: caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream (4653 packets, 905436 bytes, 44100 Hz, 1 ch), decoding via Symphonia
+touchHLE::audio::caf_decoder: caf_decoder: decoded Mpeg4Aac CAF ADTS to 9529344 bytes PCM (44100 Hz, 1 ch)
+touchHLE::audio: audio: lazy CAF decode finished: 9529344 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy REAL CAF open: 171395 compressed bytes, hint 1595392 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy CAF decode on first read: 171395 compressed bytes
+touchHLE::audio::caf_decoder: caf_decoder: Mpeg4Aac CAF packet table: 779 packets, data=142723 bytes, aot=2, sample_rate=44100, channels=1
+touchHLE::audio::caf_decoder: caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream (779 packets, 148176 bytes, 44100 Hz, 1 ch), decoding via Symphonia
+touchHLE::audio::caf_decoder: caf_decoder: decoded Mpeg4Aac CAF ADTS to 1595392 bytes PCM (44100 Hz, 1 ch)
+touchHLE::audio: audio: lazy CAF decode finished: 1595392 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy REAL CAF open: 833540 compressed bytes, hint 8824832 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy CAF decode on first read: 833540 compressed bytes
+touchHLE::audio::caf_decoder: caf_decoder: Mpeg4Aac CAF packet table: 4309 packets, data=804868 bytes, aot=2, sample_rate=44100, channels=1
+touchHLE::audio::caf_decoder: caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream (4309 packets, 835031 bytes, 44100 Hz, 1 ch), decoding via Symphonia
+touchHLE::audio::caf_decoder: caf_decoder: decoded Mpeg4Aac CAF ADTS to 8824832 bytes PCM (44100 Hz, 1 ch)
+touchHLE::audio: audio: lazy CAF decode finished: 8824832 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy REAL CAF open: 802010 compressed bytes, hint 8679424 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy CAF decode on first read: 802010 compressed bytes
+touchHLE::audio::caf_decoder: caf_decoder: Mpeg4Aac CAF packet table: 4238 packets, data=773338 bytes, aot=2, sample_rate=44100, channels=1
+touchHLE::audio::caf_decoder: caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream (4238 packets, 803004 bytes, 44100 Hz, 1 ch), decoding via Symphonia
+touchHLE::audio::caf_decoder: caf_decoder: decoded Mpeg4Aac CAF ADTS to 8679424 bytes PCM (44100 Hz, 1 ch)
+touchHLE::audio: audio: lazy CAF decode finished: 8679424 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy REAL CAF open: 875655 compressed bytes, hint 9398272 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy CAF decode on first read: 875655 compressed bytes
+touchHLE::audio::caf_decoder: caf_decoder: Mpeg4Aac CAF packet table: 4589 packets, data=846983 bytes, aot=2, sample_rate=44100, channels=1
+touchHLE::audio::caf_decoder: caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream (4589 packets, 879106 bytes, 44100 Hz, 1 ch), decoding via Symphonia
+touchHLE::audio::caf_decoder: caf_decoder: decoded Mpeg4Aac CAF ADTS to 9398272 bytes PCM (44100 Hz, 1 ch)
+touchHLE::audio: audio: lazy CAF decode finished: 9398272 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy REAL CAF open: 940406 compressed bytes, hint 9883648 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy CAF decode on first read: 940406 compressed bytes
+touchHLE::audio::caf_decoder: caf_decoder: Mpeg4Aac CAF packet table: 4826 packets, data=911734 bytes, aot=2, sample_rate=44100, channels=1
+touchHLE::audio::caf_decoder: caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream (4826 packets, 945516 bytes, 44100 Hz, 1 ch), decoding via Symphonia
+touchHLE::audio::caf_decoder: caf_decoder: decoded Mpeg4Aac CAF ADTS to 9883648 bytes PCM (44100 Hz, 1 ch)
+touchHLE::audio: audio: lazy CAF decode finished: 9883648 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy REAL CAF open: 479946 compressed bytes, hint 5300224 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: lazy CAF decode on first read: 479946 compressed bytes
+touchHLE::audio::caf_decoder: caf_decoder: Mpeg4Aac CAF packet table: 2588 packets, data=471754 bytes, aot=2, sample_rate=44100, channels=1
+touchHLE::audio::caf_decoder: caf_decoder: converted Mpeg4Aac CAF to ADTS AAC stream (2588 packets, 489870 bytes, 44100 Hz, 1 ch), decoding via Symphonia
+touchHLE::audio::caf_decoder: caf_decoder: decoded Mpeg4Aac CAF ADTS to 5300224 bytes PCM (44100 Hz, 1 ch)
+touchHLE::audio: audio: lazy CAF decode finished: 5300224 decoded PCM bytes, 44100 Hz, 1 ch
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue
+touchHLE::audio: audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue

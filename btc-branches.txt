@@ -1,0 +1,159 @@
+  backup-before-a7e7d38-restore                                                    4ec958fe Force compositor scaling for Minion Jump on Android
+  btc-abandoned-20260614-232009                                                    0d8e40b9 Fit Minion Jump frame to Android screen
+  btc-cleanup-before-strip-20260615-145936                                         0d8e40b9 Fit Minion Jump frame to Android screen
+* btc-cleanup-minimal                                                              0d8e40b9 Fit Minion Jump frame to Android screen
+  btc-hack-experiment-20260614-181916                                              0d8e40b9 Fit Minion Jump frame to Android screen
+  trunk                                                                            0d8e40b9 Fit Minion Jump frame to Android screen
+  remotes/origin/trunk                                                             0d8e40b9 Fit Minion Jump frame to Android screen
+  remotes/upstream/GUI-TEST                                                        205cd77a ignore
+  remotes/upstream/HEAD                                                            -> upstream/trunk
+  remotes/upstream/HyperHLE-UI                                                     3f90312e the-heist-crash-fix
+  remotes/upstream/Minecraft                                                       d05a3010 Merge branch 'trunk' into Minecraft
+  remotes/upstream/Test-fix                                                        9260204d Update touchHLE_release.yml
+  remotes/upstream/Test-polarhle                                                   b557ca78 Update math.rs
+  remotes/upstream/chore/code-hygiene-cleanup                                      e0e1ec78 docs: rebrand README to HyperHLE with project highlights
+  remotes/upstream/devin/1777149329-touchhle-symbol-exports                        5ce1dfd6 Export missing Shark Food symbols
+  remotes/upstream/devin/1777191911-pvz-audio-session-listener-with-userdata       e63272e8 Export AudioSession{Add,Remove}PropertyListenerWithUserData
+  remotes/upstream/devin/1777193043-pvz-caf-format-fix                             24915cb9 audio: stop misreporting CAF files as LPCM (PvZ sound effects fix)
+  remotes/upstream/devin/1777194398-pvz-caf-ima4-decode                            6b8cf411 audio_unit: log every AudioUnit{Set,Get}Property/Parameter/RenderNotify call
+  remotes/upstream/devin/1777277998-fix-thread-get-state                           47ce2a98 Format: trim trailing whitespace and blank line in patched files
+  remotes/upstream/devin/1777280284-fix-thread-get-state-mono-gc                   4c8db05c Fix thread_get_state stub so Mono GC stops scanning from address 0
+  remotes/upstream/devin/1777281218-fix-cccrypt-aes                                190a4dd5 Fix white screen: skip synchronous delegate failure, implement percent encoding
+  remotes/upstream/devin/1777288461-nsset-init-with-array                          8a090f20 objc: collapse log_dbg call onto a single line for rustfmt
+  remotes/upstream/devin/1777297621-farm-frenzy-fixes                              56ec9202 openal: replace todo!()/unreachable!() with soft failures
+  remotes/upstream/devin/1777364644-modal-view-controller                          dd03c0ff UIWindow: always dispatch touches to subviews, never reject
+  remotes/upstream/devin/1777373097-textfield-change-notification                  0b0fd0e7 UITextField: post UITextFieldTextDidChangeNotification on user input
+  remotes/upstream/devin/1777386154-fix-window-frame-fullscreen                    d355502e ui_window: force UIWindow.frame to UIScreen.bounds (fixes Minecraft PE 0.6.x shift)
+  remotes/upstream/devin/1777388147-uiviewcontroller-view-getter-fix               ea760402 UIViewController: re-read view after viewDidLoad in -view getter
+  remotes/upstream/devin/1777389691-fix-percent-S-format                           b114d7a5 printf: handle NSString %S as unichar* (UTF-16), don't panic on invalid scalars
+  remotes/upstream/devin/1777481567-opengl-es2                                     d0819ae1 Make memmove/malloc panic-safe and improve C++ exception unwind
+  remotes/upstream/devin/1777547057-mcpe081-fixes                                  bf08ef29 cxxabi: detect runaway exception loops and rate-limit throw logging
+  remotes/upstream/devin/1777561657-fix-gles2-panic-and-audio-fallback             c57b8234 fix: stop ES 1.1 backends panicking on ES 2.0 calls; add silent OpenAL fallback
+  remotes/upstream/devin/1777563472-fix-google-browser                             57f063c0 fix(core_graphics): export CGRectDivide and fix double-env signature
+  remotes/upstream/devin/1777565365-objc-runtime-views                             6c812a03 fix(objc-runtime): proper UIView superclass for UIWebView/UINavigationBar; per-(object,type) fallback in borrow
+  remotes/upstream/devin/1777569513-cfhost-impl                                    66e693ac objc/messages: lower recursion guard MAX_DEPTH from 256 to 128
+  remotes/upstream/devin/1777631684-fix-mm-park-loading-uiview-anim-callbacks      4453fc8f uikit: implement UIView class-level animation block delegate callback
+  remotes/upstream/devin/1777647138-quiet-streaming-audio-logs                     eaac789f diagnostics: add render-loop heartbeat and first-texture-upload breadcrumbs
+  remotes/upstream/devin/1777661413-runmode-beforedate-impl                        e869d98d Demote per-frame audio log!() to log_dbg!() so the log doesn't spam at 60 Hz
+  remotes/upstream/devin/1777711847-fix-touch-input                                c888cbaa Fix touch input for games that bypass NSRunLoop
+  remotes/upstream/devin/1777714922-game-fix-request-template                      e3e5f4a8 Add issue template to accept game fix requests
+  remotes/upstream/devin/1777716015-appdb-site                                     973edfb1 appdb: sortable home table + JSON API for auto-triage Devin sessions
+  remotes/upstream/devin/1777746412-rebrand-hyperhle                               c17d20c2 Rebrand touchHLE -> HyperHLE across the fork
+  remotes/upstream/devin/1777760030-import-gerrit-mass                             897e293c Add missing _ prefix to manually-defined function exports
+  remotes/upstream/devin/1777764707-remove-test-step                               49d9d48e ci: remove failing test steps from macOS and Linux builds
+  remotes/upstream/devin/1777790638-fix-mcpe-080-builtins                          9abc3a50 Add float/double -> int64/uint64 compiler-rt builtins
+  remotes/upstream/devin/1777801270-remove-linux-build                             5c9c4ba4 ci: remove Linux build job
+  remotes/upstream/devin/1777807651-emulation-bug-fixes                            96dec23e chore: apply cargo fmt to pre-existing files
+  remotes/upstream/devin/1777812862-fix-pause-resume-no-exit                       0b6c3524 ci: drop build-linux job (per maintainer request)
+  remotes/upstream/devin/1777840448-prefer-gles2-context                           1c807b7b gles_guest: extend --fix-texture-min-filter to also intercept guest's later glTexParameter*
+  remotes/upstream/devin/1777840448-prefer-gles2-context-take-over                 e41c67f9 eagl: hard tile resolve + drain leftover GL errors in present_renderbuffer
+  remotes/upstream/devin/1777904287-fix-matrix-palette-crash                       5616fc05 chore: fix import order to match newer rustfmt behavior
+  remotes/upstream/devin/1778256049-add-references-doc                             ca696e75 Add dev-docs/references.md with WinCE/Windows Mobile/ARM references
+  remotes/upstream/devin/1778433212-ui-rotation-gesture-recognizer                 98898e12 ci(macos): remove format check that flags pre-existing trunk files
+  remotes/upstream/devin/1778435674-the-heist-crash-fix                            5c15cbda av_audio_player: stop panicking on stale player references (The Heist)
+  remotes/upstream/devin/1778513305-fix-crashes-game-compat                        e3178690 fix: graceful CAAnimation delegate dispatch and layer ancestor lookup
+  remotes/upstream/devin/1778603018-fix-emulator-crashes                           95720b60 Fix 7 emulator crashes per Apple-compatible semantics
+  remotes/upstream/devin/1778687434-fix-more-emulator-crashes                      e7d1b2e0 Fix 6 more emulator crashes: pthread_equal, glMapBufferOES, missing classes, NIB decoder
+  remotes/upstream/devin/1778690077-audit-and-fixes                                573d0aa2 fix(audit): bundle.rs borrow ordering after IPA-IO defensive fix; rustfmt across touched files [Devin commit, this session]
+  remotes/upstream/devin/1778777165-pvrtc-decode-gles2-native                      4ad4bc64 gles2_native: software-decode PVRTC when host driver lacks the extension
+  remotes/upstream/devin/1778848256-fix-bad-piggies-display                        7e92d153 Fix Bad Piggies (iOS 4.0) startup crash and display issue
+  remotes/upstream/devin/1778850183-fix-presentrenderbuffer-slow-path-composite    9dcb48f6 gles: implement glResolveMultisampleFramebufferAPPLE
+  remotes/upstream/devin/1778853233-fix-resolve-multisample-panic                  44aa0919 gles: make ResolveMultisampleFramebufferAPPLE default impl a no-op
+  remotes/upstream/devin/1778872111-re-degen-cod-default-options                   0990e11b Port upstream default options for RE Degeneration and CoD Zombies
+  remotes/upstream/devin/1778914018-fix-cod-zombies                                decf7133 ns_object: honor performSelectorOnMainThread waitUntilDone:YES
+  remotes/upstream/devin/1778923969-port-touchhle-updates                          3673aac5 Fix dyld duplicate registration tests (remove duplicate exports and methods)
+  remotes/upstream/devin/1778951203-fix-deadspace-initial-orientation-notification 1b1ffde4 uikit: post initial UIDeviceOrientationDidChangeNotification at launch
+  remotes/upstream/devin/1778998158-ffmpeg-backend                                 6929bba5 media/ffmpeg_backend: fix borrow conflict in try_next_video_frame
+  remotes/upstream/devin/1779121543-cgfont-cgglyph-rendering                       0641021b Implement CGFont/CGGlyph rendering via CGDataProvider
+  remotes/upstream/devin/1779295141-fix-log-errors                                 b8776866 Fix 12 errors identified from log files — real implementations per Apple docs
+  remotes/upstream/devin/1779351738-real-impls-rmdir-gles2-fcntl-locks             3ec72f27 Fix POSIX advisory-lock regression and improve remove(3) diagnostics
+  remotes/upstream/devin/1779357247-fix-log-errors                                 0c6275e2 Fix wcstr_at panic; implement CGPattern, CFHTTPMessage, sqlite3_prepare, MPMediaItemProperty*
+  remotes/upstream/devin/1779365903.52106-fix-logged-stubs                         669e49b2 audio_toolbox/media_player: replace stubs with Apple-spec implementations
+  remotes/upstream/devin/1779370965-fix-log-errors                                 dcc33791 Implement real Apple-spec behavior for many logged stubs/errors
+  remotes/upstream/devin/1779379129-catransform3d-full-impl                        a1761d4a core_animation: full CATransform3D implementation
+  remotes/upstream/devin/1779385871-libxml2-real-impl                              19fa59ba libxml2: add xmlCheckVersion, xmlSAXUserParseMemory, xmlMemoryDump
+  remotes/upstream/devin/1779391899-uicustomobject-catransition                    981b12b6 Implement UICustomObject and full CATransition (type/subtype/from/to/by/keyPath)
+  remotes/upstream/devin/1779394674-cf-nsdf-cttn-nxarch                            2d78806b Implement CFStringGet{Fastest,Smallest}Encoding, NSDateFormatter behavior + symbols, CTTelephonyNetworkInfo, NXGetArchInfoFromCpuType
+  remotes/upstream/devin/1779441366-implement-many-stubs                           a25d34a8 Implement glGetFixedv, glGetShaderSource, NSGetUncaughtExceptionHandler, NSTimeZone localizedName:locale:, NSDictionary addEntriesFromDictionary:, NSArray objectAtIndexedSubscript:
+  remotes/upstream/devin/1779443341-opengl-es-3                                    62a93f10 Implement OpenGL ES 3.0 backend and route EAGL API=3 to it
+  remotes/upstream/devin/1779447786-gles2-full-impl                                df590388 Implement OpenGL ES 2.0 fully across all backends, no stubs
+  remotes/upstream/devin/1779452337-gles11-full-impl                               c84a09f8 Implement remaining OpenGL ES 1.1 entry points end-to-end
+  remotes/upstream/devin/1779459160-fix-log-errors                                 79384a7e Real implementations: NSCalendar nil-safety, GCController, UIWindow rootViewController, UITextInputTraits, applicationIconBadgeNumber, NSBundle -load
+  remotes/upstream/devin/1779477986-fix-mach-msg-cooperative-yield                 e3c0a9b4 mach_msg: yield cooperatively so Unity/Mono no longer freezes the emulator
+  remotes/upstream/devin/1779610477-fix-more-log-errors                            10b682b8 Real implementations: NSCalendar nil-safety, GCController, UIWindow rootViewController, UITextInputTraits, applicationIconBadgeNumber, NSBundle -load
+  remotes/upstream/devin/1779612240-uistoryboard-support                           27ce6b74 Add diagnostic logs for touch dispatch and view init from NIB
+  remotes/upstream/devin/1779614634-fix-log-errors                                 d5a7f2e7 Real implementations from Apple docs: fix critical panic + add libuuid, CFCopyDescription, posix_memalign, pthread_rwlock, objc_storeStrong, sincos_stret, syscall, ~60 framework constants
+  remotes/upstream/devin/1779617661-fix-allocator-and-real-impls                   96e2932e Fix critical allocator panic + many missing constants per Apple docs
+  remotes/upstream/devin/1779620130-fix-log-panics                                 f25abca0 Fix malloc_size log flood + add missing iOS-7-era APIs (per Apple docs)
+  remotes/upstream/devin/1779625227-fix-missing-apis                               a642ca87 Implement missing APIs from 14 HyperHLE log files (Apple docs)
+  remotes/upstream/devin/1779628540-fix-missing-apis                               2f2cf632 Implement remaining missing APIs across frameworks
+  remotes/upstream/devin/1779697684-fix-symbol-prefixes                            fd57b797 fix: correct Mach-O underscore prefixes for _FE_DFL_ENV and _objc_deallocOnMainThreadHelper
+  remotes/upstream/devin/1779698876-audioqueue-mp3                                 d0b76b74 audio_queue: real MPEG Layer III playback via symphonia
+  remotes/upstream/devin/1779702007-coretext-string-attributes                     9f28aa3b Export missing CoreText CTStringAttributes.h CFString constants
+  remotes/upstream/devin/1779708010-fix-log-errors                                 6f8f7b87 Real implementations for selectors missing in touchHLE_log.txt
+  remotes/upstream/devin/1779713986-batch-apis                                     b14c8626 Implement real Apple APIs flagged by 5 touchHLE logs
+  remotes/upstream/devin/1779739225-fix-pr128                                      afb70c95 Fix PR #128: real implementations replacing stubs
+  remotes/upstream/devin/triage-19-ns-regular-expression-hardening                 6d667480 ns_regular_expression: harden UTF-8 indexing and add factory method
+  remotes/upstream/devin/triage-22-coremedia-stub-dylib                            ab64e7ce core_media: register stub HostDylib so CoreMedia warning silences
+  remotes/upstream/devin/triage-23-mobilecoreservices-stub-dylib                   7eaec9ef mobile_core_services: register stub HostDylib so warning silences
+  remotes/upstream/devin/triage-27-pthread-mutexattr-gettype                       3b449cea pthread: implement pthread_mutexattr_gettype
+  remotes/upstream/devin/triage-28-mp-loadstate-notification                       c129fb65 media_player: add MPMoviePlayerLoadStateDidChangeNotification
+  remotes/upstream/devin/triage-32-coretext-stub-dylib                             801bf485 core_text: register stub HostDylib so warning silences
+  remotes/upstream/devin/triage-batch-2026-05-02                                   dc69b225 triage[#64, #70]: more appdb fixes (rolling batch)
+  remotes/upstream/devin/trunk-batch-2026-05-04                                    e6f3a3b5 appdb batch: implement missing APIs across 15 reports
+  remotes/upstream/devin/trunk-build-fix-2026-05-03                                8f7807be fix: annotate msg_send return type in NSNumber encodeWithCoder:
+  remotes/upstream/devin/trunk-startup-fix-2026-05-03                              41eddb32 fix: emulator panics on startup if any IPA's zip entry has no DateTime
+  remotes/upstream/feat/full-cgfont-cglyph-implementation                          aff926e6 fix: pass ConstPtr<u8> to CFDataCreate in CGFontCopyTableForTag
+  remotes/upstream/feat/storyboard-xml-runtime                                     8d8c5f63 UIStoryboard: load uncompiled .storyboard XML at runtime
+  remotes/upstream/feature/uikit-full-implementation                               dbba2e5a feat(uikit): Full UIKit implementation with gesture recognizers, autoresizing layout, and UICollectionView
+  remotes/upstream/fix/bbd3-mem-panic                                              34f764d2 untime-bugs-multiple-games
+  remotes/upstream/fix/crash-popover-selector-fs-exists-tabbar-hostobject          4a9532a0 Fix crashes: UIPopoverController unknown selector, fs AlreadyExists panic, UITabBarController host object chain
+  remotes/upstream/fix/critical-stability-fixes                                    74968274 Fix compile errors introduced by stability/runtime fixes
+  remotes/upstream/fix/default-fix-texture-min-filter-on-android                   135706e1 Default fix_texture_min_filter to ON on Android
+  remotes/upstream/fix/digital-chocolate-engine-compatibility                      1f874e13 fix: NSKeyedArchiver encoding and UIView layoutIfNeeded for DC games
+  remotes/upstream/fix/guest-triggered-panics                                      1c1fca4d Fix two guest-triggered hard crashes (GameStop, Reckless Getaway)
+  remotes/upstream/fix/implement-unimplemented-functions                           86cdc01b Implement real versions of stubbed functions seen in app logs
+  remotes/upstream/fix/log-batch-2                                                 4800225c Fix build errors from log batch 2 PR
+  remotes/upstream/fix/log-batch-3                                                 5e21176e Fix build errors from log batch 2 PR
+  remotes/upstream/fix/log-crashes-and-runtime-apis                                5999bf54 Implement remaining documented runtime stubs (real, per Apple docs)
+  remotes/upstream/fix/log-crashes-batch-6                                         d5df1b4a NSClassFromString: return nil for classes that aren't loaded
+  remotes/upstream/fix/log-errors-accelerate-audio-media                           e3be09e2 fix: implement SafeRead for GuestDSPSplitComplex to fix compilation
+  remotes/upstream/fix/log-errors-classes-panic-and-missing-constants              2eda1c84 Merge branch 'trunk' into fix/log-errors-classes-panic-and-missing-constants
+  remotes/upstream/fix/log-issues-batch-2                                          2c16da5b Add more missing externs (constants + dispatch QoS)
+  remotes/upstream/fix/log-issues-batch-5                                          1c4c4b1b Fix log-issue batch 6: secondary mach_o panic + GK*ViewController host objects
+  remotes/upstream/fix/missing-framework-constants-and-nsset                       12f06c52 dyld constants: fix leading-underscore symbol keys + add CAEmitterLayer/UITableViewIndexSearch/AVEncoder constants
+  remotes/upstream/fix/missing-selectors-and-stubs                                 d4fc3fad Fix missing selectors, stubs, and constants from runtime logs
+  remotes/upstream/fix/nskeyed-archiver-encoding                                   9e709851 fix: NSKeyedArchiver encoding and UIView layoutIfNeeded for DC games
+  remotes/upstream/fix/nsnumber-nan-compare-and-gles3-exports                      74cc8783 Fix NSNumber compare: NaN panic and export missing GLES3 entry points
+  remotes/upstream/fix/nsscanner-nil-and-actionsheet-selector                      ec71204f Fix crashes: NSScanner nil string + scanHexInt, UIActionSheet selector lookup
+  remotes/upstream/fix/objc-property-accessors-and-uiwindow-appearance             639e0e97 Fix _objc_setProperty_nonatomic, atomic property locking, and UIWindow appearance lifecycle
+  remotes/upstream/fix/openal-context-lifecycle-and-runtime-apis                   ce412b1f Add missing properties field to ClassHostObject literal
+  remotes/upstream/fix/packed-tm-asctime                                           b79b4363 Fix build: avoid unaligned reference to packed tm fields in asctime
+  remotes/upstream/fix/paletted-texture-software-decode                            3a96fbba gles: implement software decoding for paletted textures on native backends
+  remotes/upstream/fix/pvrtc-software-decode-on-es1-native                         0a8ba05f Software-decode PVRTC textures on the native ES 1.1 backend
+  remotes/upstream/fix/resolve-runtime-errors-multiple-games                       8fed761b Fix multiple runtime errors for Dead Space, South Park IL, Spank, XS:Biker, World of Goo
+  remotes/upstream/fix/runtime-bugs-from-logs                                      65394b54 Fix lifetime error in sqlite3_prepare_v2
+  remotes/upstream/fix/runtime-bugs-multiple-games                                 710fa0ba Fix multiple runtime bugs affecting game compatibility
+  remotes/upstream/fix/runtime-crashes-and-stability                               1456498c fix: resolve runtime crashes and improve stability
+  remotes/upstream/fix/runtime-errors-from-logs                                    c3593af4 Fix 10 runtime errors identified from game testing logs
+  remotes/upstream/fix/strtok-null-and-nsstring-url                                53557a52 fix: remove trailing semicolon in log! macro to allow expression position usage
+  remotes/upstream/gles20                                                          99a451b5 Update touchHLE_release.yml
+  remotes/upstream/glesik                                                          db075ab3 Update ns_bundle.rs
+  remotes/upstream/j92580498-max-patch-1                                           a7483ecb Update stdio.rs
+  remotes/upstream/j92580498-max-patch-2                                           3e88b4c9 Update stdio.rs
+  remotes/upstream/j92580498-max-patch-2-1                                         6976aa6e Update stdio.rs
+  remotes/upstream/j92580498-max-patch-3                                           10be5ab8 Update print statement from 'Hello' to 'Goodbye'
+  remotes/upstream/port-xaview                                                     09d136dc Port XaViewDnK/touchHLE-XaView-fork changes onto HyperHLE trunk
+  remotes/upstream/rebrand-and-fps-counter                                         bd6086f8 Add FPS counter quick option + live FPS in window title, polish quick options UI
+  remotes/upstream/tembo/fix-earn-to-die-touchhle-errors                           4d076acb fix(libc/time): make mktime tm initialization portable; reorder has_dst before move
+  remotes/upstream/tembo/fix-glkit-imageio-oal-ios-version                         7c257adf fix(gl_kit): wrap GLKMatrix4Identity in repr(C) struct for SafeRead
+  remotes/upstream/tembo/fix-printf-panic-assertion-error                          999179e4 fix(printf): handle prepend_sign flag for float and unsigned specifiers
+  remotes/upstream/tembo/fix-touchhle-earn-to-die-errors                           24339478 fix: implement tzset, localtime, tzname, and fix bundle/nib issues
+  remotes/upstream/tembo/fix-touchhle-errors-apple-docs                            b05ad996 fix: implement tzset, add tzname, support __S3E_DATA segment, reduce log noise
+  remotes/upstream/tembo/fix-touchhle-errors-apple-docs-1                          fa32dd8c fix: implement tzset, localtime, tzname globals and S3E_DATA segment
+  remotes/upstream/tembo/fix-touchhle-printf-panic                                 0deeb47d fix: correct typos in CONTRIBUTING.md and README.md
+  remotes/upstream/tembo/fix-touchhle-printf-panic-assertion                       b90d2030 fix(printf): handle + flag for all format specifiers without panic
+  remotes/upstream/tembo/terraria-framebuffer-task-info-fix                        1514ef87 fix: implement task_info, framebuffer fallback, and reduce log noise
+  remotes/upstream/tembo/touchhle-bug-fixes-apple-docs                             d57879c3 fix: implement task_info, backup key, bg tasks and reduce log noise
+  remotes/upstream/tembo/touchhle-fix-errors-apple-docs                            6ab30976 feat: implement GLKit, ImageIO, CFBinaryHeap, arc4random_uniform, and GL debug markers
+  remotes/upstream/trunk                                                           b11171b1 Remove version from release zip filenames (#168)

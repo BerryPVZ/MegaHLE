@@ -16,6 +16,7 @@ pub use ima4::decode_ima4;
 
 use crate::fs::{Fs, GuestPath};
 use std::io::Cursor;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 #[derive(Debug)]
 pub enum AudioFileOpenError {
@@ -23,7 +24,7 @@ pub enum AudioFileOpenError {
     FileDecodeError,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy)]
 pub enum AudioFormat {
     LinearPcm {
         is_float: bool,
@@ -33,7 +34,7 @@ pub enum AudioFormat {
     AppleIma4, // Added to fix E0599 in ext_audio_file.rs
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct AudioDescription {
     pub sample_rate: f64,
     pub format: AudioFormat,
@@ -97,7 +98,124 @@ enum AudioFileInner {
     Caf(caf::CafPacketReader<Cursor<Vec<u8>>>),
     Symphonia(symphonia_formats::SymphoniaDecodedToPcm),
     Aac(AacPackets),
+
+    LazyCaf {
+        bytes: Option<Vec<u8>>,
+        decoded: Option<Box<AudioFile>>,
+        description: AudioDescription,
+        byte_count_hint: u64,
+    },
 }
+
+
+fn caf_lazy_info(bytes: &[u8]) -> Option<(AudioDescription, u64)> {
+    if bytes.len() < 12 || &bytes[0..4] != b"caff" {
+        return None;
+    }
+
+    fn be_u32(bytes: &[u8], off: usize) -> Option<u32> {
+        Some(u32::from_be_bytes(bytes.get(off..off + 4)?.try_into().ok()?))
+    }
+
+    fn be_u64(bytes: &[u8], off: usize) -> Option<u64> {
+        Some(u64::from_be_bytes(bytes.get(off..off + 8)?.try_into().ok()?))
+    }
+
+    fn be_i64(bytes: &[u8], off: usize) -> Option<i64> {
+        Some(i64::from_be_bytes(bytes.get(off..off + 8)?.try_into().ok()?))
+    }
+
+    fn be_f64(bytes: &[u8], off: usize) -> Option<f64> {
+        Some(f64::from_bits(be_u64(bytes, off)?))
+    }
+
+    let mut off = 8usize;
+    let mut sample_rate = 44100.0f64;
+    let mut channels = 1u32;
+    let mut frames_per_packet = 1u32;
+    let mut bytes_per_packet = 0u32;
+    let mut packet_count: Option<u64> = None;
+    let mut data_bytes: Option<u64> = None;
+    let mut saw_desc = false;
+
+    while off.checked_add(12)? <= bytes.len() {
+        let chunk_type = bytes.get(off..off + 4)?;
+        let chunk_size_raw = be_i64(bytes, off + 4)?;
+        off += 12;
+
+        let chunk_size = if chunk_size_raw < 0 {
+            bytes.len().saturating_sub(off)
+        } else {
+            chunk_size_raw as usize
+        };
+
+        if off.checked_add(chunk_size)? > bytes.len() {
+            break;
+        }
+
+        if chunk_type == b"desc" && chunk_size >= 32 {
+            sample_rate = be_f64(bytes, off).unwrap_or(44100.0);
+            // CAF AudioStreamBasicDescription layout:
+            // +0  Float64 sample_rate
+            // +8  UInt32 format_id
+            // +12 UInt32 format_flags
+            // +16 UInt32 bytes_per_packet
+            // +20 UInt32 frames_per_packet
+            // +24 UInt32 channels_per_frame
+            // +28 UInt32 bits_per_channel
+            bytes_per_packet = be_u32(bytes, off + 16).unwrap_or(0);
+            frames_per_packet = be_u32(bytes, off + 20).unwrap_or(1).max(1);
+            channels = be_u32(bytes, off + 24).unwrap_or(1).max(1);
+            saw_desc = true;
+        } else if chunk_type == b"pakt" && chunk_size >= 24 {
+            packet_count = be_u64(bytes, off);
+        } else if chunk_type == b"data" {
+            data_bytes = Some(chunk_size.saturating_sub(4) as u64);
+        }
+
+        off += chunk_size;
+    }
+
+    if !saw_desc {
+        return None;
+    }
+
+    let description = AudioDescription {
+        sample_rate,
+        format: AudioFormat::LinearPcm {
+            is_float: false,
+            is_little_endian: true,
+        },
+        bytes_per_packet: channels * 2,
+        frames_per_packet: 1,
+        channels_per_frame: channels,
+        bits_per_channel: 16,
+    };
+
+    let frames_hint = if let Some(packet_count) = packet_count {
+        packet_count.saturating_mul(frames_per_packet as u64)
+    } else if bytes_per_packet != 0 {
+        data_bytes.unwrap_or(0) / bytes_per_packet as u64 * frames_per_packet as u64
+    } else {
+        sample_rate as u64
+    };
+
+    let byte_count_hint = frames_hint
+        .saturating_mul(channels as u64)
+        .saturating_mul(2)
+        .max((channels * 2) as u64);
+
+    Some((description, byte_count_hint))
+}
+
+
+// MegaHLE: During PvZ Great Wall loading, the game bulk-reads many AAC CAF
+// music files into memory. Fully decoding all of them synchronously stalls
+// the render loop before the loading screen can advance. Let the first few
+// large AAC reads decode normally so startup audio works, then satisfy later
+// bulk-preload reads with silence while keeping the CAF bytes available for a
+// future smaller/on-demand read.
+static GWE_LARGE_CAF_DECODE_BUDGET: AtomicUsize = AtomicUsize::new(2);
 
 impl AudioFile {
     pub fn open_for_reading<P: AsRef<GuestPath>>(
@@ -192,9 +310,40 @@ impl AudioFile {
         //    ExtAudioFile / AudioServices / AudioQueue `decode_buffer`'s
         //    LPCM branch) handles them uniformly.
         if bytes.len() >= 4 && &bytes[..4] == b"caff" {
-            if let Ok(pcm) = caf_decoder::decode_caf_to_pcm(Cursor::new(bytes.clone())) {
-                return Ok(AudioFileInner::Symphonia(pcm));
+            // Fast path for IMA4 CAF sound effects: keep them compressed.
+            // AudioQueue already knows how to decode ima4 buffers, and this
+            // avoids decoding hundreds of short SFX files during PvZ's loading
+            // screen.
+            if matches!(caf_read_format_id(&bytes).as_ref(), Some(id) if id == b"ima4") {
+                if let Ok(reader) = caf::CafPacketReader::new(Cursor::new(bytes), vec![]) {
+                    log!("audio: compressed IMA4 CAF open: leaving packets compressed for AudioQueue");
+                    return Ok(AudioFileInner::Caf(reader));
+                }
+
+                return Err(AudioFileOpenError::FileDecodeError);
             }
+
+            // AAC/music CAFs remain lazy-real-decode: the first few active
+            // reads decode to PCM so audio works, but later bulk preload reads
+            // are guarded in read_bytes to avoid loading-screen stalls.
+            if let Some((description, byte_count_hint)) = caf_lazy_info(&bytes) {
+                log!(
+                    "audio: lazy REAL CAF open: {} compressed bytes, hint {} decoded PCM bytes, {} Hz, {} ch",
+                    bytes.len(),
+                    byte_count_hint,
+                    description.sample_rate,
+                    description.channels_per_frame,
+                );
+
+                return Ok(AudioFileInner::LazyCaf {
+                    bytes: Some(bytes),
+                    decoded: None,
+                    description,
+                    byte_count_hint,
+                });
+            }
+
+            return Err(AudioFileOpenError::FileDecodeError);
         }
 
         if let Ok(pcm) = symphonia_formats::decode_symphonia_to_pcm(Cursor::new(bytes)) {
@@ -257,18 +406,41 @@ impl AudioFile {
                 channels_per_frame: aac.channels_per_frame,
                 bits_per_channel: 0,
             },
-            AudioFileInner::Caf(ref reader) => AudioDescription {
-                sample_rate: reader.audio_desc.sample_rate,
-                format: AudioFormat::LinearPcm {
-                    is_float: false,
-                    is_little_endian: true,
-                }, // Note: update format appropriately if you process CAF AAC
-                bytes_per_packet: reader.audio_desc.bytes_per_packet,
-                frames_per_packet: reader.audio_desc.frames_per_packet,
-                channels_per_frame: reader.audio_desc.channels_per_frame,
-                bits_per_channel: reader.audio_desc.bits_per_channel,
+            AudioFileInner::Caf(ref reader) => {
+                let format = match reader.audio_desc.format_id {
+                    caf::FormatType::AppleIma4 => AudioFormat::AppleIma4,
+                    caf::FormatType::LinearPcm => AudioFormat::LinearPcm {
+                        is_float: false,
+                        is_little_endian: true,
+                    },
+                    _ => AudioFormat::LinearPcm {
+                        is_float: false,
+                        is_little_endian: true,
+                    },
+                };
+
+                AudioDescription {
+                    sample_rate: reader.audio_desc.sample_rate,
+                    format,
+                    bytes_per_packet: reader.audio_desc.bytes_per_packet,
+                    frames_per_packet: reader.audio_desc.frames_per_packet,
+                    channels_per_frame: reader.audio_desc.channels_per_frame,
+                    bits_per_channel: reader.audio_desc.bits_per_channel,
+                }
             },
-        }
+        
+            AudioFileInner::LazyCaf {
+                ref decoded,
+                ref description,
+                ..
+            } => {
+                if let Some(decoded) = decoded.as_ref() {
+                    decoded.audio_description()
+                } else {
+                    description.clone()
+                }
+            }
+}
     }
 
     fn bytes_per_sample(&self) -> u64 {
@@ -318,7 +490,19 @@ impl AudioFile {
                 reader.audio_desc.bytes_per_packet as u64
                     * reader.get_packet_count().unwrap_or(0) as u64
             }
-        }
+        
+            AudioFileInner::LazyCaf {
+                ref decoded,
+                byte_count_hint,
+                ..
+            } => {
+                if let Some(decoded) = decoded.as_ref() {
+                    decoded.byte_count()
+                } else {
+                    byte_count_hint
+                }
+            }
+}
     }
 
     pub fn packet_count(&self) -> u64 {
@@ -329,7 +513,21 @@ impl AudioFile {
             }
             AudioFileInner::Aac(ref aac) => aac.packet_count(),
             AudioFileInner::Caf(ref reader) => reader.get_packet_count().unwrap_or(0) as u64,
-        }
+        
+            AudioFileInner::LazyCaf {
+                ref decoded,
+                ref description,
+                byte_count_hint,
+                ..
+            } => {
+                if let Some(decoded) = decoded.as_ref() {
+                    decoded.packet_count()
+                } else {
+                    let packet_size = u64::from(description.bytes_per_packet.max(1));
+                    byte_count_hint / packet_size
+                }
+            }
+}
     }
 
     pub fn packet_size_fixed(&self) -> u32 {
@@ -446,7 +644,61 @@ impl AudioFile {
 
                 Ok(bytes_read)
             }
-        }
+        
+            AudioFileInner::LazyCaf {
+                ref mut bytes,
+                ref mut decoded,
+                ..
+            } => {
+                if decoded.is_none() {
+                    if let Some(caf_bytes) = bytes.as_ref() {
+                        // PvZ GWE bulk-preloads many long AAC CAFs during the
+                        // loading screen by requesting multi-megabyte decoded
+                        // PCM buffers. Decode the first couple so startup audio
+                        // works, then return silence for later bulk preload
+                        // requests while preserving the compressed bytes for a
+                        // future non-bulk read.
+                        if caf_bytes.len() > 128 * 1024 && buffer.len() > 256 * 1024 {
+                            let remaining = GWE_LARGE_CAF_DECODE_BUDGET.load(Ordering::Relaxed);
+                            if remaining == 0 {
+                                buffer.fill(0);
+                                log!(
+                                    "audio: lazy CAF bulk preload guarded: {} compressed bytes, filling {} decoded bytes with silence without consuming CAF",
+                                    caf_bytes.len(),
+                                    buffer.len()
+                                );
+                                return Ok(buffer.len());
+                            }
+                            GWE_LARGE_CAF_DECODE_BUDGET.fetch_sub(1, Ordering::Relaxed);
+                        }
+                    }
+
+                    let caf_bytes = bytes.take().ok_or(())?;
+
+                    log!(
+                        "audio: lazy CAF decode on first read: {} compressed bytes",
+                        caf_bytes.len()
+                    );
+
+                    let pcm = caf_decoder::decode_caf_to_pcm(Cursor::new(caf_bytes))
+                        .map_err(|_| ())?;
+
+                    log!(
+                        "audio: lazy CAF decode finished: {} decoded PCM bytes, {} Hz, {} ch",
+                        pcm.bytes.len(),
+                        pcm.sample_rate,
+                        pcm.channels,
+                    );
+
+                    *decoded = Some(Box::new(AudioFile {
+                        raw_data: std::sync::Arc::new(Vec::new()),
+                        inner: AudioFileInner::Symphonia(pcm),
+                    }));
+                }
+
+                decoded.as_mut().ok_or(())?.read_bytes(offset, buffer)
+            },
+}
     }
 }
 

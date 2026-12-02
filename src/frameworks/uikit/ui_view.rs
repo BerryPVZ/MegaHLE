@@ -1085,6 +1085,50 @@ pub const CLASSES: ClassExports = objc_classes! {
 }
 
 - (())addSubview:(id)view {
+    if false && view != nil {
+        let view_frame: CGRect = msg![env; view frame];
+
+        if view_frame.size.width != 0.0 && view_frame.size.height != 0.0 {
+            let mut inner_frame = view_frame;
+            inner_frame.origin.x = 0.0;
+            inner_frame.origin.y = 0.0;
+
+            let nested_subviews = env
+                .objc
+                .borrow::<UIViewHostObject>(view)
+                .subviews
+                .clone();
+
+            for nested in nested_subviews {
+                let nested_frame: CGRect = msg![env; nested frame];
+
+                if nested_frame.size.width == 0.0 && nested_frame.size.height == 0.0 {
+                    log!(
+                        "MegaHLE Happy Goat: expanding zero-sized nested subview {:?} inside {:?} to {:?}",
+                        nested,
+                        view,
+                        inner_frame
+                    );
+                    () = msg![env; nested setFrame:inner_frame];
+                }
+            }
+        }
+    }
+
+    if view != nil {
+        let parent_frame: CGRect = msg![env; this frame];
+        let child_frame: CGRect = msg![env; view frame];
+        log!(
+            "MegaHLE Happy Goat UIView addSubview parent={:?} parent_frame={:?} child={:?} child_frame={:?}",
+            this,
+            parent_frame,
+            view,
+            child_frame
+        );
+    } else {
+        log!("MegaHLE Happy Goat UIView addSubview parent={:?} child=nil", this);
+    }
+
     if view == nil { return; }
     if env.objc.borrow::<UIViewHostObject>(view).superview == this {
         () = msg![env; this bringSubviewToFront:view];
@@ -1413,6 +1457,38 @@ pub const CLASSES: ClassExports = objc_classes! {
     msg![env; layer frame]
 }
 - (())setFrame:(CGRect)frame {
+    if false
+        && frame.size.width != 0.0
+        && frame.size.height != 0.0
+    {
+        let nested_subviews = env
+            .objc
+            .borrow::<UIViewHostObject>(this)
+            .subviews
+            .clone();
+
+        if !nested_subviews.is_empty() {
+            let inner_frame = CGRect {
+                origin: CGPoint { x: 0.0, y: 0.0 },
+                size: frame.size,
+            };
+
+            for nested in nested_subviews {
+                let nested_frame: CGRect = msg![env; nested frame];
+
+                if nested_frame.size.width == 0.0 && nested_frame.size.height == 0.0 {
+                    log!(
+                        "MegaHLE Happy Goat: setFrame expanding zero-sized child {:?} inside {:?} to {:?}",
+                        nested,
+                        this,
+                        inner_frame
+                    );
+                    () = msg![env; nested setFrame:inner_frame];
+                }
+            }
+        }
+    }
+
     let frame = if megahle_minionjump_force_landscape_ccglview(env, this) {
         megahle_minionjump_landscape_rect()
     } else {

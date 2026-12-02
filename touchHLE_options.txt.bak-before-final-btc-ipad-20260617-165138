@@ -1,0 +1,3 @@
+# Local app-specific options.
+# BTC Sports must run as iPad layout. Do not force iPhone here.
+hu.BV.BTC-Olympic: --device-family=ipad --force-composition

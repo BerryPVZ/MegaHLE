@@ -143,6 +143,23 @@ fn CGBitmapContextGetBytesPerRow(env: &mut Environment, context: CGContextRef) -
     bitmap_data.bytes_per_row
 }
 
+pub fn CGBitmapContextGetBitmapInfo(env: &mut Environment, context: CGContextRef) -> u32 {
+    let host_obj = env.objc.borrow::<CGContextHostObject>(context);
+    let CGContextSubclass::CGBitmapContext(bitmap_data) = host_obj.subclass;
+
+    // MegaHLE Buddy fix:
+    // Do not let this lazy-link to the dyld return-0 stub.
+    // Returning 0 makes some Cocos2D/texture paths believe the bitmap has no
+    // usable byte order / alpha info, which can lead to only a 1x1 placeholder
+    // texture and a black render loop.
+    //
+    // The context currently stores alpha_info but not the original byte-order
+    // bits, so report the safe RGBA-style byte order used by the rest of this
+    // bitmap context implementation.
+    bitmap_data.alpha_info | kCGImageByteOrder32Big
+}
+
+
 pub fn CGBitmapContextCreateImage(env: &mut Environment, context: CGContextRef) -> CGImageRef {
     let host_obj = env.objc.borrow::<CGContextHostObject>(context);
     let CGContextSubclass::CGBitmapContext(bitmap_data) = host_obj.subclass;
@@ -535,4 +552,5 @@ pub const FUNCTIONS: FunctionExports = &[
     export_c_func!(CGBitmapContextGetWidth(_)),
     export_c_func!(CGBitmapContextGetHeight(_)),
     export_c_func!(CGBitmapContextGetBytesPerRow(_)),
+    export_c_func!(CGBitmapContextGetBitmapInfo(_)),
 ];

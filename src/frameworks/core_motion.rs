@@ -51,11 +51,52 @@ pub const DYLIB: HostDylib = HostDylib {
 ///   z: perpendicular to screen (positive = toward user)
 /// When device is flat on table face-up: x=0, y=0, z=-1 (gravity pulling down)
 #[derive(Clone, Copy, Debug, Default)]
-struct CMAcceleration {
-    x: f64,
-    y: f64,
-    z: f64,
+#[repr(C)]
+pub struct CMAcceleration {
+    pub x: f64,
+    pub y: f64,
+    pub z: f64,
 }
+
+// MEGAHLE_CMACCELERATION_FULL_ABI_IMPLS
+unsafe impl crate::mem::SafeRead for CMAcceleration {}
+
+impl crate::abi::GuestArg for CMAcceleration {
+    const REG_COUNT: usize = 6;
+
+    fn from_regs(regs: &[u32]) -> Self {
+        Self {
+            x: <f64 as crate::abi::GuestArg>::from_regs(&regs[0..2]),
+            y: <f64 as crate::abi::GuestArg>::from_regs(&regs[2..4]),
+            z: <f64 as crate::abi::GuestArg>::from_regs(&regs[4..6]),
+        }
+    }
+
+    fn to_regs(self, regs: &mut [u32]) {
+        <f64 as crate::abi::GuestArg>::to_regs(self.x, &mut regs[0..2]);
+        <f64 as crate::abi::GuestArg>::to_regs(self.y, &mut regs[2..4]);
+        <f64 as crate::abi::GuestArg>::to_regs(self.z, &mut regs[4..6]);
+    }
+}
+
+impl crate::abi::GuestRet for CMAcceleration {
+    const SIZE_IN_MEM: Option<crate::mem::GuestUSize> =
+        Some(std::mem::size_of::<Self>() as crate::mem::GuestUSize);
+
+    fn from_regs(regs: &[u32]) -> Self {
+        <Self as crate::abi::GuestArg>::from_regs(regs)
+    }
+
+    fn to_regs(self, regs: &mut [u32]) {
+        <Self as crate::abi::GuestArg>::to_regs(self, regs)
+    }
+
+    fn to_mem(self, ptr: crate::mem::MutVoidPtr, mem: &mut crate::mem::Mem) {
+        mem.write(ptr.cast::<Self>(), self);
+    }
+}
+
+// MEGAHLE_CMACCELERATION_ABI_IMPLS
 
 /// Per Apple docs: CMRotationRate in radians per second around each axis.
 #[derive(Clone, Copy, Debug, Default)]
@@ -117,7 +158,40 @@ impl HostObject for CMDeviceMotionHostObject {}
 /// Attempts to read the current accelerometer from the SDL sensor subsystem.
 /// Returns (x, y, z) in G-force units matching iOS coordinate convention,
 /// or None if no sensor is available.
+
+// MEGAHLE_BTC_ACCEL_OVERRIDE_HELPER
+fn megahle_btc_accel_override(env: &Environment) -> Option<CMAcceleration> {
+    if env.bundle.bundle_identifier_opt() != Some("hu.BV.BTC-Olympic") {
+        return None;
+    }
+
+    if std::env::var("MEGAHLE_BTC_DISABLE_ACCEL_OVERRIDE").is_ok() {
+        return None;
+    }
+
+    let x: f64 = std::env::var("MEGAHLE_BTC_ACCEL_X").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
+    let y: f64 = std::env::var("MEGAHLE_BTC_ACCEL_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(-1.0);
+    let z: f64 = std::env::var("MEGAHLE_BTC_ACCEL_Z").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
+
+    let acc = CMAcceleration { x, y, z };
+    log!("BTC ACCEL OVERRIDE ACTIVE -> {:?}", acc);
+    Some(acc)
+}
+
 fn read_sdl_accelerometer(env: &Environment) -> Option<CMAcceleration> {
+    // MEGAHLE_BTC_ACCEL_OVERRIDE_IN_READ_SDL_HELPER
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && std::env::var("MEGAHLE_BTC_DISABLE_ACCEL_OVERRIDE").is_err()
+    {
+        // Desktop fallback for Break the Cookie Sports.
+        // x/y are in-plane gravity. z=-1 was making the cookie float like space physics.
+        let x: f64 = std::env::var("MEGAHLE_BTC_ACCEL_X").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
+        let y: f64 = std::env::var("MEGAHLE_BTC_ACCEL_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(-1.0);
+        let z: f64 = std::env::var("MEGAHLE_BTC_ACCEL_Z").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
+
+        return Some(CMAcceleration { x, y, z });
+    }
+
     // `Window::get_acceleration` already returns the real or simulated
     // accelerometer reading in iOS G-force units (it converts SDL's m/s^2 and
     // flips the sign internally), so we just forward those values.
@@ -146,7 +220,7 @@ const CLASSES: ClassExports = objc_classes! {
 
 + (id)allocWithZone:(NSZonePtr)_zone {
     let host_object = Box::new(CMAccelerometerDataHostObject {
-        acceleration: CMAcceleration { x: 0.0, y: 0.0, z: -1.0 },
+        acceleration: megahle_btc_accel_override(env).unwrap_or(CMAcceleration { x: 0.0, y: 0.0, z: -1.0 }),
         timestamp: 0.0,
     });
     env.objc.alloc_object(this, host_object, &mut env.mem)
@@ -162,6 +236,17 @@ const CLASSES: ClassExports = objc_classes! {
 
 // Games access acceleration.x, acceleration.y, acceleration.z via KVC or
 // direct struct access. We provide accessor methods for the nested struct:
+- (CMAcceleration)acceleration {
+    let mut acc = env.objc.borrow::<CMAccelerometerDataHostObject>(this).acceleration;
+
+    if let Some(forced) = megahle_btc_accel_override(env) {
+        acc = forced;
+    }
+
+    log!("MegaHLE CoreMotion: CMAccelerometerData acceleration -> {:?}", acc);
+    acc
+}
+
 - (f64)_accelerationX {
     env.objc.borrow::<CMAccelerometerDataHostObject>(this).acceleration.x
 }
@@ -233,7 +318,7 @@ const CLASSES: ClassExports = objc_classes! {
 
 + (id)allocWithZone:(NSZonePtr)_zone {
     let host_object = Box::new(CMDeviceMotionHostObject {
-        gravity: CMAcceleration { x: 0.0, y: 0.0, z: -1.0 },
+        gravity: megahle_btc_accel_override(env).unwrap_or(CMAcceleration { x: 0.0, y: 0.0, z: -1.0 }),
         user_acceleration: CMAcceleration { x: 0.0, y: 0.0, z: 0.0 },
         rotation_rate: CMRotationRate { x: 0.0, y: 0.0, z: 0.0 },
         timestamp: 0.0,
@@ -301,7 +386,7 @@ const CLASSES: ClassExports = objc_classes! {
         accelerometer_active: false,
         gyro_active: false,
         device_motion_active: false,
-        last_acceleration: CMAcceleration { x: 0.0, y: 0.0, z: -1.0 },
+        last_acceleration: megahle_btc_accel_override(env).unwrap_or(CMAcceleration { x: 0.0, y: 0.0, z: -1.0 }),
         last_accel_timestamp: 0.0,
         start_time: Some(Instant::now()),
     });
@@ -471,8 +556,8 @@ const CLASSES: ClassExports = objc_classes! {
     }
 
     // Read real accelerometer data from SDL sensor, or fall back to simulated
-    let accel = read_sdl_accelerometer(env)
-        .unwrap_or(CMAcceleration { x: 0.0, y: 0.0, z: -1.0 });
+    let accel = megahle_btc_accel_override(env).or_else(|| read_sdl_accelerometer(env))
+        .unwrap_or(megahle_btc_accel_override(env).unwrap_or(CMAcceleration { x: 0.0, y: 0.0, z: -1.0 }));
 
     let timestamp = env.objc.borrow::<CMMotionManagerHostObject>(this)
         .start_time.unwrap_or_else(std::time::Instant::now).elapsed().as_secs_f64();
@@ -524,8 +609,8 @@ const CLASSES: ClassExports = objc_classes! {
     // - gravity = raw accelerometer reading (accurate when device is still)
     // - userAcceleration = zero (can't separate without gyro)
     // - rotationRate = zero
-    let accel = read_sdl_accelerometer(env)
-        .unwrap_or(CMAcceleration { x: 0.0, y: 0.0, z: -1.0 });
+    let accel = megahle_btc_accel_override(env).or_else(|| read_sdl_accelerometer(env))
+        .unwrap_or(megahle_btc_accel_override(env).unwrap_or(CMAcceleration { x: 0.0, y: 0.0, z: -1.0 }));
     let timestamp = env.objc.borrow::<CMMotionManagerHostObject>(this)
         .start_time.unwrap_or_else(std::time::Instant::now).elapsed().as_secs_f64();
 

@@ -324,7 +324,31 @@ pub const CLASSES: ClassExports = objc_classes! {
 // MARK: - stringForKey improved
 
 - (id)stringForKey:(id)key {
-    log_dbg!("NSUserDefaults stringForKey:{}", to_rust_string(env, key));
+    let key_str = to_rust_string(env, key).to_string();
+
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && key_str == "BackgroundSpriteName"
+    {
+        // MEGAHLE_BTC_FORCE_BACKGROUND_KEY_ALL_METHODS
+        let forced = std::env::var("MEGAHLE_BTC_BACKGROUND_STATE")
+            .unwrap_or_else(|_| "BG_box.png".to_string());
+        log!("BTC NSUserDefaults forcing stringForKey:{} -> {}", key_str, forced);
+        return crate::frameworks::foundation::ns_string::from_rust_string(env, forced);
+    }
+
+    let key_str = to_rust_string(env, key).to_string();
+
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && key_str == "BackgroundSpriteName"
+    {
+        // MEGAHLE_BTC_FORCE_BACKGROUNDSPRITENAME
+        let forced = std::env::var("MEGAHLE_BTC_BACKGROUND")
+            .unwrap_or_else(|_| "BG_box.png".to_string());
+        log!("BTC NSUserDefaults forcing BackgroundSpriteName -> {}", forced);
+        return crate::frameworks::foundation::ns_string::from_rust_string(env, forced);
+    }
+
+    log_dbg!("NSUserDefaults stringForKey:{}", key_str);
     let val: id = msg![env; this objectForKey:key];
     if val == nil { return nil; }
     let val_class: Class = msg![env; val class];

@@ -1,12 +1,18 @@
+use crate::dyld::{export_c_func, FunctionExports};
+use crate::objc::id;
+use crate::Environment;
+use crate::frameworks::uikit::ui_geometry::{CGPointFromString, CGSizeFromString, CGRectFromString};
+
+
 /*
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
-//! The Core Graphics framework.
-//!
-//! Useful resources:
-//! - Apple's [Quartz 2D Programming Guide](https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/drawingwithquartz2d/Introduction/Introduction.html)
+// The Core Graphics framework.
+//
+// Useful resources:
+// - Apple's [Quartz 2D Programming Guide](https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/drawingwithquartz2d/Introduction/Introduction.html)
 
 pub mod cg_affine_transform;
 pub mod cg_bitmap_context;
@@ -69,3 +75,28 @@ pub struct State {
 pub type CGFloat = f32;
 
 pub use cg_geometry::{CGPoint, CGRect, CGSize};
+
+
+#[allow(non_snake_case)]
+fn A_CGPointFromString(env: &mut Environment, string: id) -> CGPoint {
+    CGPointFromString(env, string)
+}
+
+#[allow(non_snake_case)]
+fn A_CGSizeFromString(env: &mut Environment, string: id) -> CGSize {
+    CGSizeFromString(env, string)
+}
+
+#[allow(non_snake_case)]
+fn A_CGRectFromString(env: &mut Environment, string: id) -> CGRect {
+    CGRectFromString(env, string)
+}
+
+pub const FUNCTIONS: FunctionExports = &[
+    export_c_func!(CGPointFromString(_)),
+    export_c_func!(CGSizeFromString(_)),
+    export_c_func!(CGRectFromString(_)),
+    export_c_func!(A_CGPointFromString(_)),
+    export_c_func!(A_CGSizeFromString(_)),
+    export_c_func!(A_CGRectFromString(_)),
+];

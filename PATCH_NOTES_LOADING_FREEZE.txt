@@ -1,0 +1,13 @@
+MegaHLE PvZ Great Wall loading freeze follow-up patch
+
+This patch keeps AAC music decode working but avoids decoding the entire sound library during the loading screen.
+
+Changes:
+- src/audio.rs: IMA4 CAF sound effects now stay compressed as AudioFileInner::Caf, so AudioQueue decodes small buffers instead of decoding hundreds of SFX during preload.
+- src/audio.rs: long AAC CAF bulk-preload reads are guarded after the first two large decodes. Later bulk reads return silence for that preload request while preserving the CAF bytes for future non-bulk reads.
+- src/audio.rs: AudioFileInner::Caf now reports AppleIma4 format instead of pretending every CAF is Linear PCM.
+
+Expected log changes:
+- You should see many "compressed IMA4 CAF open" lines instead of many IMA4 "lazy CAF decode on first read" lines.
+- You should see at most a couple of large "decoded Mpeg4Aac" lines, then "lazy CAF bulk preload guarded" for later long music preload reads.
+- The render loop should progress beyond frame 60 toward frame 300/600.

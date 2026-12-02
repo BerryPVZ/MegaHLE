@@ -892,6 +892,23 @@ pub const CLASSES: ClassExports = objc_classes! {
     autorelease(env, new)
 }
 
+
+
+// REAL_BUDDY_FIX NSArray floatValue
+- (f32)floatValue {
+    let count: NSUInteger = msg![env; this count];
+    if count == 0 {
+        return 0.0;
+    }
+
+    let first: id = msg![env; this objectAtIndex:0];
+    if first == nil {
+        return 0.0;
+    }
+
+    msg![env; first floatValue]
+}
+
 @end
 
 // Special variant for use by CFArray with NULL callbacks: objects aren't

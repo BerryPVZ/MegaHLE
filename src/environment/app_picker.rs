@@ -137,6 +137,10 @@ struct AppPickerDelegateHostObject {
     copyright_next: bool,
     quick_options_show: bool,
     quick_options_hide: bool,
+    app_page_prev: bool,
+    app_page_next: bool,
+    screen_fill_default: bool,
+    screen_fill_auto: bool,
     scale_hack_default: bool,
     scale_hack1: bool,
     scale_hack2: bool,
@@ -153,6 +157,15 @@ struct AppPickerDelegateHostObject {
     device_family_iphone5: bool,
 }
 impl HostObject for AppPickerDelegateHostObject {}
+
+#[derive(Default)]
+struct AppPickerSwipeHostObject {
+    delegate: id,
+    start_x: CGFloat,
+    start_y: CGFloat,
+    active: bool,
+}
+impl HostObject for AppPickerSwipeHostObject {}
 
 pub const DYLIB: crate::dyld::HostDylib = crate::dyld::HostDylib {
     // Not a real iOS dylib obviously. This shouldn't really be in the list of
@@ -199,6 +212,18 @@ const CLASSES: ClassExports = objc_classes! {
 }
 - (())quickOptionsHide {
     env.objc.borrow_mut::<AppPickerDelegateHostObject>(this).quick_options_hide = true;
+}
+- (())appPagePrev {
+    env.objc.borrow_mut::<AppPickerDelegateHostObject>(this).app_page_prev = true;
+}
+- (())appPageNext {
+    env.objc.borrow_mut::<AppPickerDelegateHostObject>(this).app_page_next = true;
+}
+- (())screenFillDefault {
+    env.objc.borrow_mut::<AppPickerDelegateHostObject>(this).screen_fill_default = true;
+}
+- (())screenFillAuto {
+    env.objc.borrow_mut::<AppPickerDelegateHostObject>(this).screen_fill_auto = true;
 }
 - (())scaleHackDefault {
     env.objc.borrow_mut::<AppPickerDelegateHostObject>(this).scale_hack_default = true;
@@ -274,6 +299,59 @@ const CLASSES: ClassExports = objc_classes! {
     let url: id = msg_class![env; NSURL URLWithString:url];
     let ui_application: id = msg_class![env; UIApplication sharedApplication];
     assert!(msg![env; ui_application openURL:url]);
+}
+
+@end
+
+@implementation _touchHLE_AppPickerSwipeView: UIView
+
+- (())touchesBegan:(id)touches withEvent:(id)_event {
+    let touch: id = msg![env; touches anyObject];
+    if touch == nil {
+        return;
+    }
+
+    let point: CGPoint = msg![env; touch locationInView:this];
+    let host_obj = env.objc.borrow_mut::<AppPickerSwipeHostObject>(this);
+    host_obj.start_x = point.x;
+    host_obj.start_y = point.y;
+    host_obj.active = true;
+}
+
+- (())touchesEnded:(id)touches withEvent:(id)_event {
+    let touch: id = msg![env; touches anyObject];
+    if touch == nil {
+        return;
+    }
+
+    let point: CGPoint = msg![env; touch locationInView:this];
+    let mut go_prev = false;
+    let mut go_next = false;
+    let delegate = {
+        let host_obj = env.objc.borrow_mut::<AppPickerSwipeHostObject>(this);
+        if host_obj.active {
+            let dx = point.x - host_obj.start_x;
+            let dy = point.y - host_obj.start_y;
+            if dx.abs() >= 45.0 && dx.abs() > dy.abs() * 1.25 {
+                // Finger moved right: go to the previous page. Finger moved
+                // left: go to the next page.
+                go_prev = dx > 0.0;
+                go_next = dx < 0.0;
+            }
+        }
+        host_obj.active = false;
+        host_obj.delegate
+    };
+
+    if go_prev {
+        env.objc.borrow_mut::<AppPickerDelegateHostObject>(delegate).app_page_prev = true;
+    } else if go_next {
+        env.objc.borrow_mut::<AppPickerDelegateHostObject>(delegate).app_page_next = true;
+    }
+}
+
+- (())touchesCancelled:(id)_touches withEvent:(id)_event {
+    env.objc.borrow_mut::<AppPickerSwipeHostObject>(this).active = false;
 }
 
 @end
@@ -408,7 +486,7 @@ fn app_picker_inner(
         let text = ns_string::from_rust_string(
             env,
             format!(
-                "touchHLE {}{}{}",
+                "MegaHLE {}{}{}",
                 crate::branding(),
                 if crate::branding().is_empty() {
                     ""
@@ -420,25 +498,9 @@ fn app_picker_inner(
         );
         () = msg![env; label setText:text];
         () = msg![env; label setTextAlignment:UITextAlignmentRight];
-        let font_size: CGFloat = 12.0;
-        let font: id = msg_class![env; UIFont systemFontOfSize:font_size];
-        () = msg![env; label setFont:font];
-        let text_color: id = if have_wallpaper {
-            msg_class![env; UIColor whiteColor]
-        } else {
-            msg_class![env; UIColor lightGrayColor]
-        };
-        () = msg![env; label setTextColor:text_color];
-        let bg_color: id = msg_class![env; UIColor clearColor];
-        () = msg![env; label setBackgroundColor:bg_color];
+        style_megahle_label(env, label, true, 12.0);
         () = msg![env; main_view addSubview:label];
     }
-
-    let brand_color: id = if crate::branding() == "UNOFFICIAL" {
-        msg_class![env; UIColor redColor]
-    } else {
-        msg_class![env; UIColor grayColor]
-    };
 
     for i in 1..=7 {
         let label_frame = CGRect {
@@ -459,13 +521,43 @@ fn app_picker_inner(
         let font_size: CGFloat = 48.0;
         let font: id = msg_class![env; UIFont systemFontOfSize:font_size];
         () = msg![env; label setFont:font];
-        () = msg![env; label setTextColor:brand_color];
-        let bg_color: id = msg_class![env; UIColor clearColor];
-        () = msg![env; label setBackgroundColor:bg_color];
+        style_megahle_label(env, label, false, font_size);
+        () = msg![env; label setAlpha:(0.12 as CGFloat)];
         () = msg![env; main_view addSubview:label];
     }
 
     let divider = app_frame.size.height - 100.0;
+    let mut icon_grid_page_idx = 0;
+
+    // MegaHLE gloss frame: icons live on a glassy card, and the lower command
+    // strip gets its own glossy dock. These are added before controls so they
+    // never steal touches from buttons or icons.
+    add_megahle_gloss_panel(
+        env,
+        main_view,
+        CGRect {
+            origin: CGPoint { x: 8.0, y: 8.0 },
+            size: CGSize {
+                width: app_frame.size.width - 16.0,
+                height: divider - 18.0,
+            },
+        },
+        18.0,
+        0.62,
+    );
+    add_megahle_gloss_panel(
+        env,
+        main_view,
+        CGRect {
+            origin: CGPoint { x: 8.0, y: divider - 4.0 },
+            size: CGSize {
+                width: app_frame.size.width - 16.0,
+                height: app_frame.size.height - divider - 8.0,
+            },
+        },
+        16.0,
+        0.72,
+    );
 
     let mut icon_grid_stuff = match &mut apps {
         Ok(ref mut apps) => {
@@ -494,10 +586,7 @@ fn app_picker_inner(
             () = msg![env; label setText:text];
             () = msg![env; label setTextAlignment:UITextAlignmentCenter];
             () = msg![env; label setNumberOfLines:0]; // unlimited
-            let text_color: id = msg_class![env; UIColor lightGrayColor];
-            () = msg![env; label setTextColor:text_color];
-            let bg_color: id = msg_class![env; UIColor clearColor];
-            () = msg![env; label setBackgroundColor:bg_color];
+            style_megahle_label(env, label, true, 16.0);
             () = msg![env; main_view addSubview:label];
             None
         }
@@ -525,7 +614,7 @@ fn app_picker_inner(
         buttons_row2_center,
         &[
             ("Copyright info", "copyrightInfoShow"),
-            ("touchHLE.org", "visitWebsite"),
+            ("Website", "visitWebsite"),
         ],
         None,
     );
@@ -535,6 +624,7 @@ fn app_picker_inner(
     let mut copyright_info_page_idx = 0;
 
     let quick_options_stuff = setup_quick_options(env, delegate, main_view, app_frame);
+    let mut quick_options_screen_fill_auto = false;
     let mut quick_options_scale_hack: Option<NonZeroU32> = None;
     let mut quick_options_fullscreen: Option<()> = None;
     let mut quick_options_orientation: Option<DeviceOrientation> = None;
@@ -544,13 +634,11 @@ fn app_picker_inner(
 
     fn update_quick_option_buttons(env: &mut Environment, buttons: &[id], selected_idx: usize) {
         for (idx, &button) in buttons.iter().enumerate() {
-            let color: id = if idx == selected_idx {
-                msg_class![env; UIColor magentaColor]
-            } else {
-                msg_class![env; UIColor grayColor]
-            };
-            () = msg![env; button setBackgroundColor:color];
+            style_skeuo_button(env, button, idx == selected_idx);
         }
+    }
+    fn update_screen_fill_buttons(env: &mut Environment, buttons: &[id], auto: bool) {
+        update_quick_option_buttons(env, buttons, if auto { 1 } else { 0 });
     }
     fn update_scale_hack_buttons(env: &mut Environment, buttons: &[id], value: Option<NonZeroU32>) {
         update_quick_option_buttons(env, buttons, value.map_or(0, |v| v.get() as usize));
@@ -584,6 +672,11 @@ fn app_picker_inner(
                 .min(buttons.len() - 1),
         );
     }
+    update_screen_fill_buttons(
+        env,
+        &quick_options_stuff.screen_fill_buttons,
+        quick_options_screen_fill_auto,
+    );
     update_scale_hack_buttons(
         env,
         &quick_options_stuff.scale_hack_buttons,
@@ -629,14 +722,6 @@ fn app_picker_inner(
                     echo!("Picked: {}", app_path.display());
                     break app_path.clone();
                 }
-                Some(&TappedIcon::ChangePage(page_idx)) => {
-                    update_icon_grid(
-                        env,
-                        icon_grid_stuff.as_mut().unwrap(),
-                        apps.as_mut().unwrap(),
-                        page_idx,
-                    );
-                }
                 None => (), // Tapped on a black space
             }
             continue;
@@ -674,6 +759,42 @@ fn app_picker_inner(
             () = msg![env; (quick_options_stuff.main_view) setHidden:false];
         } else if std::mem::take(&mut host_obj.quick_options_hide) {
             () = msg![env; (quick_options_stuff.main_view) setHidden:true];
+        } else if std::mem::take(&mut host_obj.app_page_prev) {
+            if icon_grid_page_idx > 0 {
+                icon_grid_page_idx -= 1;
+                update_icon_grid(
+                    env,
+                    icon_grid_stuff.as_mut().unwrap(),
+                    apps.as_mut().unwrap(),
+                    icon_grid_page_idx,
+                );
+            }
+        } else if std::mem::take(&mut host_obj.app_page_next) {
+            if let Some(icon_grid_stuff) = icon_grid_stuff.as_mut() {
+                if icon_grid_page_idx + 1 < icon_grid_stuff.pages.len() {
+                    icon_grid_page_idx += 1;
+                    update_icon_grid(
+                        env,
+                        icon_grid_stuff,
+                        apps.as_mut().unwrap(),
+                        icon_grid_page_idx,
+                    );
+                }
+            }
+        } else if std::mem::take(&mut host_obj.screen_fill_default) {
+            quick_options_screen_fill_auto = false;
+            update_screen_fill_buttons(
+                env,
+                &quick_options_stuff.screen_fill_buttons,
+                quick_options_screen_fill_auto,
+            );
+        } else if std::mem::take(&mut host_obj.screen_fill_auto) {
+            quick_options_screen_fill_auto = true;
+            update_screen_fill_buttons(
+                env,
+                &quick_options_stuff.screen_fill_buttons,
+                quick_options_screen_fill_auto,
+            );
         } else if std::mem::take(&mut host_obj.scale_hack_default) {
             quick_options_scale_hack = None;
             update_scale_hack_buttons(
@@ -763,7 +884,44 @@ fn app_picker_inner(
         }
     };
 
+    let auto_scale_hack = |frame_size: CGSize,
+                           orientation: Option<DeviceOrientation>,
+                           family: Option<&str>|
+     -> NonZeroU32 {
+        let (mut base_w, mut base_h): (CGFloat, CGFloat) = match family {
+            Some("ipad") => (768.0, 1024.0),
+            Some("iphone5") => (320.0, 568.0),
+            _ => (320.0, 480.0),
+        };
+        if matches!(
+            orientation,
+            Some(DeviceOrientation::LandscapeLeft) | Some(DeviceOrientation::LandscapeRight)
+        ) {
+            std::mem::swap(&mut base_w, &mut base_h);
+        }
+
+        let scale = (frame_size.width / base_w)
+            .min(frame_size.height / base_h)
+            .floor()
+            .max(1.0)
+            .min(4.0) as u32;
+        NonZeroU32::new(scale).unwrap()
+    };
+
     // Apply user-specified overrides
+    if quick_options_screen_fill_auto {
+        if quick_options_fullscreen.is_none() {
+            quick_options_fullscreen = Some(());
+        }
+        if quick_options_scale_hack.is_none() {
+            quick_options_scale_hack = Some(auto_scale_hack(
+                app_frame.size,
+                quick_options_orientation,
+                quick_options_device_family,
+            ));
+        }
+    }
+
     if let Some(scale_hack) = quick_options_scale_hack {
         option_args.push(format!("--scale-hack={}", scale_hack.get()));
     }
@@ -802,14 +960,12 @@ const ICON_SIZE: CGSize = CGSize {
 
 enum TappedIcon {
     App(usize),
-    ChangePage(usize),
 }
 
 struct IconGridStuff {
     icon_buttons_and_labels: Vec<(id, id)>,
+    page_label: id,
     placeholder_icon: Option<id>,
-    prev_icon: Option<id>,
-    next_icon: Option<id>,
     pages: Vec<std::ops::Range<usize>>,
     icon_map: HashMap<id, TappedIcon>,
 }
@@ -820,7 +976,7 @@ fn make_icon_grid(
     main_view: id,
     app_frame: CGRect,
     total_app_count: usize,
-    have_wallpaper: bool,
+    _have_wallpaper: bool,
 ) -> IconGridStuff {
     let num_cols = 4;
     let num_cols_f = num_cols as CGFloat;
@@ -838,6 +994,33 @@ fn make_icon_grid(
     };
 
     let icon_tapped_sel = env.objc.lookup_selector("iconTapped:").unwrap();
+
+    // A transparent UIView behind the icons turns left/right drags on the picker
+    // background into page changes. Buttons remain above it, so normal app icon
+    // taps still work.
+    {
+        let swipe_class = env
+            .objc
+            .get_known_class("_touchHLE_AppPickerSwipeView", &mut env.mem);
+        let swipe_view = env.objc.alloc_object(
+            swipe_class,
+            Box::new(AppPickerSwipeHostObject {
+                delegate,
+                ..Default::default()
+            }),
+            &mut env.mem,
+        );
+        let swipe_view: id = msg![env; swipe_view initWithFrame:(CGRect {
+            origin: CGPoint { x: 0.0, y: 0.0 },
+            size: CGSize {
+                width: app_frame.size.width,
+                height: app_frame.size.height - 100.0,
+            },
+        })];
+        let bg_color: id = msg_class![env; UIColor clearColor];
+        () = msg![env; swipe_view setBackgroundColor:bg_color];
+        () = msg![env; main_view addSubview:swipe_view];
+    }
 
     let mut icon_buttons_and_labels = Vec::new();
 
@@ -876,47 +1059,41 @@ fn make_icon_grid(
         let label: id = msg![env; label initWithFrame:label_frame];
         () = msg![env; label setTextAlignment:UITextAlignmentCenter];
         let font_size: CGFloat = label_size.height - 2.0;
-        let font: id = if have_wallpaper {
-            msg_class![env; UIFont systemFontOfSize:font_size]
-        } else {
-            msg_class![env; UIFont boldSystemFontOfSize:font_size]
-        };
-        () = msg![env; label setFont:font];
-        let text_color: id = if have_wallpaper {
-            msg_class![env; UIColor whiteColor]
-        } else {
-            msg_class![env; UIColor lightGrayColor]
-        };
-        () = msg![env; label setTextColor:text_color];
-        let bg_color: id = msg_class![env; UIColor clearColor];
-        () = msg![env; label setBackgroundColor:bg_color];
+        style_megahle_label(env, label, true, font_size);
         () = msg![env; main_view addSubview:label];
 
         icon_buttons_and_labels.push((icon_button, label));
     }
 
+    let page_label_frame = CGRect {
+        origin: CGPoint {
+            x: 0.0,
+            y: app_frame.size.height - 123.0,
+        },
+        size: CGSize {
+            width: app_frame.size.width,
+            height: 18.0,
+        },
+    };
+    let page_label: id = msg_class![env; UILabel alloc];
+    let page_label: id = msg![env; page_label initWithFrame:page_label_frame];
+    () = msg![env; page_label setTextAlignment:UITextAlignmentCenter];
+    style_megahle_label(env, page_label, true, 12.0);
+    () = msg![env; main_view addSubview:page_label];
+
     // TODO: Use UIScrollView pagination and UIPageControl once available.
     let mut pages = Vec::new();
     let mut start = 0;
     while start < total_app_count {
-        let mut end = start + icon_buttons_and_labels.len();
-        if start > 0 {
-            end -= 1; // one icon space taken by "previous" button
-        }
-        if end < total_app_count {
-            end -= 1; // one icon space taken by "next" button
-        } else {
-            end = total_app_count;
-        }
+        let end = (start + icon_buttons_and_labels.len()).min(total_app_count);
         pages.push(start..end);
         start = end;
     }
 
     IconGridStuff {
         icon_buttons_and_labels,
+        page_label,
         placeholder_icon: None,
-        prev_icon: None,
-        next_icon: None,
         pages,
         icon_map: HashMap::new(),
     }
@@ -994,22 +1171,23 @@ fn update_icon_grid(
     icon_grid_stuff.icon_map.clear();
 
     let app_idx_range = icon_grid_stuff.pages[page_idx].clone();
-    let have_prev_icon = page_idx != 0;
-    let have_next_icon = app_idx_range.end != apps.len();
+
+    if icon_grid_stuff.pages.len() > 1 {
+        let text = ns_string::from_rust_string(
+            env,
+            format!(
+                "Page {}/{}  ·  swipe left/right",
+                page_idx + 1,
+                icon_grid_stuff.pages.len()
+            ),
+        );
+        () = msg![env; (icon_grid_stuff.page_label) setText:text];
+        release(env, text);
+    } else {
+        () = msg![env; (icon_grid_stuff.page_label) setText:(ns_string::get_static_str(env, ""))];
+    }
 
     let mut icon_iter = icon_grid_stuff.icon_buttons_and_labels.iter();
-
-    if have_prev_icon {
-        let &(icon_button, label) = icon_iter.next().unwrap();
-        let image = *icon_grid_stuff.prev_icon.get_or_insert_with(|| {
-            make_icon_from_glyph(env, '←', 50.0, -9.0, (0.25, 0.25, 0.25, 1.0))
-        });
-        () = msg![env; icon_button setImage:image forState:UIControlStateNormal];
-        () = msg![env; label setText:(ns_string::get_static_str(env, ""))];
-        icon_grid_stuff
-            .icon_map
-            .insert(icon_button, TappedIcon::ChangePage(page_idx - 1));
-    }
 
     for app_idx in app_idx_range.clone() {
         let app = &mut apps[app_idx];
@@ -1017,6 +1195,12 @@ fn update_icon_grid(
         let &(icon_button, label) = icon_iter.next().unwrap();
 
         if let Some(icon) = app.icon.take() {
+            let mut icon = icon;
+            icon.round_corners(
+                (10.0 / 57.0) * (icon.dimensions().0 as f32),
+                /* four_corners: */ true,
+                /* add_sheen: */ true,
+            );
             let image = cg_image::from_image(env, icon);
             let image: id = msg_class![env; UIImage imageWithCGImage:image];
             app.icon_ui_image = Some(image);
@@ -1039,23 +1223,115 @@ fn update_icon_grid(
             .insert(icon_button, TappedIcon::App(app_idx));
     }
 
-    if have_next_icon {
-        let &(icon_button, label) = icon_iter.next().unwrap();
-        let image = *icon_grid_stuff.next_icon.get_or_insert_with(|| {
-            make_icon_from_glyph(env, '→', 50.0, -9.0, (0.25, 0.25, 0.25, 1.0))
-        });
-        () = msg![env; icon_button setImage:image forState:UIControlStateNormal];
-        () = msg![env; label setText:(ns_string::get_static_str(env, ""))];
-        icon_grid_stuff
-            .icon_map
-            .insert(icon_button, TappedIcon::ChangePage(page_idx + 1));
-    }
-
     // There may be remaining spaces might need to be blanked.
     for &(icon_button, label) in icon_iter {
         () = msg![env; icon_button setImage:nil forState:UIControlStateNormal];
         () = msg![env; label setText:(ns_string::get_static_str(env, ""))];
     }
+}
+
+fn add_megahle_gloss_panel(
+    env: &mut Environment,
+    super_view: id,
+    frame: CGRect,
+    corner_radius: CGFloat,
+    alpha: CGFloat,
+) -> id {
+    let panel: id = msg_class![env; UIView alloc];
+    let panel: id = msg![env; panel initWithFrame:frame];
+    let bg_color: id = msg_class![env; UIColor blackColor];
+    () = msg![env; panel setBackgroundColor:bg_color];
+    () = msg![env; panel setAlpha:alpha];
+    let layer: id = msg![env; panel layer];
+    () = msg![env; layer setCornerRadius:corner_radius];
+    () = msg![env; super_view addSubview:panel];
+
+    // A soft white strip on the upper half gives the whole panel the old
+    // iPhone glossy/skeuomorphic look without needing new image assets.
+    let highlight: id = msg_class![env; UIView alloc];
+    let highlight: id = msg![env; highlight initWithFrame:(CGRect {
+        origin: CGPoint { x: 0.0, y: 0.0 },
+        size: CGSize {
+            width: frame.size.width,
+            height: frame.size.height * 0.45,
+        },
+    })];
+    let hl_color: id = msg_class![env; UIColor whiteColor];
+    () = msg![env; highlight setBackgroundColor:hl_color];
+    () = msg![env; highlight setAlpha:(0.14 as CGFloat)];
+    let layer: id = msg![env; highlight layer];
+    () = msg![env; layer setCornerRadius:corner_radius];
+    () = msg![env; panel addSubview:highlight];
+
+    panel
+}
+
+fn style_megahle_label(env: &mut Environment, label: id, bold: bool, font_size: CGFloat) {
+    let font: id = if bold {
+        msg_class![env; UIFont boldSystemFontOfSize:font_size]
+    } else {
+        msg_class![env; UIFont systemFontOfSize:font_size]
+    };
+    () = msg![env; label setFont:font];
+    let text_color: id = msg_class![env; UIColor whiteColor];
+    () = msg![env; label setTextColor:text_color];
+    let bg_color: id = msg_class![env; UIColor clearColor];
+    () = msg![env; label setBackgroundColor:bg_color];
+}
+
+fn style_skeuo_button(env: &mut Environment, button: id, selected: bool) {
+    let bg_color: id = if selected {
+        msg_class![env; UIColor magentaColor]
+    } else {
+        msg_class![env; UIColor grayColor]
+    };
+    () = msg![env; button setBackgroundColor:bg_color];
+    let text_color: id = msg_class![env; UIColor whiteColor];
+    () = msg![env; button setTitleColor:text_color forState:UIControlStateNormal];
+    let layer: id = msg![env; button layer];
+    () = msg![env; layer setCornerRadius:(10.0 as CGFloat)];
+
+    let label: id = msg![env; button titleLabel];
+    let font: id = msg_class![env; UIFont boldSystemFontOfSize:(14.0 as CGFloat)];
+    () = msg![env; label setFont:font];
+}
+
+fn make_quick_options_close_button(
+    env: &mut Environment,
+    delegate: id,
+    main_view: id,
+    main_frame: CGRect,
+) -> id {
+    let button_size: CGFloat = 38.0;
+    let button_margin: CGFloat = 8.0;
+    let button_frame = CGRect {
+        origin: CGPoint {
+            x: main_frame.size.width - button_size - button_margin,
+            y: button_margin,
+        },
+        size: CGSize {
+            width: button_size,
+            height: button_size,
+        },
+    };
+
+    let button: id = msg_class![env; UIButton buttonWithType:UIButtonTypeRoundedRect];
+    let text = ns_string::get_static_str(env, "×");
+    () = msg![env; button setTitle:text forState:UIControlStateNormal];
+    () = msg![env; button setFrame:button_frame];
+    () = msg![env; button layoutSubviews];
+
+    let label: id = msg![env; button titleLabel];
+    let font: id = msg_class![env; UIFont boldSystemFontOfSize:(28.0 as CGFloat)];
+    () = msg![env; label setFont:font];
+    style_skeuo_button(env, button, false);
+
+    let selector = env.objc.lookup_selector("quickOptionsHide").unwrap();
+    () = msg![env; button addTarget:delegate
+                             action:selector
+                   forControlEvents:UIControlEventTouchUpInside];
+    () = msg![env; main_view addSubview:button];
+    button
 }
 
 fn make_button_row(
@@ -1095,6 +1371,7 @@ fn make_button_row(
             let font: id = msg_class![env; UIFont systemFontOfSize:font_size];
             () = msg![env; label setFont:font];
         }
+        style_skeuo_button(env, button, false);
 
         let selector = env.objc.lookup_selector(selector).unwrap();
         () = msg![env; button addTarget:delegate
@@ -1136,12 +1413,25 @@ fn setup_copyright_info(
 
     let main_view: id = msg_class![env; UIView alloc];
     let main_view: id = msg![env; main_view initWithFrame:main_frame];
-    // TODO: Isn't white the default?
-    let bg_color: id = msg_class![env; UIColor whiteColor];
+    let bg_color: id = msg_class![env; UIColor blackColor];
     () = msg![env; main_view setBackgroundColor:bg_color];
     // This main_view is hidden until the copyright info button is tapped.
     () = msg![env; main_view setHidden:true];
     () = msg![env; super_view addSubview:main_view];
+
+    add_megahle_gloss_panel(
+        env,
+        main_view,
+        CGRect {
+            origin: CGPoint { x: 8.0, y: 8.0 },
+            size: CGSize {
+                width: main_frame.size.width - 16.0,
+                height: divider - 16.0,
+            },
+        },
+        18.0,
+        0.72,
+    );
 
     // UILabel that will display part of the copyright text
 
@@ -1160,13 +1450,13 @@ fn setup_copyright_info(
     let text_label: id = msg_class![env; UILabel alloc];
     let text_label: id = msg![env; text_label initWithFrame:text_frame];
     () = msg![env; text_label setNumberOfLines:0]; // unlimited
-    let text_color: id = msg_class![env; UIColor blackColor];
-    () = msg![env; text_label setTextColor:text_color];
-    let bg_color: id = msg_class![env; UIColor clearColor];
-    () = msg![env; text_label setBackgroundColor:bg_color];
     let font_size: CGFloat = 16.0;
     let font: id = msg_class![env; UIFont systemFontOfSize:font_size];
     () = msg![env; text_label setFont:font];
+    let text_color: id = msg_class![env; UIColor whiteColor];
+    () = msg![env; text_label setTextColor:text_color];
+    let bg_color: id = msg_class![env; UIColor clearColor];
+    () = msg![env; text_label setBackgroundColor:bg_color];
     () = msg![env; main_view addSubview:text_label];
 
     // Navigation
@@ -1306,6 +1596,7 @@ fn change_copyright_page(
 
 struct QuickOptionsStuff {
     main_view: id,
+    screen_fill_buttons: [id; 2],
     scale_hack_buttons: [id; 5],
     orientation_buttons: [id; 3],
     device_family_buttons: [id; 3],
@@ -1327,60 +1618,46 @@ fn setup_quick_options(
 
     let main_view: id = msg_class![env; UIView alloc];
     let main_view: id = msg![env; main_view initWithFrame:main_frame];
-    // TODO: Isn't white the default?
-    let bg_color: id = msg_class![env; UIColor whiteColor];
+    // Dark glossy panel background for the quick-options overlay.
+    let bg_color: id = msg_class![env; UIColor blackColor];
     () = msg![env; main_view setBackgroundColor:bg_color];
     // This main_view is hidden until the copyright info button is tapped.
     () = msg![env; main_view setHidden:true];
     () = msg![env; super_view addSubview:main_view];
 
     let divider = 50.0;
-
-    // Close button (×) in the upper right corner. It uses an explicit border
-    // and a slightly larger frame than the title so the glyph is clearly
-    // visible against the white menu background.
-    {
-        let button_size: CGFloat = 36.0;
-        let button_margin: CGFloat = 8.0;
-        let button_frame = CGRect {
-            origin: CGPoint {
-                x: main_frame.size.width - button_size - button_margin,
-                y: button_margin,
-            },
+    add_megahle_gloss_panel(
+        env,
+        main_view,
+        CGRect {
+            origin: CGPoint { x: 8.0, y: 8.0 },
             size: CGSize {
-                width: button_size,
-                height: button_size,
+                width: main_frame.size.width - 16.0,
+                height: main_frame.size.height - 16.0,
+            },
+        },
+        18.0,
+        0.80,
+    );
+
+    // The close button is intentionally added last, after all labels and
+    // rows, so nothing can sit on top of it and steal the touch.
+
+    {
+        let title_frame = CGRect {
+            origin: CGPoint { x: 0.0, y: 8.0 },
+            size: CGSize {
+                width: main_frame.size.width,
+                height: 34.0,
             },
         };
-
-        let button: id = msg_class![env; UIButton buttonWithType:UIButtonTypeRoundedRect];
-        let text = ns_string::get_static_str(env, "×");
-        () = msg![env; button setTitle:text forState:UIControlStateNormal];
-        () = msg![env; button setFrame:button_frame];
-        // FIXME: manually calling layoutSubviews shouldn't be needed?
-        () = msg![env; button layoutSubviews];
-
-        let label: id = msg![env; button titleLabel];
-        let font: id = msg_class![env; UIFont systemFontOfSize:(28.0 as CGFloat)];
-        () = msg![env; label setFont:font];
-
-        // `buttonWithType:UIButtonTypeRoundedRect` does not actually apply the
-        // rounded-rect appearance, so explicitly give the close button a
-        // visible background, title color and rounded border. Without this
-        // the white default title on a clear background would be invisible
-        // against the white menu.
-        let bg_color: id = msg_class![env; UIColor grayColor];
-        () = msg![env; button setBackgroundColor:bg_color];
-        let text_color: id = msg_class![env; UIColor whiteColor];
-        () = msg![env; button setTitleColor:text_color forState:UIControlStateNormal];
-        let layer: id = msg![env; button layer];
-        () = msg![env; layer setCornerRadius:(8.0 as CGFloat)];
-
-        let selector = env.objc.lookup_selector("quickOptionsHide").unwrap();
-        () = msg![env; button addTarget:delegate
-                                 action:selector
-                       forControlEvents:UIControlEventTouchUpInside];
-        () = msg![env; main_view addSubview:button];
+        let title: id = msg_class![env; UILabel alloc];
+        let title: id = msg![env; title initWithFrame:title_frame];
+        let text = ns_string::get_static_str(env, "Quick Options");
+        () = msg![env; title setText:text];
+        () = msg![env; title setTextAlignment:UITextAlignmentCenter];
+        style_megahle_label(env, title, true, 22.0);
+        () = msg![env; main_view addSubview:title];
     }
 
     enum RowKind {
@@ -1389,6 +1666,11 @@ fn setup_quick_options(
         Switch(&'static str, bool),
     }
     let rows = [
+        RowKind::Label("Screen fill"),
+        RowKind::Buttons(&[
+            ("Normal", "screenFillDefault"),
+            ("Auto", "screenFillAuto"),
+        ]),
         RowKind::Label("Scale hack"),
         RowKind::Buttons(&[
             ("Default", "scaleHackDefault"),
@@ -1449,6 +1731,12 @@ fn setup_quick_options(
                 let text = ns_string::get_static_str(env, text);
                 () = msg![env; label setText:text];
                 () = msg![env; label setTextAlignment:UITextAlignmentCenter];
+                let font: id = msg_class![env; UIFont boldSystemFontOfSize:(14.0 as CGFloat)];
+                () = msg![env; label setFont:font];
+                let text_color: id = msg_class![env; UIColor whiteColor];
+                () = msg![env; label setTextColor:text_color];
+                let bg_color: id = msg_class![env; UIColor clearColor];
+                () = msg![env; label setBackgroundColor:bg_color];
                 () = msg![env; main_view addSubview:label];
             }
             RowKind::Buttons(buttons) => {
@@ -1483,10 +1771,13 @@ fn setup_quick_options(
         }
     }
 
+    make_quick_options_close_button(env, delegate, main_view, main_frame);
+
     QuickOptionsStuff {
         main_view,
-        scale_hack_buttons: button_rows[0][..].try_into().unwrap(),
-        orientation_buttons: button_rows[1][..].try_into().unwrap(),
-        device_family_buttons: button_rows[2][..].try_into().unwrap(),
+        screen_fill_buttons: button_rows[0][..].try_into().unwrap(),
+        scale_hack_buttons: button_rows[1][..].try_into().unwrap(),
+        orientation_buttons: button_rows[2][..].try_into().unwrap(),
+        device_family_buttons: button_rows[3][..].try_into().unwrap(),
     }
 }

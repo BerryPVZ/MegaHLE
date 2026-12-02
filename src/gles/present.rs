@@ -46,7 +46,7 @@ impl FpsCounter {
 /// The provided context must be current.
 pub unsafe fn present_frame(
     gles: &mut dyn GLES,
-    viewport: (u32, u32, u32, u32),
+    mut viewport: (u32, u32, u32, u32),
     rotation_matrix: Matrix<2>,
     virtual_cursor_visible_at: Option<(f32, f32, bool)>,
 ) {
@@ -54,6 +54,28 @@ pub unsafe fn present_frame(
     // crate::frameworks::opengles::eagl::present_renderbuffer, which handles
     // backing up and restoring OpenGL ES state that this function might touch,
     // so these need to be updated in tandem.
+
+    // MEGAHLE_PRESENT_FRAME_TUNE
+    // Final host blit tuning. This affects the actual quad presenter.
+    if std::env::var("MEGAHLE_BTC_PRESENT_TUNE").ok().as_deref() == Some("1") {
+        let (mut x, mut y, mut w, mut h) = viewport;
+
+        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_X") {
+            if let Ok(n) = v.parse::<u32>() { x = n; }
+        }
+        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_Y") {
+            if let Ok(n) = v.parse::<u32>() { y = n; }
+        }
+        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_W") {
+            if let Ok(n) = v.parse::<u32>() { w = n; }
+        }
+        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_H") {
+            if let Ok(n) = v.parse::<u32>() { h = n; }
+        }
+
+        viewport = (x, y, w, h);
+        println!("MEGAHLE PRESENT FRAME TUNE viewport={:?}", viewport);
+    }
 
     use gles11::types::*;
 
@@ -72,7 +94,73 @@ pub unsafe fn present_frame(
     ];
     gles.EnableClientState(gles11::VERTEX_ARRAY);
     gles.VertexPointer(2, gles11::FLOAT, 0, vertices.as_ptr() as *const GLvoid);
-    let tex_coords: [f32; 12] = [0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0];
+    // MEGAHLE_BTC_PRESENT_UV_ROT
+    // Direct final-presenter texture-coordinate rotation. This is stronger than
+    // the EAGL rotation_matrix path because it changes the actual sampled UVs.
+    let btc_present_mode = if std::env::var("MEGAHLE_BTC_PRESENT_CROP_640_FROM_1024").is_ok() {
+        Some("__btc_crop_640_from_1024".to_string())
+    } else {
+        std::env::var("MEGAHLE_BTC_PRESENT_UV_ROT").ok()
+    };
+
+    let tex_coords: [f32; 12] = match btc_present_mode.as_deref() {
+        Some("__btc_crop_640_from_1024") => {
+            if std::env::var("MEGAHLE_BTC_PRESENT_CROP_LOGGED").is_err() {
+                println!("MEGAHLE BTC PRESENT CROP: 640x480 from 1024x768 shell");
+                std::env::set_var("MEGAHLE_BTC_PRESENT_CROP_LOGGED", "1");
+            }
+
+            // Crop original WindowFrame area:
+            // RectMake(1024-640, 768-480, 640, 480) => x=384, y=288.
+            let u1: f32 = 384.0 / 1024.0;
+            let v1: f32 = 288.0 / 768.0;
+            let u2: f32 = (384.0 + 640.0) / 1024.0;
+            let v2: f32 = (288.0 + 480.0) / 768.0;
+
+            [
+                u1, v1,  u1, v2,  u2, v1,
+                u2, v1,  u1, v2,  u2, v2,
+            ]
+        }
+        Some("cw") | Some("90") => {
+            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+                println!("MEGAHLE PRESENT UV ROT: cw");
+                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+            }
+            [0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0]
+        }
+        Some("ccw") | Some("-90") | Some("270") => {
+            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+                println!("MEGAHLE PRESENT UV ROT: ccw");
+                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+            }
+            [1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+        }
+        Some("180") => {
+            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+                println!("MEGAHLE PRESENT UV ROT: 180");
+                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+            }
+            [1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0]
+        }
+        Some("flipx") => {
+            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+                println!("MEGAHLE PRESENT UV ROT: flipx");
+                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+            }
+            [1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0]
+        }
+        Some("flipy") => {
+            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+                println!("MEGAHLE PRESENT UV ROT: flipy");
+                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+            }
+            [0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0]
+        }
+        _ => {
+            [0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0]
+        }
+    };
     gles.EnableClientState(gles11::TEXTURE_COORD_ARRAY);
     gles.TexCoordPointer(2, gles11::FLOAT, 0, tex_coords.as_ptr() as *const GLvoid);
     // Apply the device-rotation matrix to the TEXTURE matrix, but rotate

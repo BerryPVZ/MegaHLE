@@ -6,6 +6,7 @@
 //! `NSInvocation` and `NSMethodSignature`.
 
 use crate::abi::{extend_stack_for_args, write_next_arg, GuestArg};
+use crate::frameworks::core_graphics::{CGPoint, CGRect, CGSize};
 use crate::cpu::Cpu;
 use crate::frameworks::foundation::{NSInteger, NSUInteger};
 use crate::libc::string::strdup;
@@ -401,6 +402,222 @@ pub const CLASSES: ClassExports = objc_classes! {
         env.objc.borrow::<NSInvocationHostObject>(this)
             .argument_types[idx as usize].clone();
 
+    // BTC_FORCE_WINDOWFRAME_EARLY
+    // Do this before NSInvocation copies the arg, otherwise the tiny Kobold2D WindowFrame wins.
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+        && std::env::var("MEGAHLE_BTC_FORCE_STARTUP_FRAME").is_ok() {
+        let sel_name = env.objc
+            .borrow::<NSInvocationHostObject>(this)
+            .selector
+            .map(|sel| sel.as_str(&env.mem).to_string())
+            .unwrap_or_default();
+
+        if sel_name == "setWindowFrame:" && arg_type.starts_with("{CGRect=") {
+            let rect_ptr: MutPtr<CGRect> = arg_loc.cast();
+            let mut rect = env.mem.read(rect_ptr);
+            rect.origin.x = 0.0;
+            rect.origin.y = 0.0;
+            rect.size.width = std::env::var("MEGAHLE_BTC_FRAME_W").ok().and_then(|v| v.parse().ok()).unwrap_or(1024.0);
+            rect.size.height = std::env::var("MEGAHLE_BTC_FRAME_H").ok().and_then(|v| v.parse().ok()).unwrap_or(768.0);
+            env.mem.write(rect_ptr, rect);
+            log!("BTC FORCE WINDOWFRAME EARLY: setWindowFrame -> [env-gated] {:?}", rect);
+        }
+
+        if sel_name == "setAutoScale:"
+            && std::env::var("MEGAHLE_BTC_FORCE_AUTOSCALE").is_ok()
+            && (arg_type == "c" || arg_type == "C" || arg_type == "B")
+        {
+            let bool_ptr: MutPtr<u8> = arg_loc.cast();
+            env.mem.write(bool_ptr, 1u8);
+            log!("BTC FORCE AUTOSCALE EARLY: setAutoScale -> YES [explicit env]");
+        }
+    }
+
+    // BTC_NSINVOCATION_DEBUG
+    {
+        let host = env.objc.borrow::<NSInvocationHostObject>(this);
+        let selector_name = host.selector
+            .map(|sel| sel.as_str(&env.mem).to_string())
+            .unwrap_or_else(|| "<none>".to_string());
+        log!(
+            "BTC NSInvocation setArgument invocation={:?} idx={} type={:?} selector={} raw={:?} target={:?}",
+            this,
+            idx,
+            arg_type,
+            selector_name,
+            host.selector,
+            host.target
+        );
+
+        // MEGAHLE_BTC_FORCE_WINDOWFRAME_ARG
+        // BTC's config uses RectMake(1024-640, 768-480, 640, 480), which
+        // pushes the 640x480 game scene into an offset shell. Patch the real
+        // NSInvocation argument before it is copied into the invocation.
+        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+            && std::env::var("MEGAHLE_BTC_FORCE_WINDOWFRAME_ARG").is_ok()
+            && selector_name == "setWindowFrame:"
+            && idx == 2
+        {
+            let rect = crate::frameworks::core_graphics::CGRect {
+                origin: crate::frameworks::core_graphics::CGPoint { x: 0.0, y: 0.0 },
+                size: crate::frameworks::core_graphics::CGSize { width: 640.0, height: 480.0 },
+            };
+            env.mem.write(arg_loc.cast(), rect);
+            log!("BTC FORCE WINDOWFRAME ARG: setWindowFrame -> {:?}", rect);
+        }
+
+        // MEGAHLE_BTC_FORCE_LANDSCAPE_CONFIG_ARGS
+        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+            && std::env::var("MEGAHLE_BTC_FORCE_LANDSCAPE_CONFIG_ARGS").is_ok()
+            && idx == 2
+        {
+            if selector_name == "setDeviceOrientation:" {
+                let v: i32 = 3; // DeviceOrientation.LandscapeLeft
+                env.mem.write(arg_loc.cast(), v);
+                log!("BTC FORCE ORIENT ARG: setDeviceOrientation -> {}", v);
+            }
+            if selector_name == "setAutorotationType:" {
+                let v: i32 = 1; // Autorotation.CCDirector
+                env.mem.write(arg_loc.cast(), v);
+                log!("BTC FORCE ORIENT ARG: setAutorotationType -> {}", v);
+            }
+            if selector_name == "setShouldAutorotateToLandscapeOrientations:" {
+                let v: i8 = 1;
+                env.mem.write(arg_loc.cast(), v);
+                log!("BTC FORCE ORIENT ARG: landscape autorotate -> {}", v);
+            }
+            if selector_name == "setShouldAutorotateToPortraitOrientations:" {
+                let v: i8 = 0;
+                env.mem.write(arg_loc.cast(), v);
+                log!("BTC FORCE ORIENT ARG: portrait autorotate -> {}", v);
+            }
+        }
+
+        // BTC_REMEMBER_SUBMENU_ACTION_SENDERS
+        // Remember real CCMenuItem senders created by submenu loadMenu.
+        // Our manual touch hitboxes must pass these senders, not the submenu object itself.
+        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+            && idx == 2
+            && arg_type == "@"
+            && (
+                selector_name == "firearmsButtonTapped:"
+                || selector_name == "beatersButtonTapped:"
+                || selector_name == "explosivesButtonTapped:"
+                || selector_name == "liquidsButtonTapped:"
+                || selector_name == "coldweaponsButtonTapped:"
+                || selector_name == "vehicleButtonTapped:"
+                || selector_name == "dinamiteButtonTapped:"
+                || selector_name == "grenadeButtonTapped:"
+                || selector_name == "rocketButtonTapped:"
+                || selector_name == "maceButtonTapped:"
+                || selector_name == "carButtonTapped:"
+                || selector_name == "boxButtonTapped:"
+                || selector_name == "theatreButtonTapped:"
+                || selector_name == "streetButtonTapped:"
+                || selector_name == "spaceButtonTapped:"
+                || selector_name == "laboratoryButtonTapped:"
+                || selector_name == "arenaButtonTapped:"
+                || selector_name == "ringButtonTapped:"
+                || selector_name == "runningtrackButtonTapped:"
+                || selector_name == "c4ButtonTapped:"
+                || selector_name == "baseballButtonTapped:"
+                || selector_name == "oscarButtonTapped:"
+                || selector_name == "uziButtonTapped:"
+                || selector_name == "shotgunButtonTapped:"
+                || selector_name == "rifleButtonTapped:"
+                || selector_name == "coltButtonTapped:"
+                || selector_name == "magnumButtonTapped:"
+                || selector_name == "golfButtonTapped:"
+                || selector_name == "guitarButtonTapped:"
+                || selector_name == "injectionButtonTapped:"
+                || selector_name == "smogButtonTapped:"
+                || selector_name == "explosionButtonTapped:"
+                || selector_name == "fireButtonTapped:"
+                || selector_name == "freezeButtonTapped:"
+                || selector_name == "burningButtonTapped:"
+                || selector_name == "waterButtonTapped:"
+                || selector_name == "dorkyButtonTapped:"
+                || selector_name == "shurikenButtonTapped:"
+                || selector_name == "rocket2ButtonTapped:"
+                || selector_name == "knifeButtonTapped:"
+                || selector_name == "truckButtonTapped:"
+                || selector_name == "bardButtonTapped:"
+            )
+        {
+            let sender: id = env.mem.read(arg_loc.cast().cast_const());
+            let safe_selector_key = selector_name.replace(":", "_");
+            std::env::set_var(
+                format!("MEGAHLE_BTC_SUBMENU_ACTION_SENDER_{}", safe_selector_key),
+                format!("{:08x}", sender.to_bits()),
+            );
+            std::env::set_var(
+                format!("MEGAHLE_BTC_SUBMENU_ACTION_TARGET_{}", safe_selector_key),
+                format!("{:08x}", host.target.to_bits()),
+            );
+            log!(
+                "BTC SUBMENU ACTION SENDER: remembered {} target=0x{:08x} sender=0x{:08x}",
+                selector_name,
+                host.target.to_bits(),
+                sender.to_bits()
+            );
+        }
+
+        // BTC_REMEMBER_MENU_ACTION_TARGET_V2
+        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+            && (
+                selector_name == "menuButtonTapped:"
+                || selector_name == "materialsButtonTapped:"
+                || selector_name == "etcButtonTapped:"
+                || selector_name == "photoButtonTapped:"
+                || selector_name == "backgroundButtonTapped:"
+            )
+        {
+            std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", format!("{:08x}", host.target.to_bits()));
+
+            let action_key = match selector_name.as_str() {
+                "menuButtonTapped:" => Some("MENU"),
+                "materialsButtonTapped:" => Some("MATERIALS"),
+                "etcButtonTapped:" => Some("ETC"),
+                "photoButtonTapped:" => Some("PHOTO"),
+                "backgroundButtonTapped:" => Some("BACKGROUND"),
+                _ => None,
+            };
+
+            if let Some(action_key) = action_key {
+                std::env::set_var(
+                    format!("MEGAHLE_BTC_ACTION_TARGET_{}", action_key),
+                    format!("{:08x}", host.target.to_bits()),
+                );
+                std::env::set_var(
+                    format!("MEGAHLE_BTC_ACTION_SELECTOR_{}", action_key),
+                    selector_name.clone(),
+                );
+
+                if idx == 2 && arg_type == "@" {
+                    let sender: id = env.mem.read(arg_loc.cast().cast_const());
+                    std::env::set_var(
+                        format!("MEGAHLE_BTC_ACTION_SENDER_{}", action_key),
+                        format!("{:08x}", sender.to_bits()),
+                    );
+                    log!(
+                        "BTC ACTION SENDER: remembered {} target=0x{:08x} sender=0x{:08x}",
+                        selector_name,
+                        host.target.to_bits(),
+                        sender.to_bits()
+                    );
+                }
+            }
+            log!(
+                "BTC ACTION TARGET: remembered {} target=0x{:08x}",
+                selector_name,
+                host.target.to_bits()
+            );
+        }
+
+
+    }
+
+
     if arguments_retained {
         if let Some(prev_buf) = prev_arg {
             match arg_type.as_str() {
@@ -447,12 +664,8 @@ pub const CLASSES: ClassExports = objc_classes! {
         env.mem.free(prev_buf.cast());
     }
 
+    // BTC_NSINVOCATION_STRUCT_ARGS
     let new: MutVoidPtr = match arg_type.as_str() {
-        "f" => {
-            let arg_loc: MutPtr<f32> = arg_loc.cast();
-            let arg = env.mem.read(arg_loc);
-            env.mem.alloc_and_write(arg).cast()
-        }
         "@" => {
             let arg_loc: MutPtr<id> = arg_loc.cast();
             let arg = env.mem.read(arg_loc);
@@ -463,6 +676,122 @@ pub const CLASSES: ClassExports = objc_classes! {
                     .retained_objects
                     .push(arg);
             }
+            env.mem.alloc_and_write(arg).cast()
+        }
+        "c" | "C" | "B" => {
+            let arg_loc: MutPtr<u8> = arg_loc.cast();
+            let mut arg = env.mem.read(arg_loc);
+
+            if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+                let sel_name = env.objc
+                    .borrow::<NSInvocationHostObject>(this)
+                    .selector
+                    .map(|sel| sel.as_str(&env.mem).to_string())
+                    .unwrap_or_default();
+
+                if sel_name == "setAutoScale:" && std::env::var("MEGAHLE_BTC_FORCE_AUTOSCALE").is_ok() {
+                    arg = 1;
+                    log!("BTC FORCE AUTOSCALE: setAutoScale -> YES [explicit env]");
+                }
+            }
+
+            env.mem.alloc_and_write(arg).cast()
+        }
+        "s" | "S" => {
+            let arg_loc: MutPtr<u16> = arg_loc.cast();
+            let arg = env.mem.read(arg_loc);
+            env.mem.alloc_and_write(arg).cast()
+        }
+        "i" | "I" | "l" | "L" => {
+            let arg_loc: MutPtr<u32> = arg_loc.cast();
+            let mut arg = env.mem.read(arg_loc);
+
+            // BTC_ORIENTATION_CONFIG_OVERRIDE
+            // Break the Cookie Sports reaches the menu but Cocos/Kobold draws it
+            // rotated. Let us test orientation/autrotation config values without
+            // rebuilding every time.
+            if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+                && std::env::var("MEGAHLE_BTC_OLD_ORIENT_HACK").is_ok()
+                && std::env::var("MEGAHLE_BTC_FORCE_WINDOWFRAME").is_ok()
+            {
+                let sel_name = env.objc
+                    .borrow::<NSInvocationHostObject>(this)
+                    .selector
+                    .map(|sel| sel.as_str(&env.mem).to_string())
+                    .unwrap_or_default();
+
+                if sel_name == "setDeviceOrientation:" {
+                    let old_arg = arg;
+                    arg = 1;
+                    log!("BTC ORIENT CONFIG: {} {} -> {}", sel_name, old_arg, arg);
+                }
+
+                if sel_name == "setAutorotationType:" {
+                    let old_arg = arg;
+                    arg = 0;
+                    log!("BTC ORIENT CONFIG: {} {} -> {}", sel_name, old_arg, arg);
+                }
+            }
+
+            env.mem.alloc_and_write(arg).cast()
+        }
+        "f" => {
+            let arg_loc: MutPtr<f32> = arg_loc.cast();
+            let arg = env.mem.read(arg_loc);
+            env.mem.alloc_and_write(arg).cast()
+        }
+        t if t.starts_with("{CGPoint=") => {
+            let arg_loc: MutPtr<CGPoint> = arg_loc.cast();
+            let arg = env.mem.read(arg_loc);
+            env.mem.alloc_and_write(arg).cast()
+        }
+        t if t.starts_with("{CGSize=") => {
+            let arg_loc: MutPtr<CGSize> = arg_loc.cast();
+            let arg = env.mem.read(arg_loc);
+            env.mem.alloc_and_write(arg).cast()
+        }
+        t if t.starts_with("{CGRect=") => {
+            let arg_loc: MutPtr<CGRect> = arg_loc.cast();
+            let mut arg = env.mem.read(arg_loc);
+
+            // BTC_FORCE_WINDOWFRAME_1024x768
+            if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") 
+            && std::env::var("MEGAHLE_BTC_FORCE_WINDOWFRAME").is_ok()
+        {
+                let sel_name = env.objc
+                    .borrow::<NSInvocationHostObject>(this)
+                    .selector
+                    .map(|sel| sel.as_str(&env.mem).to_string())
+                    .unwrap_or_default();
+
+                if sel_name == "setWindowFrame:" {
+                    // BTC_PLACEMENT_TUNE
+                    // Tune the BTC Cocos/Kobold view frame after fixing rotation.
+                    let ox = std::env::var("MEGAHLE_BTC_FRAME_X")
+                        .ok()
+                        .and_then(|v| v.parse::<f32>().ok())
+                        .unwrap_or(0.0);
+                    let oy = std::env::var("MEGAHLE_BTC_FRAME_Y")
+                        .ok()
+                        .and_then(|v| v.parse::<f32>().ok())
+                        .unwrap_or(0.0);
+                    let w = std::env::var("MEGAHLE_BTC_FRAME_W")
+                        .ok()
+                        .and_then(|v| v.parse::<f32>().ok())
+                        .unwrap_or(640.0);
+                    let h = std::env::var("MEGAHLE_BTC_FRAME_H")
+                        .ok()
+                        .and_then(|v| v.parse::<f32>().ok())
+                        .unwrap_or(480.0);
+                
+                    arg.origin.x = ox;
+                    arg.origin.y = oy;
+                    arg.size.width = w;
+                    arg.size.height = h;
+                    log!("BTC FORCE WINDOWFRAME: setWindowFrame -> {:?}", arg);
+                }
+            }
+
             env.mem.alloc_and_write(arg).cast()
         }
         "*" => {
@@ -479,7 +808,7 @@ pub const CLASSES: ClassExports = objc_classes! {
                 env.mem.alloc_and_write(arg).cast()
             }
         }
-        _ if arg_type.starts_with('^') => {
+        t if t.starts_with('^') => {
             let arg_loc: MutPtr<MutVoidPtr> = arg_loc.cast();
             let arg = env.mem.read(arg_loc);
             env.mem.alloc_and_write(arg).cast()
@@ -513,7 +842,34 @@ pub const CLASSES: ClassExports = objc_classes! {
     let all_count = arguments.len();
 
     if set_count + 2 != all_count && all_count >= 2 {
-        log!("Warning: NSInvocation invoked without all arguments set");
+        // BTC_NSINVOCATION_DEBUG
+        let missing: Vec<usize> = arguments
+            .iter()
+            .enumerate()
+            .filter_map(|(i, arg)| {
+                if i >= 2 && arg.is_none() {
+                    Some(i)
+                } else {
+                    None
+                }
+            })
+            .collect();
+
+        let host = env.objc.borrow::<NSInvocationHostObject>(this);
+        let selector_name = host.selector
+            .map(|sel| sel.as_str(&env.mem).to_string())
+            .unwrap_or_else(|| "<none>".to_string());
+        log!(
+            "Warning: NSInvocation invoked without all arguments set invocation={:?} selector={} raw={:?} target={:?} set_count={} all_count={} missing={:?} types={:?}",
+            this,
+            selector_name,
+            host.selector,
+            host.target,
+            set_count,
+            all_count,
+            missing,
+            &host.argument_types
+        );
     }
 
     let sig = env.objc.borrow::<NSInvocationHostObject>(this).sig;
@@ -539,10 +895,14 @@ pub const CLASSES: ClassExports = objc_classes! {
                 "@" => <id as GuestArg>::REG_COUNT,
                 ":" => <SEL as GuestArg>::REG_COUNT,
                 "f" => <f32 as GuestArg>::REG_COUNT,
-                "c" => <u8 as GuestArg>::REG_COUNT,
+                "c" | "C" | "B" => <u8 as GuestArg>::REG_COUNT,
+                "s" | "S" => <u16 as GuestArg>::REG_COUNT,
+                "i" | "I" | "l" | "L" => <u32 as GuestArg>::REG_COUNT,
                 "*" => <MutPtr<u8> as GuestArg>::REG_COUNT,
+                _ if arg_type.starts_with("{CGPoint=") => <CGPoint as GuestArg>::REG_COUNT,
+                _ if arg_type.starts_with("{CGSize=") => <CGSize as GuestArg>::REG_COUNT,
+                _ if arg_type.starts_with("{CGRect=") => <CGRect as GuestArg>::REG_COUNT,
                 _ if arg_type.starts_with('^') => <MutVoidPtr as GuestArg>::REG_COUNT,
-                // Double/Long Long occupy 2 registers (8 bytes) on 32-bit ARM
                 "q" | "Q" | "d" => 2,
                 _ => <u32 as GuestArg>::REG_COUNT
             }
@@ -585,11 +945,41 @@ pub const CLASSES: ClassExports = objc_classes! {
                     let regs = env.cpu.regs_mut();
                     write_next_arg::<f32>(&mut reg_offset, regs, &mut env.mem, arg_val);
                 },
-                "c" => {
+                "c" | "C" | "B" => {
                     let arg: ConstPtr<u8> = arg_slot.cast().cast_const();
                     let arg_val = env.mem.read(arg);
                     let regs = env.cpu.regs_mut();
                     write_next_arg::<u8>(&mut reg_offset, regs, &mut env.mem, arg_val);
+                }
+                "s" | "S" => {
+                    let arg: ConstPtr<u16> = arg_slot.cast().cast_const();
+                    let arg_val = env.mem.read(arg);
+                    let regs = env.cpu.regs_mut();
+                    write_next_arg::<u16>(&mut reg_offset, regs, &mut env.mem, arg_val);
+                }
+                "i" | "I" | "l" | "L" => {
+                    let arg: ConstPtr<u32> = arg_slot.cast().cast_const();
+                    let arg_val = env.mem.read(arg);
+                    let regs = env.cpu.regs_mut();
+                    write_next_arg::<u32>(&mut reg_offset, regs, &mut env.mem, arg_val);
+                }
+                t if t.starts_with("{CGPoint=") => {
+                    let arg: ConstPtr<CGPoint> = arg_slot.cast().cast_const();
+                    let arg_val = env.mem.read(arg);
+                    let regs = env.cpu.regs_mut();
+                    write_next_arg::<CGPoint>(&mut reg_offset, regs, &mut env.mem, arg_val);
+                }
+                t if t.starts_with("{CGSize=") => {
+                    let arg: ConstPtr<CGSize> = arg_slot.cast().cast_const();
+                    let arg_val = env.mem.read(arg);
+                    let regs = env.cpu.regs_mut();
+                    write_next_arg::<CGSize>(&mut reg_offset, regs, &mut env.mem, arg_val);
+                }
+                t if t.starts_with("{CGRect=") => {
+                    let arg: ConstPtr<CGRect> = arg_slot.cast().cast_const();
+                    let arg_val = env.mem.read(arg);
+                    let regs = env.cpu.regs_mut();
+                    write_next_arg::<CGRect>(&mut reg_offset, regs, &mut env.mem, arg_val);
                 }
                 "*" => {
                     let arg: ConstPtr<MutPtr<u8>> = arg_slot.cast().cast_const();

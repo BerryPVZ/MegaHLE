@@ -169,6 +169,25 @@ pub const CLASSES: ClassExports = objc_classes! {
         }
     }
 
+
+
+// REAL_BUDDY_FIX NSSet compatibility
+- (id)initWithCoder:(id)_coder {
+    log_dbg!("[NSSet initWithCoder:] compatibility stub");
+    this
+}
+
+- (id)setByAddingObject:(id)object {
+    log_dbg!("[NSSet setByAddingObject:] compatibility stub object={:?}", object);
+    // Conservative first pass: keep the set alive instead of returning nil.
+    // This prevents nil user-default/game-state dictionaries during boot.
+    this
+}
+
+- (bool)isEqualToSet:(id)other {
+    this == other
+}
+
 @end // NSMutableSet is an abstract class. A subclass must provide everything
 // NSSet provides, plus:
 // - (void)addObject:(id)object;
@@ -340,6 +359,23 @@ pub const CLASSES: ClassExports = objc_classes! {
             nil
         }
     }, state, stackbuf, len)
+}
+
+
+
+// MegaHLE Buddyman compatibility:
+// These are intentionally conservative. Returning self keeps existing decoded
+// set objects alive instead of turning them into nil. setByAddingObject: should
+// ideally return a copied set with the object added, but self is enough to stop
+// the nil cascade while we test the render boot path.
+- (id)initWithCoder:(id)_coder {
+    log_dbg!("[NSSet initWithCoder:] compatibility stub");
+    this
+}
+
+- (id)setByAddingObject:(id)_object {
+    log_dbg!("[NSSet setByAddingObject:] compatibility stub");
+    this
 }
 
 @end

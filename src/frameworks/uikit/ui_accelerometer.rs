@@ -105,12 +105,42 @@ pub const CLASSES: ClassExports = objc_classes! {
 }
 
 - (UIAccelerationValue)x {
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        // MEGAHLE_BTC_UIACCEL_GETTER_OVERRIDE
+        let v: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_X")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(-1.0);
+        log!("BTC UIAcceleration.x -> {}", v);
+        return v;
+    }
+
     env.objc.borrow::<UIAccelerationHostObject>(this).x
 }
 - (UIAccelerationValue)y {
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        // MEGAHLE_BTC_UIACCEL_GETTER_OVERRIDE
+        let v: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_Y")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(0.0);
+        log!("BTC UIAcceleration.y -> {}", v);
+        return v;
+    }
+
     env.objc.borrow::<UIAccelerationHostObject>(this).y
 }
 - (UIAccelerationValue)z {
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        // MEGAHLE_BTC_UIACCEL_GETTER_OVERRIDE
+        let v: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_Z")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(0.0);
+        log!("BTC UIAcceleration.z -> {}", v);
+        return v;
+    }
+
     env.objc.borrow::<UIAccelerationHostObject>(this).z
 }
 - (NSTimeInterval)timestamp {
@@ -175,12 +205,37 @@ pub(super) fn handle_accelerometer(env: &mut Environment) -> Option<Instant> {
         msg![env; process_info systemUptime]
     };
     let acceleration: id = msg_class![env; UIAcceleration alloc];
-    *env.objc.borrow_mut(acceleration) = UIAccelerationHostObject {
+    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+        // MEGAHLE_BTC_UIACCEL_PAYLOAD_OVERRIDE_V2
+        let btc_x: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_X")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(-1.0);
+        let btc_y: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_Y")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(0.0);
+        let btc_z: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_Z")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(0.0);
+
+        log!("BTC UIAccelerometer payload -> x={} y={} z={}", btc_x, btc_y, btc_z);
+
+        *env.objc.borrow_mut(acceleration) = UIAccelerationHostObject {
+            x: btc_x,
+            y: btc_y,
+            z: btc_z,
+            timestamp,
+        };
+    } else {
+        *env.objc.borrow_mut(acceleration) = UIAccelerationHostObject {
         x: x.into(),
         y: y.into(),
         z: z.into(),
         timestamp,
     };
+    }
     autorelease(env, acceleration);
 
     let accelerometer: id = msg_class![env; UIAccelerometer sharedAccelerometer];

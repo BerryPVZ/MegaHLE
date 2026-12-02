@@ -188,6 +188,15 @@ pub const CLASSES: ClassExports = objc_classes! {
         release(env, this);
         return nil;
     };
+    // BTC_CONFIG_DEBUG_NSDATA_REAL
+    if path_str.ends_with("config.lua") {
+        let preview_len = bytes.len().min(128);
+        log!("BTC CONFIG DEBUG NSData path={:?} len={} first_bytes={:02x?}",
+             path_str, bytes.len(), &bytes[..preview_len]);
+        log!("BTC CONFIG DEBUG NSData text_preview={:?}",
+             String::from_utf8_lossy(&bytes[..preview_len]));
+    }
+
     let size: NSUInteger = bytes.len().try_into().unwrap();
     if size == 0 {
         return this;
@@ -450,6 +459,14 @@ pub const CLASSES: ClassExports = objc_classes! {
     hex.push('>');
     let cstr = env.mem.alloc_and_write_cstr(hex.as_bytes());
     msg_class![env; NSString stringWithUTF8String:cstr]
+}
+
+
+
+// REAL_BUDDY_FIX NSData initWithBase64Encoding
+- (id)initWithBase64Encoding:(id)string {
+    log!("REAL_BUDDY_FIX NSData initWithBase64Encoding: stub string={:?}", string);
+    this
 }
 
 @end

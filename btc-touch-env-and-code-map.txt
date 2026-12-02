@@ -1,0 +1,374 @@
+src/frameworks/uikit/ui_application.rs:331:- (())sendEvent:(id)event { // UIEvent*
+src/frameworks/uikit/ui_application.rs:332:    log_dbg!("UIApplication sendEvent: forwarding to key window");
+src/frameworks/uikit/ui_application.rs:335:        msg![env; window sendEvent:event]
+src/objc/messages.rs:27:// The broad KKInput latch made every button hit refresh, so only body nodes may use it.
+src/objc/messages.rs:668:        // UI: make CCMenu/CCMenuItem things bigger and push them downward a bit.
+src/objc/messages.rs:670:            && (btc_recv_class.contains("CCMenu")
+src/objc/messages.rs:1119:    // MEGAHLE_BTC_ANY_TOUCHEND_ACTION_KEY
+src/objc/messages.rs:1124:        && btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:1126:        if let Ok(key) = std::env::var("MEGAHLE_BTC_ANY_TOUCHEND_ACTION_KEY") {
+src/objc/messages.rs:1154:    // MEGAHLE_BTC_ANY_TOUCHEND_ACTION_TEST
+src/objc/messages.rs:1155:    // Debug path: prove touchesEnded can call a remembered BTC menu action.
+src/objc/messages.rs:1158:        && btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:1160:        if let Ok(action) = std::env::var("MEGAHLE_BTC_ANY_TOUCHEND_ACTION") {
+src/objc/messages.rs:1191:            let x = std::env::var("MEGAHLE_BTC_LAST_TOUCH_X").ok()?.parse::<f32>().ok()?;
+src/objc/messages.rs:1192:            let y = std::env::var("MEGAHLE_BTC_LAST_TOUCH_Y").ok()?.parse::<f32>().ok()?;
+src/objc/messages.rs:1204:        // Direct region buttons. This bypasses broken KKInput node hit-testing only for known UI areas.
+src/objc/messages.rs:1207:            && btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:1242:        // MEGAHLE_BTC_FORCE_TOUCHES_TO_EAGLVIEW
+src/objc/messages.rs:1243:        // Real input fix: for BTC, touchesMoved/touchesEnded are sometimes routed
+src/objc/messages.rs:1246:        // and KKInputTouch see a complete began/moved/ended stream.
+src/objc/messages.rs:1253:            if std::env::var("MEGAHLE_BTC_FORCE_TOUCHES_TO_EAGLVIEW").is_ok()
+src/objc/messages.rs:1256:                    btc_sel_name == "touchesBegan:withEvent:" ||
+src/objc/messages.rs:1257:                    btc_sel_name == "touchesMoved:withEvent:" ||
+src/objc/messages.rs:1258:                    btc_sel_name == "touchesEnded:withEvent:" ||
+src/objc/messages.rs:1259:                    btc_sel_name == "touchesCancelled:withEvent:"
+src/objc/messages.rs:1271:                                "BTC TOUCH REDISPATCH: {} UIWindow {:?} -> EAGLView {:?}",
+src/objc/messages.rs:1284:                log!("BTC TOUCH REDISPATCH: missing remembered EAGLView for {}", btc_sel_name);
+src/objc/messages.rs:1321:            && btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:1424:            && btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:1521:    // MEGAHLE_BTC_FORCE_CCMENU_ITEMFORTOUCH_MENU
+src/objc/messages.rs:1523:    // CCMenu itemForTouch still returns nil. Return the real remembered
+src/objc/messages.rs:1524:    // CCMenuItemSprite sender so Cocos runs selected/activate normally.
+src/objc/messages.rs:1526:        && std::env::var("MEGAHLE_BTC_FORCE_CCMENU_ITEMFORTOUCH_MENU").is_ok()
+src/objc/messages.rs:1527:        && btc_recv_class == "CCMenu"
+src/objc/messages.rs:1528:        && btc_sel_name == "itemForTouch:"
+src/objc/messages.rs:1533:                log!("BTC FORCE CCMenu itemForTouch -> menu sender 0x{:08x}", sender_u32);
+src/objc/messages.rs:1701:        if btc_recv_class == "CCMenuItemSprite" {
+src/objc/messages.rs:1707:            log!("BTC VISUAL SCALE: CCMenuItemSprite setScale={}", s);
+src/objc/messages.rs:1762:    // MEGAHLE_BTC_KKTOUCH_LATCH
+src/objc/messages.rs:1763:    // BTC: KKInputTouch exists, but anyTouchBeganThisFrame/isAnyTouchOnNode stay false.
+src/objc/messages.rs:1764:    // Latch real UIKit/EAGLView touch events and feed the KKInput polling API.
+src/objc/messages.rs:1766:        && std::env::var("MEGAHLE_BTC_KKTOUCH_LATCH").is_ok()
+src/objc/messages.rs:1775:        if btc_recv_class == "EAGLView" && btc_sel_name == "touchesBegan:withEvent:" {
+src/objc/messages.rs:1779:            log!("BTC KKTOUCH LATCH: EAGLView touchesBegan -> down=true began_ticks=10");
+src/objc/messages.rs:1782:        if btc_recv_class == "EAGLView" && btc_sel_name == "touchesMoved:withEvent:" {
+src/objc/messages.rs:1784:            log!("BTC KKTOUCH LATCH: EAGLView touchesMoved -> down=true");
+src/objc/messages.rs:1788:            && (btc_sel_name == "touchesEnded:withEvent:" || btc_sel_name == "touchesCancelled:withEvent:")
+src/objc/messages.rs:1792:            log!("BTC KKTOUCH LATCH: EAGLView {} -> down=false ended_ticks=10", btc_sel_name);
+src/objc/messages.rs:1796:            env.cpu.regs()[0] == 0 || btc_recv_class == "KKInputTouch";
+src/objc/messages.rs:1804:            log!("BTC KKTOUCH LATCH: anyTouchBeganThisFrame -> {}", hit);
+src/objc/messages.rs:1815:            log!("BTC KKTOUCH LATCH: anyTouchEndedThisFrame -> {}", hit);
+src/objc/messages.rs:1849:                std::env::var("MEGAHLE_BTC_KKTOUCH_PHASE3_DRAG_NODE").is_ok()
+src/objc/messages.rs:1863:                "BTC KKTOUCH LATCH: isAnyTouchOnNode node=0x{:08x} phase={} physic={} down={} began={} ended={} -> {}",
+src/objc/messages.rs:1874:    // BTC Sports: remember the real KKInputTouch object, then forward only actual nil receiver calls.
+src/objc/messages.rs:1875:    // Do not intercept real KKInputTouch calls.
+src/objc/messages.rs:1884:        if recv_bits != 0 && btc_recv_class == "KKInputTouch" {
+src/objc/messages.rs:1887:                log!("BTC SAFE KKINPUT: remember KKInputTouch=0x{:08x}", recv_bits);
+src/objc/messages.rs:1898:                if !final_ret && std::env::var("MEGAHLE_BTC_TOUCH_PULSE").is_ok() {
+src/objc/messages.rs:1899:                    let frames = std::env::var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES")
+src/objc/messages.rs:1905:                        std::env::set_var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES", format!("{}", frames - 1));
+src/objc/messages.rs:1927:                if !final_ret && std::env::var("MEGAHLE_BTC_TOUCH_PULSE").is_ok() {
+src/objc/messages.rs:1928:                    let frames = std::env::var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES")
+src/objc/messages.rs:1948:    // MEGAHLE_BTC_TOUCH_ACTIVE_FALLBACK
+src/objc/messages.rs:1950:        && std::env::var("MEGAHLE_BTC_TOUCH_ACTIVE_FALLBACK").is_ok()
+src/objc/messages.rs:1952:        if btc_sel_name == "touchesBegan:withEvent:" {
+src/objc/messages.rs:1953:            std::env::set_var("MEGAHLE_BTC_TOUCH_ACTIVE", "1");
+src/objc/messages.rs:1954:            std::env::set_var("MEGAHLE_BTC_TOUCH_BEGAN", "1");
+src/objc/messages.rs:1955:            log!("BTC TOUCH ACTIVE FALLBACK: touchesBegan -> active");
+src/objc/messages.rs:1958:        if btc_sel_name == "touchesMoved:withEvent:" {
+src/objc/messages.rs:1959:            std::env::set_var("MEGAHLE_BTC_TOUCH_ACTIVE", "1");
+src/objc/messages.rs:1960:            log!("BTC TOUCH ACTIVE FALLBACK: touchesMoved -> active");
+src/objc/messages.rs:1963:        if btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:1964:            || btc_sel_name == "touchesCancelled:withEvent:"
+src/objc/messages.rs:1966:            std::env::set_var("MEGAHLE_BTC_TOUCH_ACTIVE", "0");
+src/objc/messages.rs:1971:            if std::env::var("MEGAHLE_BTC_TOUCH_BEGAN").ok().as_deref() == Some("1") {
+src/objc/messages.rs:1972:                std::env::set_var("MEGAHLE_BTC_TOUCH_BEGAN", "0");
+src/objc/messages.rs:1981:            let active = std::env::var("MEGAHLE_BTC_TOUCH_ACTIVE").ok().as_deref() == Some("1");
+src/objc/messages.rs:2033:    // MEGAHLE_BTC_FORWARD_DISPATCHER_TO_SHAREDINPUT_TOUCH
+src/objc/messages.rs:2034:    // Natural BTC wiring: CCTouchDispatcher events should feed [KKInput sharedInput].touch.
+src/objc/messages.rs:2037:        && std::env::var("MEGAHLE_BTC_FORWARD_DISPATCHER_TO_SHAREDINPUT_TOUCH").is_ok()
+src/objc/messages.rs:2040:            btc_sel_name == "touchesBegan:withEvent:"
+src/objc/messages.rs:2041:            || btc_sel_name == "touchesMoved:withEvent:"
+src/objc/messages.rs:2042:            || btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:2043:            || btc_sel_name == "touchesCancelled:withEvent:"
+src/objc/messages.rs:2056:        let kk_cls = env.objc.get_known_class("KKInput", &mut env.mem);
+src/objc/messages.rs:2068:            "touchesBegan:withEvent:" => "ccTouchesBegan:withEvent:",
+src/objc/messages.rs:2069:            "touchesMoved:withEvent:" => "ccTouchesMoved:withEvent:",
+src/objc/messages.rs:2070:            "touchesEnded:withEvent:" => "ccTouchesEnded:withEvent:",
+src/objc/messages.rs:2071:            "touchesCancelled:withEvent:" => "ccTouchesCancelled:withEvent:",
+src/objc/messages.rs:2099:    // MEGAHLE_BTC_FORWARD_KKINPUT_ALL_TOUCH_PHASES
+src/objc/messages.rs:2101:        && std::env::var("MEGAHLE_BTC_FORWARD_KKINPUT_ALL_TOUCH_PHASES").is_ok()
+src/objc/messages.rs:2104:            btc_sel_name == "touchesBegan:withEvent:"
+src/objc/messages.rs:2105:            || btc_sel_name == "touchesMoved:withEvent:"
+src/objc/messages.rs:2106:            || btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:2107:            || btc_sel_name == "touchesCancelled:withEvent:"
+src/objc/messages.rs:2110:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2124:                    "touchesBegan:withEvent:" => "ccTouchesBegan:withEvent:",
+src/objc/messages.rs:2125:                    "touchesMoved:withEvent:" => "ccTouchesMoved:withEvent:",
+src/objc/messages.rs:2126:                    "touchesEnded:withEvent:" => "ccTouchesEnded:withEvent:",
+src/objc/messages.rs:2127:                    "touchesCancelled:withEvent:" => "ccTouchesCancelled:withEvent:",
+src/objc/messages.rs:2153:        && btc_sel_name == "touchesMoved:withEvent:"
+src/objc/messages.rs:2155:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2169:                log!("BTC KKINPUT FORWARD MOVED: CCTouchDispatcher -> KKInputTouch {:?} touches={:?} event={:?}", kk, touches, event);
+src/objc/messages.rs:2184:    // Natural BTC input fix: the game sometimes sends KKInput selectors to nil.
+src/objc/messages.rs:2185:    // Do not fake hit tests. Resolve [KKInput sharedInput] and forward the same selector.
+src/objc/messages.rs:2202:        let kk_cls = env.objc.get_known_class("KKInput", &mut env.mem);
+src/objc/messages.rs:2237:            log!("BTC SHAREDINPUT FORWARD: [KKInput sharedInput] returned nil for {}", btc_sel_name);
+src/objc/messages.rs:2241:    // Remember the actual KKInputTouch object. The game later sends
+src/objc/messages.rs:2244:        && btc_recv_class == "KKInputTouch"
+src/objc/messages.rs:2247:        std::env::set_var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ", format!("{:08x}", receiver.to_bits()));
+src/objc/messages.rs:2248:        log!("BTC KKINPUT: remembered KKInputTouch object {:?}", receiver);
+src/objc/messages.rs:2256:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2281:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2928:    // MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START disabled; active version is inside BTC INPUT TRACE.
+src/objc/messages.rs:2936:            sel_name == "touchesBegan:withEvent:"
+src/objc/messages.rs:2937:            || sel_name == "touchesMoved:withEvent:"
+src/objc/messages.rs:2938:            || sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:2939:            || sel_name == "touchesCancelled:withEvent:"
+src/objc/messages.rs:2948:            || sel_name == "itemForTouch:"
+src/objc/messages.rs:3081:            || sel_name == "itemForTouch:"
+src/objc/messages.rs:3093:        // MEGAHLE_BTC_TOUCH_PULSE
+src/objc/messages.rs:3094:        // BTC Sports direct GameLayer path: the app polls KKInputTouch through nil.
+src/objc/messages.rs:3095:        // Record real EAGLView touch ends so the next few nil KKInputTouch polls can see a press.
+src/objc/messages.rs:3097:            && std::env::var("MEGAHLE_BTC_TOUCH_PULSE").is_ok()
+src/objc/messages.rs:3107:                && (pulse_sel == "touchesBegan:withEvent:"
+src/objc/messages.rs:3108:                    || pulse_sel == "touchesEnded:withEvent:"
+src/objc/messages.rs:3112:                std::env::set_var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES", "12");
+src/objc/messages.rs:3219:            // MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START_ACTIVE
+src/objc/messages.rs:3223:                && std::env::var("MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START").is_ok()
+src/objc/messages.rs:3231:                    && (btc_active_sel == "touchesEnded:withEvent:"
+src/objc/messages.rs:3976:                                "MegaHLE MinionJump: queued mapped button=0x{:08x} target={:?} selector={} sender={:?} stage={} sender_source={} until after touchesEnded dispatch",
+src/objc/messages.rs:3986:                            // while UIKit/Cocos2D is still unwinding touchesEnded:. Store normal
+src/frameworks/uikit/ui_touch.rs:70:- (CGPoint)locationInView:(id)that_view {
+src/frameworks/uikit/ui_touch.rs:171:                "BTC LOCATION FIX locationInView mode={} before=({}, {}) after=({}, {}) view={:?}",
+src/frameworks/uikit/ui_touch.rs:187:- (CGPoint)previousLocationInView:(id)that_view {
+src/frameworks/uikit/ui_touch.rs:274:    // MEGAHLE_BTC_TOUCH_ROTATE_640
+src/frameworks/uikit/ui_touch.rs:278:        if let Ok(mode) = std::env::var("MEGAHLE_BTC_TOUCH_ROTATE_640") {
+src/frameworks/uikit/ui_touch.rs:338:    // MEGAHLE_BTC_TOUCH_CROP_640_FROM_1024
+src/frameworks/uikit/ui_touch.rs:341:        && std::env::var("MEGAHLE_BTC_TOUCH_CROP_640_FROM_1024").is_ok()
+src/frameworks/uikit/ui_touch.rs:349:        if std::env::var("MEGAHLE_BTC_TOUCH_COORD_LOG").is_ok() {
+src/frameworks/uikit/ui_touch.rs:354:    // MEGAHLE_BTC_EXACT_TOUCH_RECOORD
+src/frameworks/uikit/ui_touch.rs:356:    // CCTouchDispatcher / KKInputTouch sees them. This is not a button box hack.
+src/frameworks/uikit/ui_touch.rs:358:        if let Ok(mode) = std::env::var("MEGAHLE_BTC_TOUCH_COORD_MODE") {
+src/frameworks/uikit/ui_touch.rs:401:            if std::env::var("MEGAHLE_BTC_TOUCH_COORD_LOG").is_ok() {
+src/frameworks/uikit/ui_touch.rs:407:    // MEGAHLE_BTC_SAVE_LAST_TOUCH_COORDS
+src/frameworks/uikit/ui_touch.rs:409:        std::env::set_var("MEGAHLE_BTC_LAST_TOUCH_X", format!("{}", x));
+src/frameworks/uikit/ui_touch.rs:410:        std::env::set_var("MEGAHLE_BTC_LAST_TOUCH_Y", format!("{}", y));
+src/frameworks/uikit/ui_touch.rs:411:        if std::env::var("MEGAHLE_BTC_TOUCH_COORD_LOG").is_ok() {
+src/frameworks/uikit/ui_touch.rs:645:            log!("BTC TOUCH DISPATCH: touchesBegan -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:648:            view touchesBegan:v_set withEvent:event];
+src/frameworks/uikit/ui_touch.rs:717:            log!("BTC TOUCH DISPATCH: touchesMoved -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:720:            view touchesMoved:v_set withEvent:event];
+src/frameworks/uikit/ui_touch.rs:882:        // Keep the UITouch alive and still registered until after touchesEnded:
+src/frameworks/uikit/ui_touch.rs:884:        // handling touchesEnded; removing/releasing it early can make buttons
+src/frameworks/uikit/ui_touch.rs:895:            log!("BTC TOUCH DISPATCH: touchesEnded -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:928:            view touchesEnded:v_set withEvent:event];
+src/frameworks/uikit/ui_responder.rs:26:- (())touchesBegan:(id)touches // NSSet* of UITouch*
+src/frameworks/uikit/ui_responder.rs:29:        "[{:?} touchesBegan:{:?} withEvent:{:?}] (probably unhandled)",
+src/frameworks/uikit/ui_responder.rs:36:        () = msg![env; next_responder touchesBegan:touches withEvent:event];
+src/frameworks/uikit/ui_responder.rs:40:- (())touchesMoved:(id)touches // NSSet* of UITouch*
+src/frameworks/uikit/ui_responder.rs:43:        "[{:?} touchesMoved:{:?} withEvent:{:?}] (probably unhandled)",
+src/frameworks/uikit/ui_responder.rs:50:        () = msg![env; next_responder touchesMoved:touches withEvent:event];
+src/frameworks/uikit/ui_responder.rs:54:- (())touchesEnded:(id)touches // NSSet* of UITouch*
+src/frameworks/uikit/ui_responder.rs:57:        "[{:?} touchesEnded:{:?} withEvent:{:?}] (probably unhandled)",
+src/frameworks/uikit/ui_responder.rs:64:        () = msg![env; next_responder touchesEnded:touches withEvent:event];
+src/frameworks/uikit/ui_view/ui_control/ui_slider.rs:313:    let touch_point: CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_view/ui_control/ui_slider.rs:323:    let touch_point: CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_view/ui_control/ui_slider.rs:333:    let touch_point: CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_view/ui_control/ui_segmented_control.rs:731:    let touch_point: CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_view/ui_scroll_view.rs:368:- (())touchesMoved:(id)touches withEvent:(id)_event {
+src/frameworks/uikit/ui_view/ui_scroll_view.rs:378:    let prev_location: CGPoint = msg![env; touch previousLocationInView:this];
+src/frameworks/uikit/ui_view/ui_scroll_view.rs:379:    let new_location:  CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_view/ui_scroll_view.rs:420:- (())touchesEnded:(id)_touches withEvent:(id)_event {
+src/frameworks/uikit/ui_view/ui_scroll_view.rs:435:- (())touchesCancelled:(id)_touches withEvent:(id)_event {
+src/frameworks/uikit/ui_view/ui_control.rs:192:- (())touchesBegan:(id)touches // NSSet* of UITouch*
+src/frameworks/uikit/ui_view/ui_control.rs:219:- (())touchesMoved:(id)touches // NSSet* of UITouch*
+src/frameworks/uikit/ui_view/ui_control.rs:237:    let old_pos: CGPoint = msg![env; touch previousLocationInView:this];
+src/frameworks/uikit/ui_view/ui_control.rs:238:    let new_pos: CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_view/ui_control.rs:250:- (())touchesEnded:(id)touches // NSSet* of UITouch*
+src/frameworks/uikit/ui_view/ui_control.rs:262:    let new_pos: CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_view/ui_control/ui_text_field.rs:403:- (())touchesBegan:(id)_touches withEvent:(id)_event { let _: bool = msg![env; this becomeFirstResponder]; }
+src/frameworks/uikit/ui_gesture_recognizer.rs:18://! goes directly to views (via `touchesBegan:/touchesMoved:/touchesEnded:`),
+src/frameworks/uikit/ui_gesture_recognizer.rs:343:- (CGPoint)locationInView:(id)_view {
+src/frameworks/uikit/ui_gesture_recognizer.rs:365:- (())touchesBegan:(id)_touches withEvent:(id)_event {}
+src/frameworks/uikit/ui_gesture_recognizer.rs:366:- (())touchesMoved:(id)_touches withEvent:(id)_event {}
+src/frameworks/uikit/ui_gesture_recognizer.rs:367:- (())touchesEnded:(id)_touches withEvent:(id)_event {}
+src/frameworks/uikit/ui_gesture_recognizer.rs:368:- (())touchesCancelled:(id)_touches withEvent:(id)_event {}
+src/objc/messages.rs:27:// The broad KKInput latch made every button hit refresh, so only body nodes may use it.
+src/objc/messages.rs:668:        // UI: make CCMenu/CCMenuItem things bigger and push them downward a bit.
+src/objc/messages.rs:670:            && (btc_recv_class.contains("CCMenu")
+src/objc/messages.rs:1119:    // MEGAHLE_BTC_ANY_TOUCHEND_ACTION_KEY
+src/objc/messages.rs:1124:        && btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:1126:        if let Ok(key) = std::env::var("MEGAHLE_BTC_ANY_TOUCHEND_ACTION_KEY") {
+src/objc/messages.rs:1154:    // MEGAHLE_BTC_ANY_TOUCHEND_ACTION_TEST
+src/objc/messages.rs:1155:    // Debug path: prove touchesEnded can call a remembered BTC menu action.
+src/objc/messages.rs:1158:        && btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:1160:        if let Ok(action) = std::env::var("MEGAHLE_BTC_ANY_TOUCHEND_ACTION") {
+src/objc/messages.rs:1191:            let x = std::env::var("MEGAHLE_BTC_LAST_TOUCH_X").ok()?.parse::<f32>().ok()?;
+src/objc/messages.rs:1192:            let y = std::env::var("MEGAHLE_BTC_LAST_TOUCH_Y").ok()?.parse::<f32>().ok()?;
+src/objc/messages.rs:1204:        // Direct region buttons. This bypasses broken KKInput node hit-testing only for known UI areas.
+src/objc/messages.rs:1207:            && btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:1242:        // MEGAHLE_BTC_FORCE_TOUCHES_TO_EAGLVIEW
+src/objc/messages.rs:1243:        // Real input fix: for BTC, touchesMoved/touchesEnded are sometimes routed
+src/objc/messages.rs:1246:        // and KKInputTouch see a complete began/moved/ended stream.
+src/objc/messages.rs:1253:            if std::env::var("MEGAHLE_BTC_FORCE_TOUCHES_TO_EAGLVIEW").is_ok()
+src/objc/messages.rs:1256:                    btc_sel_name == "touchesBegan:withEvent:" ||
+src/objc/messages.rs:1257:                    btc_sel_name == "touchesMoved:withEvent:" ||
+src/objc/messages.rs:1258:                    btc_sel_name == "touchesEnded:withEvent:" ||
+src/objc/messages.rs:1259:                    btc_sel_name == "touchesCancelled:withEvent:"
+src/objc/messages.rs:1271:                                "BTC TOUCH REDISPATCH: {} UIWindow {:?} -> EAGLView {:?}",
+src/objc/messages.rs:1284:                log!("BTC TOUCH REDISPATCH: missing remembered EAGLView for {}", btc_sel_name);
+src/objc/messages.rs:1321:            && btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:1424:            && btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:1521:    // MEGAHLE_BTC_FORCE_CCMENU_ITEMFORTOUCH_MENU
+src/objc/messages.rs:1523:    // CCMenu itemForTouch still returns nil. Return the real remembered
+src/objc/messages.rs:1524:    // CCMenuItemSprite sender so Cocos runs selected/activate normally.
+src/objc/messages.rs:1526:        && std::env::var("MEGAHLE_BTC_FORCE_CCMENU_ITEMFORTOUCH_MENU").is_ok()
+src/objc/messages.rs:1527:        && btc_recv_class == "CCMenu"
+src/objc/messages.rs:1528:        && btc_sel_name == "itemForTouch:"
+src/objc/messages.rs:1533:                log!("BTC FORCE CCMenu itemForTouch -> menu sender 0x{:08x}", sender_u32);
+src/objc/messages.rs:1701:        if btc_recv_class == "CCMenuItemSprite" {
+src/objc/messages.rs:1707:            log!("BTC VISUAL SCALE: CCMenuItemSprite setScale={}", s);
+src/objc/messages.rs:1762:    // MEGAHLE_BTC_KKTOUCH_LATCH
+src/objc/messages.rs:1763:    // BTC: KKInputTouch exists, but anyTouchBeganThisFrame/isAnyTouchOnNode stay false.
+src/objc/messages.rs:1764:    // Latch real UIKit/EAGLView touch events and feed the KKInput polling API.
+src/objc/messages.rs:1766:        && std::env::var("MEGAHLE_BTC_KKTOUCH_LATCH").is_ok()
+src/objc/messages.rs:1775:        if btc_recv_class == "EAGLView" && btc_sel_name == "touchesBegan:withEvent:" {
+src/objc/messages.rs:1779:            log!("BTC KKTOUCH LATCH: EAGLView touchesBegan -> down=true began_ticks=10");
+src/objc/messages.rs:1782:        if btc_recv_class == "EAGLView" && btc_sel_name == "touchesMoved:withEvent:" {
+src/objc/messages.rs:1784:            log!("BTC KKTOUCH LATCH: EAGLView touchesMoved -> down=true");
+src/objc/messages.rs:1788:            && (btc_sel_name == "touchesEnded:withEvent:" || btc_sel_name == "touchesCancelled:withEvent:")
+src/objc/messages.rs:1792:            log!("BTC KKTOUCH LATCH: EAGLView {} -> down=false ended_ticks=10", btc_sel_name);
+src/objc/messages.rs:1796:            env.cpu.regs()[0] == 0 || btc_recv_class == "KKInputTouch";
+src/objc/messages.rs:1804:            log!("BTC KKTOUCH LATCH: anyTouchBeganThisFrame -> {}", hit);
+src/objc/messages.rs:1815:            log!("BTC KKTOUCH LATCH: anyTouchEndedThisFrame -> {}", hit);
+src/objc/messages.rs:1849:                std::env::var("MEGAHLE_BTC_KKTOUCH_PHASE3_DRAG_NODE").is_ok()
+src/objc/messages.rs:1863:                "BTC KKTOUCH LATCH: isAnyTouchOnNode node=0x{:08x} phase={} physic={} down={} began={} ended={} -> {}",
+src/objc/messages.rs:1874:    // BTC Sports: remember the real KKInputTouch object, then forward only actual nil receiver calls.
+src/objc/messages.rs:1875:    // Do not intercept real KKInputTouch calls.
+src/objc/messages.rs:1884:        if recv_bits != 0 && btc_recv_class == "KKInputTouch" {
+src/objc/messages.rs:1887:                log!("BTC SAFE KKINPUT: remember KKInputTouch=0x{:08x}", recv_bits);
+src/objc/messages.rs:1898:                if !final_ret && std::env::var("MEGAHLE_BTC_TOUCH_PULSE").is_ok() {
+src/objc/messages.rs:1899:                    let frames = std::env::var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES")
+src/objc/messages.rs:1905:                        std::env::set_var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES", format!("{}", frames - 1));
+src/objc/messages.rs:1927:                if !final_ret && std::env::var("MEGAHLE_BTC_TOUCH_PULSE").is_ok() {
+src/objc/messages.rs:1928:                    let frames = std::env::var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES")
+src/objc/messages.rs:1948:    // MEGAHLE_BTC_TOUCH_ACTIVE_FALLBACK
+src/objc/messages.rs:1950:        && std::env::var("MEGAHLE_BTC_TOUCH_ACTIVE_FALLBACK").is_ok()
+src/objc/messages.rs:1952:        if btc_sel_name == "touchesBegan:withEvent:" {
+src/objc/messages.rs:1953:            std::env::set_var("MEGAHLE_BTC_TOUCH_ACTIVE", "1");
+src/objc/messages.rs:1954:            std::env::set_var("MEGAHLE_BTC_TOUCH_BEGAN", "1");
+src/objc/messages.rs:1955:            log!("BTC TOUCH ACTIVE FALLBACK: touchesBegan -> active");
+src/objc/messages.rs:1958:        if btc_sel_name == "touchesMoved:withEvent:" {
+src/objc/messages.rs:1959:            std::env::set_var("MEGAHLE_BTC_TOUCH_ACTIVE", "1");
+src/objc/messages.rs:1960:            log!("BTC TOUCH ACTIVE FALLBACK: touchesMoved -> active");
+src/objc/messages.rs:1963:        if btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:1964:            || btc_sel_name == "touchesCancelled:withEvent:"
+src/objc/messages.rs:1966:            std::env::set_var("MEGAHLE_BTC_TOUCH_ACTIVE", "0");
+src/objc/messages.rs:1971:            if std::env::var("MEGAHLE_BTC_TOUCH_BEGAN").ok().as_deref() == Some("1") {
+src/objc/messages.rs:1972:                std::env::set_var("MEGAHLE_BTC_TOUCH_BEGAN", "0");
+src/objc/messages.rs:1981:            let active = std::env::var("MEGAHLE_BTC_TOUCH_ACTIVE").ok().as_deref() == Some("1");
+src/objc/messages.rs:2033:    // MEGAHLE_BTC_FORWARD_DISPATCHER_TO_SHAREDINPUT_TOUCH
+src/objc/messages.rs:2034:    // Natural BTC wiring: CCTouchDispatcher events should feed [KKInput sharedInput].touch.
+src/objc/messages.rs:2037:        && std::env::var("MEGAHLE_BTC_FORWARD_DISPATCHER_TO_SHAREDINPUT_TOUCH").is_ok()
+src/objc/messages.rs:2040:            btc_sel_name == "touchesBegan:withEvent:"
+src/objc/messages.rs:2041:            || btc_sel_name == "touchesMoved:withEvent:"
+src/objc/messages.rs:2042:            || btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:2043:            || btc_sel_name == "touchesCancelled:withEvent:"
+src/objc/messages.rs:2056:        let kk_cls = env.objc.get_known_class("KKInput", &mut env.mem);
+src/objc/messages.rs:2068:            "touchesBegan:withEvent:" => "ccTouchesBegan:withEvent:",
+src/objc/messages.rs:2069:            "touchesMoved:withEvent:" => "ccTouchesMoved:withEvent:",
+src/objc/messages.rs:2070:            "touchesEnded:withEvent:" => "ccTouchesEnded:withEvent:",
+src/objc/messages.rs:2071:            "touchesCancelled:withEvent:" => "ccTouchesCancelled:withEvent:",
+src/objc/messages.rs:2099:    // MEGAHLE_BTC_FORWARD_KKINPUT_ALL_TOUCH_PHASES
+src/objc/messages.rs:2101:        && std::env::var("MEGAHLE_BTC_FORWARD_KKINPUT_ALL_TOUCH_PHASES").is_ok()
+src/objc/messages.rs:2104:            btc_sel_name == "touchesBegan:withEvent:"
+src/objc/messages.rs:2105:            || btc_sel_name == "touchesMoved:withEvent:"
+src/objc/messages.rs:2106:            || btc_sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:2107:            || btc_sel_name == "touchesCancelled:withEvent:"
+src/objc/messages.rs:2110:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2124:                    "touchesBegan:withEvent:" => "ccTouchesBegan:withEvent:",
+src/objc/messages.rs:2125:                    "touchesMoved:withEvent:" => "ccTouchesMoved:withEvent:",
+src/objc/messages.rs:2126:                    "touchesEnded:withEvent:" => "ccTouchesEnded:withEvent:",
+src/objc/messages.rs:2127:                    "touchesCancelled:withEvent:" => "ccTouchesCancelled:withEvent:",
+src/objc/messages.rs:2153:        && btc_sel_name == "touchesMoved:withEvent:"
+src/objc/messages.rs:2155:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2169:                log!("BTC KKINPUT FORWARD MOVED: CCTouchDispatcher -> KKInputTouch {:?} touches={:?} event={:?}", kk, touches, event);
+src/objc/messages.rs:2184:    // Natural BTC input fix: the game sometimes sends KKInput selectors to nil.
+src/objc/messages.rs:2185:    // Do not fake hit tests. Resolve [KKInput sharedInput] and forward the same selector.
+src/objc/messages.rs:2202:        let kk_cls = env.objc.get_known_class("KKInput", &mut env.mem);
+src/objc/messages.rs:2237:            log!("BTC SHAREDINPUT FORWARD: [KKInput sharedInput] returned nil for {}", btc_sel_name);
+src/objc/messages.rs:2241:    // Remember the actual KKInputTouch object. The game later sends
+src/objc/messages.rs:2244:        && btc_recv_class == "KKInputTouch"
+src/objc/messages.rs:2247:        std::env::set_var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ", format!("{:08x}", receiver.to_bits()));
+src/objc/messages.rs:2248:        log!("BTC KKINPUT: remembered KKInputTouch object {:?}", receiver);
+src/objc/messages.rs:2256:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2281:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2928:    // MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START disabled; active version is inside BTC INPUT TRACE.
+src/objc/messages.rs:2936:            sel_name == "touchesBegan:withEvent:"
+src/objc/messages.rs:2937:            || sel_name == "touchesMoved:withEvent:"
+src/objc/messages.rs:2938:            || sel_name == "touchesEnded:withEvent:"
+src/objc/messages.rs:2939:            || sel_name == "touchesCancelled:withEvent:"
+src/objc/messages.rs:2948:            || sel_name == "itemForTouch:"
+src/objc/messages.rs:3081:            || sel_name == "itemForTouch:"
+src/objc/messages.rs:3093:        // MEGAHLE_BTC_TOUCH_PULSE
+src/objc/messages.rs:3094:        // BTC Sports direct GameLayer path: the app polls KKInputTouch through nil.
+src/objc/messages.rs:3095:        // Record real EAGLView touch ends so the next few nil KKInputTouch polls can see a press.
+src/objc/messages.rs:3097:            && std::env::var("MEGAHLE_BTC_TOUCH_PULSE").is_ok()
+src/objc/messages.rs:3107:                && (pulse_sel == "touchesBegan:withEvent:"
+src/objc/messages.rs:3108:                    || pulse_sel == "touchesEnded:withEvent:"
+src/objc/messages.rs:3112:                std::env::set_var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES", "12");
+src/objc/messages.rs:3219:            // MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START_ACTIVE
+src/objc/messages.rs:3223:                && std::env::var("MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START").is_ok()
+src/objc/messages.rs:3231:                    && (btc_active_sel == "touchesEnded:withEvent:"
+src/objc/messages.rs:3976:                                "MegaHLE MinionJump: queued mapped button=0x{:08x} target={:?} selector={} sender={:?} stage={} sender_source={} until after touchesEnded dispatch",
+src/objc/messages.rs:3986:                            // while UIKit/Cocos2D is still unwinding touchesEnded:. Store normal
+src/frameworks/uikit/ui_responder.rs:26:- (())touchesBegan:(id)touches // NSSet* of UITouch*
+src/frameworks/uikit/ui_responder.rs:29:        "[{:?} touchesBegan:{:?} withEvent:{:?}] (probably unhandled)",
+src/frameworks/uikit/ui_responder.rs:36:        () = msg![env; next_responder touchesBegan:touches withEvent:event];
+src/frameworks/uikit/ui_responder.rs:40:- (())touchesMoved:(id)touches // NSSet* of UITouch*
+src/frameworks/uikit/ui_responder.rs:43:        "[{:?} touchesMoved:{:?} withEvent:{:?}] (probably unhandled)",
+src/frameworks/uikit/ui_responder.rs:50:        () = msg![env; next_responder touchesMoved:touches withEvent:event];
+src/frameworks/uikit/ui_responder.rs:54:- (())touchesEnded:(id)touches // NSSet* of UITouch*
+src/frameworks/uikit/ui_responder.rs:57:        "[{:?} touchesEnded:{:?} withEvent:{:?}] (probably unhandled)",
+src/frameworks/uikit/ui_responder.rs:64:        () = msg![env; next_responder touchesEnded:touches withEvent:event];
+src/frameworks/uikit/ui_gesture_recognizer.rs:18://! goes directly to views (via `touchesBegan:/touchesMoved:/touchesEnded:`),
+src/frameworks/uikit/ui_gesture_recognizer.rs:343:- (CGPoint)locationInView:(id)_view {
+src/frameworks/uikit/ui_gesture_recognizer.rs:365:- (())touchesBegan:(id)_touches withEvent:(id)_event {}
+src/frameworks/uikit/ui_gesture_recognizer.rs:366:- (())touchesMoved:(id)_touches withEvent:(id)_event {}
+src/frameworks/uikit/ui_gesture_recognizer.rs:367:- (())touchesEnded:(id)_touches withEvent:(id)_event {}
+src/frameworks/uikit/ui_gesture_recognizer.rs:368:- (())touchesCancelled:(id)_touches withEvent:(id)_event {}
+src/frameworks/uikit/ui_application.rs:331:- (())sendEvent:(id)event { // UIEvent*
+src/frameworks/uikit/ui_application.rs:332:    log_dbg!("UIApplication sendEvent: forwarding to key window");
+src/frameworks/uikit/ui_application.rs:335:        msg![env; window sendEvent:event]
+src/frameworks/uikit/ui_view/ui_scroll_view.rs:368:- (())touchesMoved:(id)touches withEvent:(id)_event {
+src/frameworks/uikit/ui_view/ui_scroll_view.rs:378:    let prev_location: CGPoint = msg![env; touch previousLocationInView:this];
+src/frameworks/uikit/ui_view/ui_scroll_view.rs:379:    let new_location:  CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_view/ui_scroll_view.rs:420:- (())touchesEnded:(id)_touches withEvent:(id)_event {
+src/frameworks/uikit/ui_view/ui_scroll_view.rs:435:- (())touchesCancelled:(id)_touches withEvent:(id)_event {
+src/frameworks/uikit/ui_view/ui_control/ui_slider.rs:313:    let touch_point: CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_view/ui_control/ui_slider.rs:323:    let touch_point: CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_view/ui_control/ui_slider.rs:333:    let touch_point: CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_view/ui_control/ui_text_field.rs:403:- (())touchesBegan:(id)_touches withEvent:(id)_event { let _: bool = msg![env; this becomeFirstResponder]; }
+src/frameworks/uikit/ui_view/ui_control/ui_segmented_control.rs:731:    let touch_point: CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_touch.rs:70:- (CGPoint)locationInView:(id)that_view {
+src/frameworks/uikit/ui_touch.rs:171:                "BTC LOCATION FIX locationInView mode={} before=({}, {}) after=({}, {}) view={:?}",
+src/frameworks/uikit/ui_touch.rs:187:- (CGPoint)previousLocationInView:(id)that_view {
+src/frameworks/uikit/ui_touch.rs:274:    // MEGAHLE_BTC_TOUCH_ROTATE_640
+src/frameworks/uikit/ui_touch.rs:278:        if let Ok(mode) = std::env::var("MEGAHLE_BTC_TOUCH_ROTATE_640") {
+src/frameworks/uikit/ui_touch.rs:338:    // MEGAHLE_BTC_TOUCH_CROP_640_FROM_1024
+src/frameworks/uikit/ui_touch.rs:341:        && std::env::var("MEGAHLE_BTC_TOUCH_CROP_640_FROM_1024").is_ok()
+src/frameworks/uikit/ui_touch.rs:349:        if std::env::var("MEGAHLE_BTC_TOUCH_COORD_LOG").is_ok() {
+src/frameworks/uikit/ui_touch.rs:354:    // MEGAHLE_BTC_EXACT_TOUCH_RECOORD
+src/frameworks/uikit/ui_touch.rs:356:    // CCTouchDispatcher / KKInputTouch sees them. This is not a button box hack.
+src/frameworks/uikit/ui_touch.rs:358:        if let Ok(mode) = std::env::var("MEGAHLE_BTC_TOUCH_COORD_MODE") {
+src/frameworks/uikit/ui_touch.rs:401:            if std::env::var("MEGAHLE_BTC_TOUCH_COORD_LOG").is_ok() {
+src/frameworks/uikit/ui_touch.rs:407:    // MEGAHLE_BTC_SAVE_LAST_TOUCH_COORDS
+src/frameworks/uikit/ui_touch.rs:409:        std::env::set_var("MEGAHLE_BTC_LAST_TOUCH_X", format!("{}", x));
+src/frameworks/uikit/ui_touch.rs:410:        std::env::set_var("MEGAHLE_BTC_LAST_TOUCH_Y", format!("{}", y));
+src/frameworks/uikit/ui_touch.rs:411:        if std::env::var("MEGAHLE_BTC_TOUCH_COORD_LOG").is_ok() {
+src/frameworks/uikit/ui_touch.rs:645:            log!("BTC TOUCH DISPATCH: touchesBegan -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:648:            view touchesBegan:v_set withEvent:event];
+src/frameworks/uikit/ui_touch.rs:717:            log!("BTC TOUCH DISPATCH: touchesMoved -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:720:            view touchesMoved:v_set withEvent:event];
+src/frameworks/uikit/ui_touch.rs:882:        // Keep the UITouch alive and still registered until after touchesEnded:
+src/frameworks/uikit/ui_touch.rs:884:        // handling touchesEnded; removing/releasing it early can make buttons
+src/frameworks/uikit/ui_touch.rs:895:            log!("BTC TOUCH DISPATCH: touchesEnded -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:928:            view touchesEnded:v_set withEvent:event];
+src/frameworks/uikit/ui_view/ui_control.rs:192:- (())touchesBegan:(id)touches // NSSet* of UITouch*
+src/frameworks/uikit/ui_view/ui_control.rs:219:- (())touchesMoved:(id)touches // NSSet* of UITouch*
+src/frameworks/uikit/ui_view/ui_control.rs:237:    let old_pos: CGPoint = msg![env; touch previousLocationInView:this];
+src/frameworks/uikit/ui_view/ui_control.rs:238:    let new_pos: CGPoint = msg![env; touch locationInView:this];
+src/frameworks/uikit/ui_view/ui_control.rs:250:- (())touchesEnded:(id)touches // NSSet* of UITouch*
+src/frameworks/uikit/ui_view/ui_control.rs:262:    let new_pos: CGPoint = msg![env; touch locationInView:this];

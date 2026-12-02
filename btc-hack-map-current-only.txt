@@ -1,0 +1,957 @@
+android/app/src/main/assets/touchHLE_default_options.txt:192:# 52 bytes corresponds to the size of PVRTC texture header stored on the stack.
+touchHLE_default_options.txt:192:# 52 bytes corresponds to the size of PVRTC texture header stored on the stack.
+touchHLE_default_options.txt:287:hu.BV.BTC-Olympic: --device-family=ipad --force-composition
+src/image.rs:14://! This module also exposes decompression for Imagination Technologies' PVRTC
+src/image.rs:319:/// Decodes Imagination Technologies' PVRTC texture compression format to
+src/licenses.rs:121:touchHLE, and therefore this executable, incorporates PVRTC decompression code
+src/lib.rs:226:        std::env::remove_var("TOUCHHLE_FORCE_IPAD_DEVICE_IDENTITY");
+src/lib.rs:227:        std::env::remove_var("TOUCHHLE_FORCE_IPAD_LANDSCAPE_SCREEN");
+src/lib.rs:232:            std::env::set_var("TOUCHHLE_FORCE_IPAD_DEVICE_IDENTITY", "1");
+src/lib.rs:233:            std::env::set_var("TOUCHHLE_FORCE_IPAD_LANDSCAPE_SCREEN", "1");
+src/image/pvrt_decompress_wrapper/lib.cpp:11:  return pvr::PVRTDecompressPVRTC(pvrtc_data, is_2bit, width, height,
+src/gles/present.rs:60:    if std::env::var("MEGAHLE_BTC_PRESENT_TUNE").ok().as_deref() == Some("1") {
+src/gles/present.rs:63:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_X") {
+src/gles/present.rs:66:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_Y") {
+src/gles/present.rs:69:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_W") {
+src/gles/present.rs:72:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_H") {
+src/gles/present.rs:97:    // MEGAHLE_BTC_PRESENT_UV_ROT
+src/gles/present.rs:100:    let btc_present_mode = if std::env::var("MEGAHLE_BTC_PRESENT_CROP_640_FROM_1024").is_ok() {
+src/gles/present.rs:103:        std::env::var("MEGAHLE_BTC_PRESENT_UV_ROT").ok()
+src/gles/present.rs:108:            if std::env::var("MEGAHLE_BTC_PRESENT_CROP_LOGGED").is_err() {
+src/gles/present.rs:109:                println!("MEGAHLE BTC PRESENT CROP: 640x480 from 1024x768 shell");
+src/gles/present.rs:110:                std::env::set_var("MEGAHLE_BTC_PRESENT_CROP_LOGGED", "1");
+src/gles/present.rs:126:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+src/gles/present.rs:128:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+src/gles/present.rs:133:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+src/gles/present.rs:135:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+src/gles/present.rs:140:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+src/gles/present.rs:142:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+src/gles/present.rs:147:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+src/gles/present.rs:149:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+src/gles/present.rs:154:            if std::env::var("MEGAHLE_BTC_PRESENT_UV_LOGGED").is_err() {
+src/gles/present.rs:156:                std::env::set_var("MEGAHLE_BTC_PRESENT_UV_LOGGED", "1");
+src/gles/util.rs:168:/// software PVRTC decoder and call `glTexImage2D` to upload the resulting
+src/gles/util.rs:170:/// * `true` if the format was a PVRTC variant and the upload was attempted
+src/gles/util.rs:173:/// * `false` if `internalformat` is not a PVRTC variant; the caller is then
+src/gles/util.rs:198:        gles11::COMPRESSED_RGB_PVRTC_4BPPV1_IMG | gles11::COMPRESSED_RGBA_PVRTC_4BPPV1_IMG => false,
+src/gles/util.rs:199:        gles11::COMPRESSED_RGB_PVRTC_2BPPV1_IMG | gles11::COMPRESSED_RGBA_PVRTC_2BPPV1_IMG => true,
+src/gles/util.rs:205:            "Warning: try_decode_pvrtc: invalid non-zero border ({border}) for PVRTC \
+src/gles/util.rs:214:            "Warning: try_decode_pvrtc: invalid width {width} for PVRTC upload \
+src/gles/util.rs:221:            "Warning: try_decode_pvrtc: invalid height {height} for PVRTC upload \
+src/gles/util.rs:230:    // PVRTC decoder. (`decode_pvrtc` itself still asserts internally as
+src/gles/util.rs:240:            "Warning: try_decode_pvrtc: PVRTC payload size mismatch for \
+src/gles/gles3_native.rs:34:    /// PVRTC textures pervasively (Apple's recommended compression format),
+src/gles/gles3_native.rs:35:    /// so when the host driver lacks PVRTC we must software-decode the
+src/gles/gles3_native.rs:36:    /// payload and upload it as plain RGBA — otherwise every PVRTC texture
+src/gles/gles3_native.rs:129:/// conservatively return `false` and software-decode PVRTC. That's the safe
+src/gles/gles3_native.rs:131:/// in-memory pass per texture upload on hosts where PVRTC could otherwise
+src/gles/gles3_native.rs:532:        // Apps built for iPhone OS overwhelmingly ship textures in PVRTC
+src/gles/gles3_native.rs:541:        // software-decode PVRTC to plain RGBA when the host can't do it.
+src/gles/gl_bindings/build.rs:105:            // Hardware-accelerated PVRTC is still relevant on real iOS GPUs
+src/gles/gles1_on_gl2.rs:1951:            log_dbg!("Decoded PVRTC");
+src/gles/gles1_on_gl2.rs:2037:        // PVRTC sub-image updates are very rare (Apple's OpenGL ES 1.1
+src/gles/gles1_on_gl2.rs:2049:            gles11::COMPRESSED_RGB_PVRTC_2BPPV1_IMG | gles11::COMPRESSED_RGBA_PVRTC_2BPPV1_IMG
+src/gles/gles1_on_gl2.rs:2053:            gles11::COMPRESSED_RGB_PVRTC_4BPPV1_IMG | gles11::COMPRESSED_RGBA_PVRTC_4BPPV1_IMG
+src/libc/stdio.rs:175:            if filename_debug.contains("config.lua") {
+src/libc/stdio.rs:177:                    "BTC CONFIG DEBUG fopen path={:?} mode={:?} file_ptr={:?} fd={}",
+src/libc/stdio.rs:342:                    "BTC CONFIG DEBUG fread file_ptr={:?} requested={} got={} first_bytes={:02x?}",
+src/libc/stdio.rs:349:                    "BTC CONFIG DEBUG fread text_preview={:?}",
+src/libc/stdio.rs:397:                        "BTC CONFIG DEBUG fgetc file_ptr={:?} byte={:#04x} char={:?}",
+src/libc/stdio.rs:460:            "BTC CONFIG DEBUG fgets stream={:?} read={} line_bytes={:02x?}",
+src/libc/stdio.rs:466:            "BTC CONFIG DEBUG fgets text={:?}",
+src/gles/gles3_on_gl3.rs:38:    /// PVRTC textures pervasively (Apple's recommended compression format),
+src/gles/gles3_on_gl3.rs:39:    /// so when the host driver lacks PVRTC we must software-decode the
+src/gles/gles3_on_gl3.rs:40:    /// payload and upload it as plain RGBA — otherwise every PVRTC texture
+src/gles/gles3_on_gl3.rs:44:    /// Mesa never advertises PVRTC on desktop, so on most Linux x86 hosts
+src/gles/gles3_on_gl3.rs:140:    /// The actual GL context, namespace loading, default-VAO setup and PVRTC
+src/gles/gles3_on_gl3.rs:182:/// conservatively return `false` and software-decode PVRTC. That's the safe
+src/gles/gles3_on_gl3.rs:184:/// in-memory pass per texture upload on hosts where PVRTC could otherwise
+src/gles/gles3_on_gl3.rs:598:        // Apps built for iPhone OS overwhelmingly ship textures in PVRTC
+src/gles/gles3_on_gl3.rs:607:        // software-decode PVRTC to plain RGBA when the host can't do it.
+src/gles/gles2_native.rs:27:    /// PVRTC textures pervasively (Apple's recommended compression format),
+src/gles/gles2_native.rs:28:    /// so when the host driver lacks PVRTC we must software-decode the
+src/gles/gles2_native.rs:29:    /// payload and upload it as plain RGBA — otherwise every PVRTC texture
+src/gles/gles2_native.rs:126:/// conservatively return `false`, which causes us to software-decode PVRTC.
+src/gles/gles2_native.rs:129:/// PVRTC could otherwise be uploaded directly.
+src/gles/gles2_native.rs:680:        // Apps built for iPhone OS overwhelmingly ship textures in PVRTC
+src/gles/gles2_native.rs:689:        // software-decode PVRTC to plain RGBA when the host can't do it.
+src/gles/gles1_native.rs:23:    /// PVRTC textures pervasively (Apple's recommended compression format on
+src/gles/gles1_native.rs:24:    /// PowerVR-based devices), so when the host driver lacks PVRTC we must
+src/gles/gles1_native.rs:26:    /// every PVRTC texture silently fails with `GL_INVALID_ENUM` and the
+src/gles/gles1_native.rs:72:                "GLES1Native: GL_IMG_texture_compression_pvrtc {} (PVRTC textures will \
+src/gles/gles1_native.rs:126:/// software-decoding PVRTC is the safe-default behaviour.
+src/gles/gles1_native.rs:787:        // advertises PVRTC natively, we need a `&[u8]` for the paletted /
+src/gles/gles1_native.rs:800:        // *not* advertise PVRTC, so we need to software-decode to RGBA
+src/gles/gles1_native.rs:896:            // PVRTC — passthrough would just produce GL_INVALID_ENUM. Log
+src/gles/gles1_native.rs:905:                     not advertise PVRTC; passing through to driver but \
+src/gles/gles1_native.rs:912:        // Either we're on a PVRTC-capable host (let the driver do its thing),
+src/gles/gles1_native.rs:913:        // or we hit a non-PVRTC, non-paletted format on a non-PVRTC host
+src/gles/gles1_native.rs:940:        // PVRTC sub-image updates aren't allowed by the IMG spec — Apple's
+src/objc/messages.rs:26:// BTC Sports: remembered PhysicEntity nodes for touch filtering.
+src/objc/messages.rs:145:    // Break the Cookie Sports: +[CCSprite spriteWithFile:] returns nil on this path.
+src/objc/messages.rs:147:    if std::env::var("MEGAHLE_BTC_ENABLE_SPRITEWITHFILE_RESCUE").is_ok()
+src/objc/messages.rs:148:            && env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:178:            "BTC SPRITEWITHFILE FIX: receiver={:?} filename={:?} -> 0x{:08x}",
+src/objc/messages.rs:184:// BTC_SPRITEWITHFILE_FORCE_R0_RETURN
+src/objc/messages.rs:188:log!("BTC SPRITEWITHFILE FIX: forced return r0=0x{:08x}", sprite.to_bits());
+src/objc/messages.rs:197:    // BTC_FORCE_LAST_SPRITE_CHILD
+src/objc/messages.rs:198:    // Break the Cookie Sports: CCSprite initWithFile: creates a valid sprite,
+src/objc/messages.rs:201:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/objc/messages.rs:211:        // BTC_FORCE_SUPPORTS_PVRTC
+src/objc/messages.rs:212:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:214:            && btc_sel_name == "supportsPVRTC"
+src/objc/messages.rs:217:            log!("BTC FORCE PVRTC: CCConfiguration supportsPVRTC -> YES");
+src/objc/messages.rs:221:        // MEGAHLE_BTC_AUTOSTART_FROM_MAINSCREEN_UPDATE
+src/objc/messages.rs:222:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:223:        && std::env::var("MEGAHLE_BTC_AUTOSTART_MAINSCREEN").is_ok()
+src/objc/messages.rs:226:        && std::env::var("MEGAHLE_BTC_AUTOSTART_DONE").is_err()
+src/objc/messages.rs:228:        let frame: u32 = std::env::var("MEGAHLE_BTC_AUTOSTART_FRAME")
+src/objc/messages.rs:233:        std::env::set_var("MEGAHLE_BTC_AUTOSTART_FRAME", frame.to_string());
+src/objc/messages.rs:235:        let delay: u32 = std::env::var("MEGAHLE_BTC_AUTOSTART_DELAY")
+src/objc/messages.rs:241:            std::env::set_var("MEGAHLE_BTC_AUTOSTART_DONE", "1");
+src/objc/messages.rs:254:                "BTC AUTOSTART: MainScreen update frame {} -> replaceScene GameLayer scene={:?} director={:?}",
+src/objc/messages.rs:263:                log!("BTC AUTOSTART: failed because director or scene was nil");
+src/objc/messages.rs:268:    // MEGAHLE_BTC_FORCE_ROOM_BACKGROUND_ON_GAMELAYER
+src/objc/messages.rs:269:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:270:        && std::env::var("MEGAHLE_BTC_FORCE_BG_SPRITE").is_ok()
+src/objc/messages.rs:273:        && std::env::var("MEGAHLE_BTC_FORCED_BG_DONE").is_err()
+src/objc/messages.rs:275:        std::env::set_var("MEGAHLE_BTC_FORCED_BG_DONE", "1");
+src/objc/messages.rs:277:        let file_name = std::env::var("MEGAHLE_BTC_BACKGROUND")
+src/objc/messages.rs:279:        let x: f32 = std::env::var("MEGAHLE_BTC_BG_X").ok().and_then(|v| v.parse().ok()).unwrap_or(320.0);
+src/objc/messages.rs:280:        let y: f32 = std::env::var("MEGAHLE_BTC_BG_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(240.0);
+src/objc/messages.rs:281:        let scale: f32 = std::env::var("MEGAHLE_BTC_BG_SCALE").ok().and_then(|v| v.parse().ok()).unwrap_or(0.625);
+src/objc/messages.rs:296:        log!("BTC FORCE BG: file={} sprite={:?} layer={:?}", file_name, bg, receiver);
+src/objc/messages.rs:301:            let bg_z: i32 = std::env::var("MEGAHLE_BTC_BG_Z")
+src/objc/messages.rs:309:    // MEGAHLE_BTC_REAL_ROUND_SETUP_TOP
+src/objc/messages.rs:312:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:313:        && std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP_TOP").is_ok()
+src/objc/messages.rs:314:        && std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP_TOP_DONE").is_err()
+src/objc/messages.rs:319:        let delay = std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP_TOP_DELAY")
+src/objc/messages.rs:325:            std::env::set_var("MEGAHLE_BTC_REAL_ROUND_SETUP_TOP_DELAY", format!("{}", delay - 1));
+src/objc/messages.rs:326:            log!("BTC REAL ROUND SETUP TOP: waiting, delay now {}", delay - 1);
+src/objc/messages.rs:328:            std::env::set_var("MEGAHLE_BTC_REAL_ROUND_SETUP_TOP_DONE", "1");
+src/objc/messages.rs:337:            let seq = std::env::var("MEGAHLE_BTC_ROUND_SETUP_SELECTORS")
+src/objc/messages.rs:340:            log!("BTC REAL ROUND SETUP TOP: GameLayer {:?} running {}", receiver, seq);
+src/objc/messages.rs:350:                log!("BTC REAL ROUND SETUP TOP: calling {} on {:?}", name, receiver);
+src/objc/messages.rs:355:            log!("BTC REAL ROUND SETUP TOP: done");
+src/objc/messages.rs:359:    // MEGAHLE_BTC_MAINENTITY_SETUP
+src/objc/messages.rs:362:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:363:        && std::env::var("MEGAHLE_BTC_MAINENTITY_SETUP").is_ok()
+src/objc/messages.rs:364:        && std::env::var("MEGAHLE_BTC_MAINENTITY_SETUP_DONE").is_err()
+src/objc/messages.rs:369:        let delay = std::env::var("MEGAHLE_BTC_MAINENTITY_SETUP_DELAY")
+src/objc/messages.rs:375:            std::env::set_var("MEGAHLE_BTC_MAINENTITY_SETUP_DELAY", format!("{}", delay - 1));
+src/objc/messages.rs:376:            log!("BTC MAINENTITY SETUP: waiting, delay now {}", delay - 1);
+src/objc/messages.rs:378:            std::env::set_var("MEGAHLE_BTC_MAINENTITY_SETUP_DONE", "1");
+src/objc/messages.rs:391:            let seq = std::env::var("MEGAHLE_BTC_MAINENTITY_SETUP_SELECTORS")
+src/objc/messages.rs:395:                "BTC MAINENTITY SETUP: GameLayer {:?} mainEntity {:?} running {}",
+src/objc/messages.rs:410:                    log!("BTC MAINENTITY SETUP: calling {} on {:?}", name, entity);
+src/objc/messages.rs:414:                log!("BTC MAINENTITY SETUP: mainEntity returned nil");
+src/objc/messages.rs:418:            log!("BTC MAINENTITY SETUP: done");
+src/objc/messages.rs:422:    // MEGAHLE_BTC_FORCE_RAGDOLL_POSE
+src/objc/messages.rs:423:    // BTC Sports compatibility preset:
+src/objc/messages.rs:426:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:427:        && std::env::var("MEGAHLE_BTC_FORCE_RAGDOLL_POSE").is_ok()
+src/objc/messages.rs:434:        let mut map: Vec<String> = std::env::var("MEGAHLE_BTC_RAGDOLL_POSE_MAP")
+src/objc/messages.rs:445:            std::env::set_var("MEGAHLE_BTC_RAGDOLL_POSE_MAP", map.join(","));
+src/objc/messages.rs:450:        // Tune with MEGAHLE_BTC_POSE_X0/Y0 etc if a body part maps wrong.
+src/objc/messages.rs:463:            let x = std::env::var(format!("MEGAHLE_BTC_POSE_X{}", idx))
+src/objc/messages.rs:468:            let y = std::env::var(format!("MEGAHLE_BTC_POSE_Y{}", idx))
+src/objc/messages.rs:476:            if std::env::var("MEGAHLE_BTC_RAGDOLL_POSE_LOG").is_ok() {
+src/objc/messages.rs:478:                    "BTC RAGDOLL POSE: idx={} entity=0x{} -> ({}, {})",
+src/objc/messages.rs:488:    // MEGAHLE_BTC_SKIP_TITLE_TO_GAMELAYER
+src/objc/messages.rs:489:    // BTC Sports: actually skip the title screen. No click required.
+src/objc/messages.rs:491:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:492:        && std::env::var("MEGAHLE_BTC_SKIP_TITLE_TO_GAMELAYER").is_ok()
+src/objc/messages.rs:493:        && std::env::var("MEGAHLE_BTC_SKIP_TITLE_TO_GAMELAYER_DONE").is_err()
+src/objc/messages.rs:498:        let delay = std::env::var("MEGAHLE_BTC_SKIP_TITLE_DELAY")
+src/objc/messages.rs:504:            std::env::set_var("MEGAHLE_BTC_SKIP_TITLE_DELAY", format!("{}", delay - 1));
+src/objc/messages.rs:505:            log!("BTC SKIP TITLE: waiting, delay now {}", delay - 1);
+src/objc/messages.rs:507:            std::env::set_var("MEGAHLE_BTC_SKIP_TITLE_TO_GAMELAYER_DONE", "1");
+src/objc/messages.rs:516:            let scene_class_name = std::env::var("MEGAHLE_BTC_START_SCENE_CLASS")
+src/objc/messages.rs:519:            let scene_factory_name = std::env::var("MEGAHLE_BTC_START_SCENE_FACTORY")
+src/objc/messages.rs:522:            let director_action_name = std::env::var("MEGAHLE_BTC_DIRECTOR_ACTION")
+src/objc/messages.rs:526:            let gm: id = std::env::var("MEGAHLE_BTC_GAMEMANAGER")
+src/objc/messages.rs:533:                let bg_index: i32 = std::env::var("MEGAHLE_BTC_SELECT_BACKGROUND_INDEX")
+src/objc/messages.rs:542:                    "BTC SKIP TITLE: preselect GameManager {:?} selectBackground:{}",
+src/objc/messages.rs:564:                "BTC SKIP TITLE: replacing MainScreen {:?} with scene {:?} via {} {} ; director {:?} action {}",
+src/objc/messages.rs:577:                    "BTC SKIP TITLE: scene/director nil, scene={:?} director={:?}",
+src/objc/messages.rs:584:            log!("BTC SKIP TITLE: done");
+src/objc/messages.rs:589:    // MEGAHLE_BTC_NATIVE_VISUAL_PRESET
+src/objc/messages.rs:590:    // BTC Sports native-look preset:
+src/objc/messages.rs:594:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:595:        && std::env::var("MEGAHLE_BTC_NATIVE_VISUAL_PRESET").is_ok()
+src/objc/messages.rs:601:            std::env::set_var("MEGAHLE_BTC_EXPECT_BG_SPRITE", "1");
+src/objc/messages.rs:602:            if std::env::var("MEGAHLE_BTC_NATIVE_VISUAL_LOG").is_ok() {
+src/objc/messages.rs:603:                log!("BTC NATIVE VISUAL: expecting next CCSprite as BG after {}", btc_sel_name);
+src/objc/messages.rs:610:            && std::env::var("MEGAHLE_BTC_EXPECT_BG_SPRITE").is_ok()
+src/objc/messages.rs:612:            std::env::remove_var("MEGAHLE_BTC_EXPECT_BG_SPRITE");
+src/objc/messages.rs:613:            std::env::set_var("MEGAHLE_BTC_BG_SPRITE", format!("{}", receiver.to_bits()));
+src/objc/messages.rs:614:            log!("BTC NATIVE VISUAL: remembered BG sprite {:?}", receiver);
+src/objc/messages.rs:617:        let bg_bits = std::env::var("MEGAHLE_BTC_BG_SPRITE")
+src/objc/messages.rs:627:                let sx = std::env::var("MEGAHLE_BTC_BG_SCALE_X")
+src/objc/messages.rs:632:                log!("BTC NATIVE VISUAL: BG setScale -> {}", sx);
+src/objc/messages.rs:636:                let sx = std::env::var("MEGAHLE_BTC_BG_SCALE_X")
+src/objc/messages.rs:641:                log!("BTC NATIVE VISUAL: BG setScaleX -> {}", sx);
+src/objc/messages.rs:645:                let sy = std::env::var("MEGAHLE_BTC_BG_SCALE_Y")
+src/objc/messages.rs:650:                log!("BTC NATIVE VISUAL: BG setScaleY -> {}", sy);
+src/objc/messages.rs:654:                let x = std::env::var("MEGAHLE_BTC_BG_X")
+src/objc/messages.rs:658:                let y = std::env::var("MEGAHLE_BTC_BG_Y")
+src/objc/messages.rs:664:                log!("BTC NATIVE VISUAL: BG setPosition -> ({}, {})", x, y);
+src/objc/messages.rs:678:                let ui_scale = std::env::var("MEGAHLE_BTC_UI_SCALE")
+src/objc/messages.rs:684:                if std::env::var("MEGAHLE_BTC_NATIVE_VISUAL_LOG").is_ok() {
+src/objc/messages.rs:685:                    log!("BTC NATIVE VISUAL: UI {} {:?} -> {}", btc_sel_name, receiver, ui_scale);
+src/objc/messages.rs:690:                let dy = std::env::var("MEGAHLE_BTC_UI_Y_OFFSET")
+src/objc/messages.rs:698:                if std::env::var("MEGAHLE_BTC_NATIVE_VISUAL_LOG").is_ok() {
+src/objc/messages.rs:699:                    log!("BTC NATIVE VISUAL: UI move {:?} y {} -> {}", receiver, old_y, old_y + dy);
+src/objc/messages.rs:711:            let mut map: Vec<String> = std::env::var("MEGAHLE_BTC_RAGDOLL_ENTITY_MAP")
+src/objc/messages.rs:725:                std::env::set_var("MEGAHLE_BTC_RAGDOLL_ENTITY_MAP", map.join(","));
+src/objc/messages.rs:731:                let cookie_scale = std::env::var("MEGAHLE_BTC_COOKIE_SCALE")
+src/objc/messages.rs:744:                log!("BTC NATIVE VISUAL: scale ragdoll idx={} entity={} -> {}", idx, addr, cookie_scale);
+src/objc/messages.rs:752:                let min_x = std::env::var("MEGAHLE_BTC_COOKIE_MIN_X")
+src/objc/messages.rs:756:                let max_x = std::env::var("MEGAHLE_BTC_COOKIE_MAX_X")
+src/objc/messages.rs:760:                let min_y = std::env::var("MEGAHLE_BTC_COOKIE_MIN_Y")
+src/objc/messages.rs:764:                let max_y = std::env::var("MEGAHLE_BTC_COOKIE_MAX_Y")
+src/objc/messages.rs:778:                if std::env::var("MEGAHLE_BTC_NATIVE_VISUAL_LOG").is_ok() && (x != nx || y != ny) {
+src/objc/messages.rs:780:                        "BTC NATIVE VISUAL: clamp ragdoll idx={} entity={} ({}, {}) -> ({}, {})",
+src/objc/messages.rs:793:    // MEGAHLE_BTC_FAST_NATIVE_TARGET
+src/objc/messages.rs:794:    // BTC Sports: title-skip visual compatibility preset.
+src/objc/messages.rs:796:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:797:        && std::env::var("MEGAHLE_BTC_FAST_NATIVE_TARGET").is_ok()
+src/objc/messages.rs:803:            std::env::set_var("MEGAHLE_BTC_FAST_EXPECT_BG", "1");
+src/objc/messages.rs:809:            && std::env::var("MEGAHLE_BTC_FAST_EXPECT_BG").is_ok()
+src/objc/messages.rs:811:            std::env::remove_var("MEGAHLE_BTC_FAST_EXPECT_BG");
+src/objc/messages.rs:812:            std::env::set_var("MEGAHLE_BTC_FAST_BG_SPRITE", format!("{}", receiver.to_bits()));
+src/objc/messages.rs:813:            log!("BTC FAST TARGET: remembered BG sprite {:?}", receiver);
+src/objc/messages.rs:816:        let bg_bits = std::env::var("MEGAHLE_BTC_FAST_BG_SPRITE")
+src/objc/messages.rs:826:                let sx = std::env::var("MEGAHLE_BTC_FAST_BG_SCALE_X")
+src/objc/messages.rs:831:                log!("BTC FAST TARGET: BG scale X -> {}", sx);
+src/objc/messages.rs:835:                let sy = std::env::var("MEGAHLE_BTC_FAST_BG_SCALE_Y")
+src/objc/messages.rs:840:                log!("BTC FAST TARGET: BG scale Y -> {}", sy);
+src/objc/messages.rs:844:                let x = std::env::var("MEGAHLE_BTC_FAST_BG_X")
+src/objc/messages.rs:848:                let y = std::env::var("MEGAHLE_BTC_FAST_BG_Y")
+src/objc/messages.rs:869:                let dy = std::env::var("MEGAHLE_BTC_FAST_UI_Y_OFFSET")
+src/objc/messages.rs:877:                let key = format!("MEGAHLE_BTC_FAST_UI_SCALED_{}", addr);
+src/objc/messages.rs:889:                    let sc = std::env::var("MEGAHLE_BTC_FAST_UI_SCALE")
+src/objc/messages.rs:898:                    log!("BTC FAST TARGET: scaled UI sprite 0x{} -> {}", addr, sc);
+src/objc/messages.rs:909:            let mut map: Vec<String> = std::env::var("MEGAHLE_BTC_FAST_RAGDOLL_MAP")
+src/objc/messages.rs:920:                std::env::set_var("MEGAHLE_BTC_FAST_RAGDOLL_MAP", map.join(","));
+src/objc/messages.rs:930:                let rot = std::env::var(format!("MEGAHLE_BTC_FAST_ROT{}", idx))
+src/objc/messages.rs:954:                    let x = std::env::var(format!("MEGAHLE_BTC_FAST_X{}", idx))
+src/objc/messages.rs:959:                    let y = std::env::var(format!("MEGAHLE_BTC_FAST_Y{}", idx))
+src/objc/messages.rs:967:                    let key = format!("MEGAHLE_BTC_FAST_RAGDOLL_SCALED_{}", addr);
+src/objc/messages.rs:978:                        let sc = std::env::var("MEGAHLE_BTC_FAST_COOKIE_SCALE")
+src/objc/messages.rs:987:                        log!("BTC FAST TARGET: ragdoll idx={} entity=0x{} pos=({}, {}) scale={}", idx, addr, x, y, sc);
+src/objc/messages.rs:994:    // MEGAHLE_BTC_FORCE_GAMEMANAGER_BACKGROUND_GETTER
+src/objc/messages.rs:995:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:996:        && std::env::var("MEGAHLE_BTC_FORCE_GAMEMANAGER_BG").is_ok()
+src/objc/messages.rs:1000:        let forced = std::env::var("MEGAHLE_BTC_BACKGROUND_STATE")
+src/objc/messages.rs:1003:        log!("BTC GAMEMANAGER FORCE: backgroundSpriteName -> {}", forced);
+src/objc/messages.rs:1008:    // MEGAHLE_BTC_INSERT_BG_BEFORE_GAMEMENU
+src/objc/messages.rs:1009:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1010:        && std::env::var("MEGAHLE_BTC_INSERT_BG_BEFORE_MENU").is_ok()
+src/objc/messages.rs:1015:        && std::env::var("MEGAHLE_BTC_PREMENU_BG_DONE").is_err()
+src/objc/messages.rs:1017:        std::env::set_var("MEGAHLE_BTC_PREMENU_BG_DONE", "1");
+src/objc/messages.rs:1026:        let file_name = std::env::var("MEGAHLE_BTC_BACKGROUND")
+src/objc/messages.rs:1028:        let x: f32 = std::env::var("MEGAHLE_BTC_BG_X").ok().and_then(|v| v.parse().ok()).unwrap_or(320.0);
+src/objc/messages.rs:1029:        let y: f32 = std::env::var("MEGAHLE_BTC_BG_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(240.0);
+src/objc/messages.rs:1030:        let scale: f32 = std::env::var("MEGAHLE_BTC_BG_SCALE").ok().and_then(|v| v.parse().ok()).unwrap_or(0.625);
+src/objc/messages.rs:1031:        let bg_z: i32 = std::env::var("MEGAHLE_BTC_BG_Z").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+src/objc/messages.rs:1050:            "BTC PREMENU BG: inserting {} sprite={:?} z={} before GameMenuMain add",
+src/objc/messages.rs:1065:    // MEGAHLE_BTC_FORCE_SETGRAVITY_ARG
+src/objc/messages.rs:1066:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1067:        && std::env::var("MEGAHLE_BTC_FORCE_BOX2D_GRAVITY").is_ok()
+src/objc/messages.rs:1070:        let gx: f32 = std::env::var("MEGAHLE_BTC_GRAVITY_X")
+src/objc/messages.rs:1074:        let gy: f32 = std::env::var("MEGAHLE_BTC_GRAVITY_Y")
+src/objc/messages.rs:1079:        log!("BTC FORCE Box2D setGravity: -> ({}, {})", gx, gy);
+src/objc/messages.rs:1084:    // MEGAHLE_BTC_CALL_SELECTBACKGROUND_BEFORE_GAMELAYER
+src/objc/messages.rs:1085:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1086:        && std::env::var("MEGAHLE_BTC_FORCE_SELECT_BACKGROUND").is_ok()
+src/objc/messages.rs:1089:        && std::env::var("MEGAHLE_BTC_SELECT_BACKGROUND_DONE").is_err()
+src/objc/messages.rs:1091:        std::env::set_var("MEGAHLE_BTC_SELECT_BACKGROUND_DONE", "1");
+src/objc/messages.rs:1104:        let bg_index: i32 = std::env::var("MEGAHLE_BTC_SELECT_BACKGROUND_INDEX")
+src/objc/messages.rs:1110:        log!("BTC FORCE SELECTBACKGROUND: gm={:?} selectBackground:{}", gm, bg_index);
+src/objc/messages.rs:1119:    // MEGAHLE_BTC_ANY_TOUCHEND_ACTION_KEY
+src/objc/messages.rs:1120:    // Debug/proof path: call a remembered BTC NSInvocation action with the REAL sender.
+src/objc/messages.rs:1122:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1126:        if let Ok(key) = std::env::var("MEGAHLE_BTC_ANY_TOUCHEND_ACTION_KEY") {
+src/objc/messages.rs:1134:            let selector_name = std::env::var(format!("MEGAHLE_BTC_ACTION_SELECTOR_{}", key)).ok();
+src/objc/messages.rs:1135:            let target = btc_env_id(&format!("MEGAHLE_BTC_ACTION_TARGET_{}", key));
+src/objc/messages.rs:1136:            let sender = btc_env_id(&format!("MEGAHLE_BTC_ACTION_SENDER_{}", key)).unwrap_or(nil);
+src/objc/messages.rs:1141:                    "BTC REAL SENDER ACTION: key={} selector={} target={:?} sender={:?}",
+src/objc/messages.rs:1149:                log!("BTC REAL SENDER ACTION: missing action info for key={}", key);
+src/objc/messages.rs:1154:    // MEGAHLE_BTC_ANY_TOUCHEND_ACTION_TEST
+src/objc/messages.rs:1155:    // Debug path: prove touchesEnded can call a remembered BTC menu action.
+src/objc/messages.rs:1156:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1160:        if let Ok(action) = std::env::var("MEGAHLE_BTC_ANY_TOUCHEND_ACTION") {
+src/objc/messages.rs:1161:            if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_ACTION_TARGET") {
+src/objc/messages.rs:1166:                    log!("BTC ANY TOUCHEND ACTION: calling {} on target={:?}", action, target);
+src/objc/messages.rs:1177:                log!("BTC ANY TOUCHEND ACTION: missing MEGAHLE_BTC_ACTION_TARGET");
+src/objc/messages.rs:1182:    // MEGAHLE_BTC_REGION_ACTIONS_AND_COOKIE_HIT
+src/objc/messages.rs:1183:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/objc/messages.rs:1191:            let x = std::env::var("MEGAHLE_BTC_LAST_TOUCH_X").ok()?.parse::<f32>().ok()?;
+src/objc/messages.rs:1192:            let y = std::env::var("MEGAHLE_BTC_LAST_TOUCH_Y").ok()?.parse::<f32>().ok()?;
+src/objc/messages.rs:1205:        if std::env::var("MEGAHLE_BTC_REGION_ACTIONS_OLD_DISABLED").is_ok()
+src/objc/messages.rs:1210:                log!("BTC OLD REGION TAP: ended at x={} y={}", x, y);
+src/objc/messages.rs:1212:                let target_opt = std::env::var("MEGAHLE_BTC_ACTION_TARGET")
+src/objc/messages.rs:1219:                if btc_in_box(x, y, "MEGAHLE_BTC_MENU_BOX", (555.0, 380.0, 640.0, 480.0)) {
+src/objc/messages.rs:1222:                        log!("BTC REGION ACTION: menuButtonTapped: target={:?}", target);
+src/objc/messages.rs:1227:                if btc_in_box(x, y, "MEGAHLE_BTC_GUMMY_BOX", (470.0, 70.0, 590.0, 190.0)) {
+src/objc/messages.rs:1228:                    std::env::set_var("MEGAHLE_BTC_GUMMY_SKIN_ACTIVE", "1");
+src/objc/messages.rs:1229:                    log!("BTC REGION ACTION: gummy skin active");
+src/objc/messages.rs:1234:                        log!("BTC REGION ACTION: trying setHeadSkin target={:?}", target);
+src/objc/messages.rs:1242:        // MEGAHLE_BTC_FORCE_TOUCHES_TO_EAGLVIEW
+src/objc/messages.rs:1247:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/objc/messages.rs:1250:                std::env::set_var("MEGAHLE_BTC_EAGLVIEW", ptr_s.trim_start_matches("0x"));
+src/objc/messages.rs:1253:            if std::env::var("MEGAHLE_BTC_FORCE_TOUCHES_TO_EAGLVIEW").is_ok()
+src/objc/messages.rs:1262:                if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_EAGLVIEW") {
+src/objc/messages.rs:1271:                                "BTC TOUCH REDISPATCH: {} UIWindow {:?} -> EAGLView {:?}",
+src/objc/messages.rs:1284:                log!("BTC TOUCH REDISPATCH: missing remembered EAGLView for {}", btc_sel_name);
+src/objc/messages.rs:1288:        // BTC remember the real GameMenuMain too.
+src/objc/messages.rs:1291:            std::env::set_var("MEGAHLE_BTC_GAMEMENU", ptr_s.clone());
+src/objc/messages.rs:1292:            if std::env::var("MEGAHLE_BTC_ACTION_TARGET").is_err() {
+src/objc/messages.rs:1293:                std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", ptr_s);
+src/objc/messages.rs:1297:        // MEGAHLE_BTC_REGION_ACTIONS_V2
+src/objc/messages.rs:1302:            std::env::set_var("MEGAHLE_BTC_GAMELAYER", ptr_s.clone());
+src/objc/messages.rs:1303:            if std::env::var("MEGAHLE_BTC_ACTION_TARGET").is_err() {
+src/objc/messages.rs:1304:                std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", ptr_s);
+src/objc/messages.rs:1305:                log!("BTC REGION ACTION: default target = GameLayer {}", std::env::var("MEGAHLE_BTC_ACTION_TARGET").unwrap_or_default());
+src/objc/messages.rs:1316:        // MEGAHLE_BTC_MJ_FORCE_BUTTONS
+src/objc/messages.rs:1317:        // MJ-style BTC force path: ignore broken node hit-tests and call the real remembered
+src/objc/messages.rs:1319:        if std::env::var("MEGAHLE_BTC_MJ_FORCE_BUTTONS").is_ok()
+src/objc/messages.rs:1329:                let selector_name = std::env::var(format!("MEGAHLE_BTC_ACTION_SELECTOR_{}", key))
+src/objc/messages.rs:1332:                let target = btc_id_from_env(&format!("MEGAHLE_BTC_ACTION_TARGET_{}", key))
+src/objc/messages.rs:1342:                let sender = btc_id_from_env(&format!("MEGAHLE_BTC_ACTION_SENDER_{}", key))
+src/objc/messages.rs:1348:                        "BTC MJ FORCE BUTTON: key={} selector={} target={:?} sender={:?}",
+src/objc/messages.rs:1364:                    "BTC MJ FORCE BUTTON: key={} missing target for selector={}",
+src/objc/messages.rs:1372:                log!("BTC MJ FORCE TAP: x={} y={} menu={} cookie={} gummy={} refresh={}",
+src/objc/messages.rs:1375:                    btc_in_box(x, y, "MEGAHLE_BTC_MENU_BOX", (690.0, 430.0, 880.0, 560.0)),
+src/objc/messages.rs:1376:                    btc_in_box(x, y, "MEGAHLE_BTC_COOKIE_BUTTON_BOX", (360.0, 410.0, 515.0, 560.0)),
+src/objc/messages.rs:1377:                    btc_in_box(x, y, "MEGAHLE_BTC_GUMMY_BOX", (500.0, 410.0, 675.0, 560.0)),
+src/objc/messages.rs:1378:                    btc_in_box(x, y, "MEGAHLE_BTC_REFRESH_BOX", (0.0, 0.0, 160.0, 170.0))
+src/objc/messages.rs:1379:                        || btc_in_box(x, y, "MEGAHLE_BTC_REFRESH_BOX_ALT", (0.0, 590.0, 190.0, 768.0))
+src/objc/messages.rs:1383:                if btc_in_box(x, y, "MEGAHLE_BTC_MENU_BOX", (690.0, 430.0, 880.0, 560.0)) {
+src/objc/messages.rs:1384:                    if btc_call_remembered_action(env, "MENU", "menuButtonTapped:", &["MEGAHLE_BTC_GAMEMENU", "MEGAHLE_BTC_ACTION_TARGET"]) {
+src/objc/messages.rs:1390:                if btc_in_box(x, y, "MEGAHLE_BTC_COOKIE_BUTTON_BOX", (360.0, 410.0, 515.0, 560.0)) {
+src/objc/messages.rs:1391:                    if btc_call_remembered_action(env, "COOKIE", "cookieButtonTapped:", &["MEGAHLE_BTC_GAMEMENU", "MEGAHLE_BTC_ACTION_TARGET"]) {
+src/objc/messages.rs:1397:                if btc_in_box(x, y, "MEGAHLE_BTC_GUMMY_BOX", (500.0, 410.0, 675.0, 560.0)) {
+src/objc/messages.rs:1398:                    if btc_call_remembered_action(env, "GUMMY", "gummyButtonTapped:", &["MEGAHLE_BTC_GAMEMENU", "MEGAHLE_BTC_ACTION_TARGET"]) {
+src/objc/messages.rs:1405:                    btc_in_box(x, y, "MEGAHLE_BTC_REFRESH_BOX", (0.0, 0.0, 160.0, 170.0))
+src/objc/messages.rs:1406:                    || btc_in_box(x, y, "MEGAHLE_BTC_REFRESH_BOX_ALT", (0.0, 590.0, 190.0, 768.0));
+src/objc/messages.rs:1408:                if refresh_hit && std::env::var("MEGAHLE_BTC_MJ_FORCE_REFRESH").is_ok() {
+src/objc/messages.rs:1409:                    if let Some(gl) = btc_id_from_env("MEGAHLE_BTC_GAMELAYER") {
+src/objc/messages.rs:1411:                        log!("BTC MJ FORCE BUTTON: refreshRagdoll GameLayer={:?}", gl);
+src/objc/messages.rs:1422:        if std::env::var("MEGAHLE_BTC_REGION_ACTIONS").is_ok()
+src/objc/messages.rs:1427:                if btc_in_box(x, y, "MEGAHLE_BTC_MENU_BOX", (220.0, 330.0, 240.0, 360.0)) {
+src/objc/messages.rs:1428:                    if let Some(menu) = btc_id_from_env("MEGAHLE_BTC_GAMEMENU")
+src/objc/messages.rs:1429:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+src/objc/messages.rs:1432:                        log!("BTC REGION ACTION V2: loadMenu GameMenuMain={:?}", menu);
+src/objc/messages.rs:1439:                        log!("BTC REGION ACTION V2: menuButtonTapped GameMenuMain={:?} sender={:?}", menu, sender);
+src/objc/messages.rs:1443:                        log!("BTC REGION ACTION V2: openMenu GameMenuMain={:?}", menu);
+src/objc/messages.rs:1446:                        log!("BTC REGION ACTION V2: menu hit but missing GameMenuMain target");
+src/objc/messages.rs:1452:                    btc_in_box(x, y, "MEGAHLE_BTC_REFRESH_BOX", (0.0, 0.0, 130.0, 150.0))
+src/objc/messages.rs:1453:                    || btc_in_box(x, y, "MEGAHLE_BTC_REFRESH_BOX_ALT", (0.0, 330.0, 130.0, 480.0));
+src/objc/messages.rs:1456:                    if let Some(gl) = btc_id_from_env("MEGAHLE_BTC_GAMELAYER")
+src/objc/messages.rs:1457:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+src/objc/messages.rs:1460:                        log!("BTC REGION ACTION V2: refreshRagdoll GameLayer={:?}", gl);
+src/objc/messages.rs:1463:                        log!("BTC REGION ACTION V2: refresh hit but missing GameLayer target");
+src/objc/messages.rs:1467:                if btc_in_box(x, y, "MEGAHLE_BTC_COOKIE_BUTTON_BOX", (380.0, 430.0, 500.0, 540.0)) {
+src/objc/messages.rs:1468:                    if let Some(menu) = btc_id_from_env("MEGAHLE_BTC_GAMEMENU")
+src/objc/messages.rs:1469:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+src/objc/messages.rs:1475:                        log!("BTC REGION ACTION V2: cookieButtonTapped GameMenuMain={:?} sender={:?}", menu, sender);
+src/objc/messages.rs:1478:                        log!("BTC REGION ACTION V2: cookie hit but missing GameMenuMain target");
+src/objc/messages.rs:1482:                if btc_in_box(x, y, "MEGAHLE_BTC_GUMMY_BOX", (245.0, 330.0, 270.0, 360.0)) {
+src/objc/messages.rs:1483:                    if let Some(menu) = btc_id_from_env("MEGAHLE_BTC_GAMEMENU")
+src/objc/messages.rs:1484:                        .or_else(|| btc_id_from_env("MEGAHLE_BTC_ACTION_TARGET"))
+src/objc/messages.rs:1490:                        log!("BTC REGION ACTION V2: gummyButtonTapped GameMenuMain={:?} sender={:?}", menu, sender);
+src/objc/messages.rs:1493:                        log!("BTC REGION ACTION V2: gummy hit but missing GameMenuMain target");
+src/objc/messages.rs:1501:        if std::env::var("MEGAHLE_BTC_COOKIE_HIT_FALLBACK").is_ok()
+src/objc/messages.rs:1508:                    if btc_in_box(x, y, "MEGAHLE_BTC_COOKIE_BOX", (70.0, 30.0, 330.0, 230.0)) {
+src/objc/messages.rs:1510:                        log!("BTC COOKIE HIT FALLBACK: node={:?} phase={} x={} y={} -> true", node, phase, x, y);
+src/objc/messages.rs:1521:    // MEGAHLE_BTC_FORCE_CCMENU_ITEMFORTOUCH_MENU
+src/objc/messages.rs:1522:    // BTC fast fix: coordinates are now landing on the menu button area, but
+src/objc/messages.rs:1525:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1526:        && std::env::var("MEGAHLE_BTC_FORCE_CCMENU_ITEMFORTOUCH_MENU").is_ok()
+src/objc/messages.rs:1530:        if let Ok(sender_s) = std::env::var("MEGAHLE_BTC_ACTION_SENDER_MENU") {
+src/objc/messages.rs:1533:                log!("BTC FORCE CCMenu itemForTouch -> menu sender 0x{:08x}", sender_u32);
+src/objc/messages.rs:1541:    // MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768
+src/objc/messages.rs:1542:    // BTC iPad: the app keeps getting a portrait 768x1024 drawable even with --landscape-left.
+src/objc/messages.rs:1544:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1545:        && std::env::var("MEGAHLE_BTC_FORCE_IPAD_VIEW_FRAME_1024x768").is_ok()
+src/objc/messages.rs:1557:            "BTC FORCE IPAD VIEW FRAME {} {} -> CGRect(0,0,1024,768)",
+src/objc/messages.rs:1569:    // MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE
+src/objc/messages.rs:1570:    // BTC iPad fix attempt:
+src/objc/messages.rs:1574:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1575:        && std::env::var("MEGAHLE_BTC_FORCE_KKSTARTUP_NO_INTERNAL_ROTATE").is_ok()
+src/objc/messages.rs:1581:            log!("BTC KKStartupConfig: force setDeviceOrientation: Portrait(1)");
+src/objc/messages.rs:1587:            log!("BTC KKStartupConfig: force setAutorotationType: None(0)");
+src/objc/messages.rs:1592:            log!("BTC KKStartupConfig: force landscape autorotate false");
+src/objc/messages.rs:1597:            log!("BTC KKStartupConfig: force portrait autorotate true");
+src/objc/messages.rs:1603:    // MEGAHLE_BTC_VISUAL_SCALE_FIX
+src/objc/messages.rs:1604:    // BTC iPad visual tuning after orientation is mostly sane.
+src/objc/messages.rs:1606:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1607:        && std::env::var("MEGAHLE_BTC_VISUAL_SCALE_FIX").is_ok()
+src/objc/messages.rs:1611:            let sx = std::env::var("MEGAHLE_BTC_GAMELAYER_SCALE_X")
+src/objc/messages.rs:1615:            let sy = std::env::var("MEGAHLE_BTC_GAMELAYER_SCALE_Y")
+src/objc/messages.rs:1620:            log!("BTC VISUAL SCALE: GameLayer setScaleX={} setScaleY={}", sx, sy);
+src/objc/messages.rs:1627:            let s = std::env::var("MEGAHLE_BTC_MENU_SCALE")
+src/objc/messages.rs:1632:            log!("BTC VISUAL SCALE: GameMenuMain setScale={}", s);
+src/objc/messages.rs:1640:            let s = std::env::var("MEGAHLE_BTC_MENUITEM_SCALE")
+src/objc/messages.rs:1645:            log!("BTC VISUAL SCALE: CCMenuItemSprite setScale={}", s);
+src/objc/messages.rs:1656:            let s = std::env::var("MEGAHLE_BTC_COOKIE_SCALE")
+src/objc/messages.rs:1687:                        log!("BTC PHYSIC REGISTER: {} node=0x{:08x}", btc_recv_class, ptr);
+src/objc/messages.rs:1693:            log!("BTC VISUAL SCALE: {} setScale={}", btc_recv_class, s);
+src/objc/messages.rs:1700:    // MEGAHLE_BTC_KKTOUCH_LATCH
+src/objc/messages.rs:1703:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1704:        && std::env::var("MEGAHLE_BTC_KKTOUCH_LATCH").is_ok()
+src/objc/messages.rs:1717:            log!("BTC KKTOUCH LATCH: EAGLView touchesBegan -> down=true began_ticks=10");
+src/objc/messages.rs:1722:            log!("BTC KKTOUCH LATCH: EAGLView touchesMoved -> down=true");
+src/objc/messages.rs:1730:            log!("BTC KKTOUCH LATCH: EAGLView {} -> down=false ended_ticks=10", btc_sel_name);
+src/objc/messages.rs:1742:            log!("BTC KKTOUCH LATCH: anyTouchBeganThisFrame -> {}", hit);
+src/objc/messages.rs:1753:            log!("BTC KKTOUCH LATCH: anyTouchEndedThisFrame -> {}", hit);
+src/objc/messages.rs:1785:            // Phase 3 is the BTC drag/body path in the current logs.
+src/objc/messages.rs:1787:                std::env::var("MEGAHLE_BTC_KKTOUCH_PHASE3_DRAG_NODE").is_ok()
+src/objc/messages.rs:1801:                "BTC KKTOUCH LATCH: isAnyTouchOnNode node=0x{:08x} phase={} physic={} down={} began={} ended={} -> {}",
+src/objc/messages.rs:1811:    // MEGAHLE_BTC_FORWARD_NIL_KKINPUT_SAFE
+src/objc/messages.rs:1812:    // BTC Sports: remember the real KKInputTouch object, then forward only actual nil receiver calls.
+src/objc/messages.rs:1814:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1815:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_KKINPUT_SAFE").is_ok()
+src/objc/messages.rs:1825:                log!("BTC SAFE KKINPUT: remember KKInputTouch=0x{:08x}", recv_bits);
+src/objc/messages.rs:1836:                if !final_ret && std::env::var("MEGAHLE_BTC_TOUCH_PULSE").is_ok() {
+src/objc/messages.rs:1837:                    let frames = std::env::var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES")
+src/objc/messages.rs:1843:                        std::env::set_var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES", format!("{}", frames - 1));
+src/objc/messages.rs:1846:                log!("BTC SAFE KKINPUT: nil anyTouchBeganThisFrame -> {} via 0x{:08x} final={}", ret, ptr, final_ret);
+src/objc/messages.rs:1854:                log!("BTC SAFE KKINPUT: nil anyTouchEndedThisFrame -> {} via 0x{:08x}", ret, ptr);
+src/objc/messages.rs:1865:                if !final_ret && std::env::var("MEGAHLE_BTC_TOUCH_PULSE").is_ok() {
+src/objc/messages.rs:1866:                    let frames = std::env::var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES")
+src/objc/messages.rs:1877:                    "BTC SAFE KKINPUT: nil isAnyTouchOnNode node=0x{:08x} phase={} -> {} via 0x{:08x} final={}",
+src/objc/messages.rs:1886:    // MEGAHLE_BTC_TOUCH_ACTIVE_FALLBACK
+src/objc/messages.rs:1887:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1888:        && std::env::var("MEGAHLE_BTC_TOUCH_ACTIVE_FALLBACK").is_ok()
+src/objc/messages.rs:1891:            std::env::set_var("MEGAHLE_BTC_TOUCH_ACTIVE", "1");
+src/objc/messages.rs:1892:            std::env::set_var("MEGAHLE_BTC_TOUCH_BEGAN", "1");
+src/objc/messages.rs:1893:            log!("BTC TOUCH ACTIVE FALLBACK: touchesBegan -> active");
+src/objc/messages.rs:1897:            std::env::set_var("MEGAHLE_BTC_TOUCH_ACTIVE", "1");
+src/objc/messages.rs:1898:            log!("BTC TOUCH ACTIVE FALLBACK: touchesMoved -> active");
+src/objc/messages.rs:1904:            std::env::set_var("MEGAHLE_BTC_TOUCH_ACTIVE", "0");
+src/objc/messages.rs:1905:            log!("BTC TOUCH ACTIVE FALLBACK: {} -> inactive", btc_sel_name);
+src/objc/messages.rs:1909:            if std::env::var("MEGAHLE_BTC_TOUCH_BEGAN").ok().as_deref() == Some("1") {
+src/objc/messages.rs:1910:                std::env::set_var("MEGAHLE_BTC_TOUCH_BEGAN", "0");
+src/objc/messages.rs:1911:                log!("BTC TOUCH ACTIVE FALLBACK: nil anyTouchBeganThisFrame -> true");
+src/objc/messages.rs:1919:            let active = std::env::var("MEGAHLE_BTC_TOUCH_ACTIVE").ok().as_deref() == Some("1");
+src/objc/messages.rs:1923:            // Do NOT force phase 3 anymore. In BTC this behaves like the refresh hit-test,
+src/objc/messages.rs:1927:                    "BTC TOUCH ACTIVE FALLBACK: nil isAnyTouchOnNode node={:?} phase={} -> false refresh-guard",
+src/objc/messages.rs:1937:            if active && phase == 0 && std::env::var("MEGAHLE_BTC_FORCE_PHASE0_BUTTON_HITS").is_ok() {
+src/objc/messages.rs:1939:                    "BTC TOUCH ACTIVE FALLBACK: nil isAnyTouchOnNode node={:?} phase={} -> true phase0-button",
+src/objc/messages.rs:1949:    // MEGAHLE_BTC_KKINPUT_LOCATION_TRACE
+src/objc/messages.rs:1950:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1951:        && std::env::var("MEGAHLE_BTC_KKINPUT_LOCATION_TRACE").is_ok()
+src/objc/messages.rs:1961:            "BTC KKINPUT TRACE: recv={:?} class={} sel={} r2=0x{:08x} r3=0x{:08x}",
+src/objc/messages.rs:1971:    // MEGAHLE_BTC_FORWARD_DISPATCHER_TO_SHAREDINPUT_TOUCH
+src/objc/messages.rs:1972:    // Natural BTC wiring: CCTouchDispatcher events should feed [KKInput sharedInput].touch.
+src/objc/messages.rs:1974:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:1975:        && std::env::var("MEGAHLE_BTC_FORWARD_DISPATCHER_TO_SHAREDINPUT_TOUCH").is_ok()
+src/objc/messages.rs:2016:                "BTC SHAREDINPUT TOUCH FEED: {} -> {} kk={:?} touch={:?} touches={:?} event={:?}",
+src/objc/messages.rs:2027:                "BTC SHAREDINPUT TOUCH FEED: missing kk/touch for {} kk={:?} touch={:?}",
+src/objc/messages.rs:2037:    // MEGAHLE_BTC_FORWARD_KKINPUT_ALL_TOUCH_PHASES
+src/objc/messages.rs:2038:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2039:        && std::env::var("MEGAHLE_BTC_FORWARD_KKINPUT_ALL_TOUCH_PHASES").is_ok()
+src/objc/messages.rs:2048:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2072:                        "BTC KKINPUT FORWARD ALL: {} -> {} kk={:?} touches={:?} event={:?}",
+src/objc/messages.rs:2087:    // MEGAHLE_BTC_FORWARD_KKINPUT_MOVED
+src/objc/messages.rs:2088:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2089:        && std::env::var("MEGAHLE_BTC_FORWARD_KKINPUT_MOVED").is_ok()
+src/objc/messages.rs:2093:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2107:                log!("BTC KKINPUT FORWARD MOVED: CCTouchDispatcher -> KKInputTouch {:?} touches={:?} event={:?}", kk, touches, event);
+src/objc/messages.rs:2118:    // MEGAHLE_BTC_DELAYED_SELECTBACKGROUND_AND_KKINPUT_FIX
+src/objc/messages.rs:2121:    // MEGAHLE_BTC_FORWARD_NIL_SHAREDINPUT
+src/objc/messages.rs:2122:    // Natural BTC input fix: the game sometimes sends KKInput selectors to nil.
+src/objc/messages.rs:2124:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2125:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_SHAREDINPUT").is_ok()
+src/objc/messages.rs:2154:                    "BTC SHAREDINPUT FORWARD: nil isAnyTouchOnNode node={:?} phase={} kk={:?} -> {}",
+src/objc/messages.rs:2166:                    "BTC SHAREDINPUT FORWARD: nil {} kk={:?} -> {}",
+src/objc/messages.rs:2175:            log!("BTC SHAREDINPUT FORWARD: [KKInput sharedInput] returned nil for {}", btc_sel_name);
+src/objc/messages.rs:2181:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2185:        std::env::set_var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ", format!("{:08x}", receiver.to_bits()));
+src/objc/messages.rs:2186:        log!("BTC KKINPUT: remembered KKInputTouch object {:?}", receiver);
+src/objc/messages.rs:2189:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2190:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_KKINPUT_OLD_DISABLED").is_ok() && env.cpu.regs()[0] == 0
+src/objc/messages.rs:2194:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2203:                    "BTC KKINPUT FORWARD: nil isAnyTouchOnNode node={:?} phase={} -> {}",
+src/objc/messages.rs:2214:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2215:        && std::env::var("MEGAHLE_BTC_FORWARD_NIL_KKINPUT_OLD_DISABLED").is_ok() && env.cpu.regs()[0] == 0
+src/objc/messages.rs:2219:        if let Ok(bits_s) = std::env::var("MEGAHLE_BTC_KKINPUTTOUCH_OBJ") {
+src/objc/messages.rs:2225:                log!("BTC KKINPUT FORWARD: nil {} -> {}", btc_sel_name, ret);
+src/objc/messages.rs:2234:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2235:        && std::env::var("MEGAHLE_BTC_FORCE_SELECT_BACKGROUND_LATE").is_ok()
+src/objc/messages.rs:2238:        && std::env::var("MEGAHLE_BTC_LATE_SELECT_BACKGROUND_DONE").is_err()
+src/objc/messages.rs:2240:        std::env::set_var("MEGAHLE_BTC_LATE_SELECT_BACKGROUND_DONE", "1");
+src/objc/messages.rs:2253:        let bg_index: i32 = std::env::var("MEGAHLE_BTC_SELECT_BACKGROUND_INDEX")
+src/objc/messages.rs:2259:        log!("BTC LATE SELECTBACKGROUND: gm={:?} selectBackground:{}", gm, bg_index);
+src/objc/messages.rs:2269:    // MEGAHLE_BTC_DISABLE_MOTION_GRAVITY
+src/objc/messages.rs:2271:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2272:        && std::env::var("MEGAHLE_BTC_DISABLE_MOTION_GRAVITY").is_ok()
+src/objc/messages.rs:2282:            log!("BTC DISABLE MOTION GRAVITY: {} -> NO", btc_sel_name);
+src/objc/messages.rs:2288:    // MEGAHLE_BTC_FORCE_MENU_VISIBLE
+src/objc/messages.rs:2290:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2291:        && std::env::var("MEGAHLE_BTC_FORCE_MENU_VISIBLE").is_ok()
+src/objc/messages.rs:2301:        let scale: f32 = std::env::var("MEGAHLE_BTC_FORCED_MENU_SCALE")
+src/objc/messages.rs:2306:        log!("BTC FORCE MENU VISIBLE: recv={:?} sel={} pos=512,384 scale={}", receiver, btc_sel_name, scale);
+src/objc/messages.rs:2314:    // MEGAHLE_BTC_FORCE_KKACCEL_ACCESSORS
+src/objc/messages.rs:2315:    // BTC Sports binary has gravityx/gravityy selectors. Force them so the app's own
+src/objc/messages.rs:2317:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2318:        && std::env::var("MEGAHLE_BTC_FORCE_KKACCEL_ACCESSORS").is_ok()
+src/objc/messages.rs:2323:            let v: f32 = std::env::var("MEGAHLE_BTC_KK_GRAVITY_X")
+src/objc/messages.rs:2327:            log!("BTC FORCE KKACCEL: gravityx -> {}", v);
+src/objc/messages.rs:2333:            let v: f32 = std::env::var("MEGAHLE_BTC_KK_GRAVITY_Y")
+src/objc/messages.rs:2337:            log!("BTC FORCE KKACCEL: gravityy -> {}", v);
+src/objc/messages.rs:2348:            log!("BTC FORCE KKACCEL: {} -> YES", btc_force_sel);
+src/objc/messages.rs:2356:    // MEGAHLE_BTC_FORCE_IPAD_AND_COLLISION_FLAGS
+src/objc/messages.rs:2357:    // BTC Sports: force iPad asset/layout branches and enable ragdoll collision flags.
+src/objc/messages.rs:2358:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2359:        && std::env::var("MEGAHLE_BTC_FORCE_IPAD_AND_COLLISION_FLAGS").is_ok()
+src/objc/messages.rs:2368:            log!("BTC FORCE IPAD: {} -> YES", btc_force_sel);
+src/objc/messages.rs:2374:            log!("BTC FORCE IPAD: userInterfaceIdiom -> UIUserInterfaceIdiomPad");
+src/objc/messages.rs:2382:            log!("BTC FORCE COLLISION FLAG: {} -> YES", btc_force_sel);
+src/objc/messages.rs:2388:            let v: f32 = std::env::var("MEGAHLE_BTC_COLLISION_IMPULSE")
+src/objc/messages.rs:2392:            log!("BTC FORCE COLLISION FLAG: collisionImpulse -> {}", v);
+src/objc/messages.rs:2399:    // MEGAHLE_BTC_BINARY_STATE_FORCE
+src/objc/messages.rs:2400:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2401:        && std::env::var("MEGAHLE_BTC_FORCE_BINARY_STATE").is_ok()
+src/objc/messages.rs:2413:            log!("BTC BINARY STATE: {} -> NO", btc_sel_name);
+src/objc/messages.rs:2419:            let forced = std::env::var("MEGAHLE_BTC_BACKGROUND_STATE")
+src/objc/messages.rs:2422:            log!("BTC BINARY STATE: backgroundSpriteName -> {}", forced);
+src/objc/messages.rs:2429:            let bg: u32 = std::env::var("MEGAHLE_BTC_CURRENT_BG")
+src/objc/messages.rs:2433:            log!("BTC BINARY STATE: currentBackground -> {}", bg);
+src/objc/messages.rs:2442:            let forced = std::env::var("MEGAHLE_BTC_HEAD_FRAME")
+src/objc/messages.rs:2445:            log!("BTC BINARY STATE: {} -> {}", btc_sel_name, forced);
+src/objc/messages.rs:2453:            let gx: f32 = std::env::var("MEGAHLE_BTC_GRAVITY_X")
+src/objc/messages.rs:2457:            let gy: f32 = std::env::var("MEGAHLE_BTC_GRAVITY_Y")
+src/objc/messages.rs:2462:            log!("BTC BINARY STATE: getConstantGravity -> ({}, {})", gx, gy);
+src/objc/messages.rs:2469:    // MEGAHLE_BTC_RESCUE_GAMELAYER_NIL_BACKGROUND
+src/objc/messages.rs:2470:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2471:        && std::env::var("MEGAHLE_BTC_RESCUE_NIL_BG").is_ok()
+src/objc/messages.rs:2480:        if child_bits == 0 && z_bits == 0xfffffffe && std::env::var("MEGAHLE_BTC_NIL_BG_RESCUED").is_err() {
+src/objc/messages.rs:2481:            std::env::set_var("MEGAHLE_BTC_NIL_BG_RESCUED", "1");
+src/objc/messages.rs:2483:            // MEGAHLE_BTC_NIL_BG_RESTORE_REGS
+src/objc/messages.rs:2493:            let file_name = std::env::var("MEGAHLE_BTC_BACKGROUND")
+src/objc/messages.rs:2495:            let x: f32 = std::env::var("MEGAHLE_BTC_BG_X").ok().and_then(|v| v.parse().ok()).unwrap_or(320.0);
+src/objc/messages.rs:2496:            let y: f32 = std::env::var("MEGAHLE_BTC_BG_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(240.0);
+src/objc/messages.rs:2497:            let scale: f32 = std::env::var("MEGAHLE_BTC_BG_SCALE").ok().and_then(|v| v.parse().ok()).unwrap_or(0.625);
+src/objc/messages.rs:2515:                "BTC NIL BG RESCUE: replacing nil child at z=-2 with file={} sprite={:?}",
+src/objc/messages.rs:2526:                let forced_bg_z: i32 = std::env::var("MEGAHLE_BTC_NIL_BG_Z")
+src/objc/messages.rs:2533:                    "BTC NIL BG RESCUE: restored original addChild args child={:?} original_z_bits=0x{:08x} forced_z={}",
+src/objc/messages.rs:2542:    // BTC_GAMELAYER_FORCE_ATLAS_PRELOAD
+src/objc/messages.rs:2543:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2546:            && std::env::var("MEGAHLE_BTC_ATLASES_PRELOADED").is_err()
+src/objc/messages.rs:2548:            std::env::set_var("MEGAHLE_BTC_ATLASES_PRELOADED", "1");
+src/objc/messages.rs:2566:            log!("BTC ATLAS PRELOAD: cache={:?}", cache);
+src/objc/messages.rs:2583:                log!("BTC ATLAS PRELOAD: addSpriteFramesWithFile: {}", plist);
+src/objc/messages.rs:2591:            std::env::set_var("MEGAHLE_BTC_GAMEMANAGER_CLASS", format!("{}", receiver.to_bits()));
+src/objc/messages.rs:2592:            log!("BTC GAMEMANAGER: remembered GameManager class/object {:?}", receiver);
+src/objc/messages.rs:2597:            std::env::set_var("MEGAHLE_BTC_GAMEMANAGER", format!("{}", receiver.to_bits()));
+src/objc/messages.rs:2598:            log!("BTC GAMEMANAGER: remembered GameManager {:?}", receiver);
+src/objc/messages.rs:2602:        // MEGAHLE_BTC_REAL_ROUND_SETUP_OUTER
+src/objc/messages.rs:2605:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2606:            && std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP").is_ok()
+src/objc/messages.rs:2607:            && std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP_DONE").is_err()
+src/objc/messages.rs:2612:            let delay = std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP_DELAY")
+src/objc/messages.rs:2618:                std::env::set_var("MEGAHLE_BTC_REAL_ROUND_SETUP_DELAY", format!("{}", delay - 1));
+src/objc/messages.rs:2619:                log!("BTC REAL ROUND SETUP OUTER: waiting, delay now {}", delay - 1);
+src/objc/messages.rs:2621:                std::env::set_var("MEGAHLE_BTC_REAL_ROUND_SETUP_DONE", "1");
+src/objc/messages.rs:2630:                let seq = std::env::var("MEGAHLE_BTC_ROUND_SETUP_SELECTORS")
+src/objc/messages.rs:2633:                log!("BTC REAL ROUND SETUP OUTER: GameLayer {:?} running {}", receiver, seq);
+src/objc/messages.rs:2643:                    log!("BTC REAL ROUND SETUP OUTER: calling {} on {:?}", name, receiver);
+src/objc/messages.rs:2648:                log!("BTC REAL ROUND SETUP OUTER: done");
+src/objc/messages.rs:2654:                "MEGAHLE_BTC_LAST_CCSPRITE",
+src/objc/messages.rs:2658:                "BTC FORCE SPRITE: remembered CCSprite {:?} from initWithFile:",
+src/objc/messages.rs:2670:            std::env::set_var("MEGAHLE_BTC_MAINSCREEN", format!("{}", receiver.to_bits()));
+src/objc/messages.rs:2671:            log!("BTC MAINSCREEN: remembered MainScreen {:?}", receiver);
+src/objc/messages.rs:2677:                    log!("BTC MAINSCREEN CHILD: {} child=nil", btc_sel_name);
+src/objc/messages.rs:2685:                        "BTC MAINSCREEN CHILD: {} child=0x{:08x} class={}",
+src/objc/messages.rs:2691:                        format!("MEGAHLE_BTC_LAST_CHILD_{}", child_class),
+src/objc/messages.rs:2704:                        std::env::var("MEGAHLE_BTC_BG_RESCUED").ok().as_deref() == Some("1");
+src/objc/messages.rs:2707:                        if let Ok(sprite_raw) = std::env::var("MEGAHLE_BTC_LAST_CCSPRITE") {
+src/objc/messages.rs:2711:                                std::env::set_var("MEGAHLE_BTC_BG_RESCUED", "1");
+src/objc/messages.rs:2713:                                    "BTC FORCE SPRITE: one-shot bg rescue {} nil child -> 0x{:08x}",
+src/objc/messages.rs:2721:                            "BTC NIL CHILD: MainScreen {} still got nil child after bg rescue; likely missing menu/menuitem factory",
+src/objc/messages.rs:2743:                let sx = std::env::var("MEGAHLE_BTC_SPRITE_X")
+src/objc/messages.rs:2747:                let sy = std::env::var("MEGAHLE_BTC_SPRITE_Y")
+src/objc/messages.rs:2758:                let scale = std::env::var("MEGAHLE_BTC_SPRITE_SCALE")
+src/objc/messages.rs:2766:                log!("BTC FORCE SPRITE: scaled forced child to {}", scale);
+src/objc/messages.rs:2771:                log!("BTC FORCE SPRITE: centered forced child at {},{}", sx, sy);
+src/objc/messages.rs:2777:    // MEGAHLE_BTC_FORCE_PHYSIC_FLOOR
+src/objc/messages.rs:2778:    // BTC Sports compatibility: if the background static/floor body is missing,
+src/objc/messages.rs:2780:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2781:        && std::env::var("MEGAHLE_BTC_FORCE_PHYSIC_FLOOR").is_ok()
+src/objc/messages.rs:2804:        let min_x: f32 = std::env::var("MEGAHLE_BTC_FLOOR_MIN_X").ok().and_then(|v| v.parse().ok()).unwrap_or(80.0);
+src/objc/messages.rs:2805:        let max_x: f32 = std::env::var("MEGAHLE_BTC_FLOOR_MAX_X").ok().and_then(|v| v.parse().ok()).unwrap_or(944.0);
+src/objc/messages.rs:2806:        let floor_y: f32 = std::env::var("MEGAHLE_BTC_FLOOR_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(118.0);
+src/objc/messages.rs:2807:        let ceil_y: f32 = std::env::var("MEGAHLE_BTC_CEIL_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(690.0);
+src/objc/messages.rs:2819:                "BTC FORCE PHYSIC FLOOR: {:?} setPosition ({}, {}) -> ({}, {})",
+src/objc/messages.rs:2833:    // MEGAHLE_BTC_TRACE_DIRECTOR_SIZE
+src/objc/messages.rs:2834:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2835:        && std::env::var("MEGAHLE_BTC_TRACE_DIRECTOR_SIZE").is_ok()
+src/objc/messages.rs:2852:                "BTC DIRECTOR/SIZE TRACE recv={:?} class={} sel={} r2={:#010x} r3={:#010x} r4={:#010x} r5={:#010x}",
+src/objc/messages.rs:2866:    // MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START disabled; active version is inside BTC INPUT TRACE.
+src/objc/messages.rs:2869:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:2870:        && std::env::var("MEGAHLE_BTC_INPUT_TRACE").is_ok()
+src/objc/messages.rs:3031:        // MEGAHLE_BTC_TOUCH_PULSE
+src/objc/messages.rs:3032:        // BTC Sports direct GameLayer path: the app polls KKInputTouch through nil.
+src/objc/messages.rs:3034:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:3035:            && std::env::var("MEGAHLE_BTC_TOUCH_PULSE").is_ok()
+src/objc/messages.rs:3050:                std::env::set_var("MEGAHLE_BTC_TOUCH_PULSE_FRAMES", "12");
+src/objc/messages.rs:3051:                log!("BTC TOUCH PULSE: armed by {} {}", pulse_class, pulse_sel);
+src/objc/messages.rs:3064:                "BTC INPUT TRACE recv={:?} class={} sel={} r2=0x{:08x} r3=0x{:08x}",
+src/objc/messages.rs:3072:            // MEGAHLE_BTC_REAL_ROUND_SETUP
+src/objc/messages.rs:3075:            if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:3076:                && std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP").is_ok()
+src/objc/messages.rs:3077:                && std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP_DONE").is_err()
+src/objc/messages.rs:3082:                let delay = std::env::var("MEGAHLE_BTC_REAL_ROUND_SETUP_DELAY")
+src/objc/messages.rs:3088:                    std::env::set_var("MEGAHLE_BTC_REAL_ROUND_SETUP_DELAY", format!("{}", delay - 1));
+src/objc/messages.rs:3089:                    log!("BTC REAL ROUND SETUP: waiting, delay now {}", delay - 1);
+src/objc/messages.rs:3091:                    std::env::set_var("MEGAHLE_BTC_REAL_ROUND_SETUP_DONE", "1");
+src/objc/messages.rs:3100:                    let seq = std::env::var("MEGAHLE_BTC_ROUND_SETUP_SELECTORS")
+src/objc/messages.rs:3103:                    log!("BTC REAL ROUND SETUP: GameLayer {:?} running {}", receiver, seq);
+src/objc/messages.rs:3113:                        log!("BTC REAL ROUND SETUP: calling {} on {:?}", name, receiver);
+src/objc/messages.rs:3118:                    log!("BTC REAL ROUND SETUP: done");
+src/objc/messages.rs:3124:            // BTC transition/object trace: find who owns scene/menu switches.
+src/objc/messages.rs:3125:            if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:3126:                && std::env::var("MEGAHLE_BTC_TRANSITION_TRACE").is_ok()
+src/objc/messages.rs:3148:                        "BTC TRANSITION TRACE recv={:?} class={} sel={}",
+src/objc/messages.rs:3157:            // MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START_ACTIVE
+src/objc/messages.rs:3158:            // BTC Sports: any real title touch starts the game through GameManager.
+src/objc/messages.rs:3160:            if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/objc/messages.rs:3161:                && std::env::var("MEGAHLE_BTC_MAINSCREEN_ANY_TOUCH_START").is_ok()
+src/objc/messages.rs:3167:                if std::env::var("MEGAHLE_BTC_MAINSCREEN_START_DONE").is_err()
+src/objc/messages.rs:3168:                    && std::env::var("MEGAHLE_BTC_MAINSCREEN_START_PENDING").is_err()
+src/objc/messages.rs:3172:                    std::env::set_var("MEGAHLE_BTC_MAINSCREEN_START_PENDING", "1");
+src/objc/messages.rs:3174:                        "BTC MAINSCREEN TOUCH START ACTIVE: armed by class={} sel={}",
+src/objc/messages.rs:3180:                if std::env::var("MEGAHLE_BTC_MAINSCREEN_START_PENDING").is_ok()
+src/objc/messages.rs:3181:                    && std::env::var("MEGAHLE_BTC_MAINSCREEN_START_DONE").is_err()
+src/objc/messages.rs:3185:                    let scene_num: i32 = std::env::var("MEGAHLE_BTC_MAINSCREEN_START_SCENE")
+src/objc/messages.rs:3190:                    std::env::remove_var("MEGAHLE_BTC_MAINSCREEN_START_PENDING");
+src/objc/messages.rs:3191:                    std::env::set_var("MEGAHLE_BTC_MAINSCREEN_START_DONE", "1");
+src/objc/messages.rs:3200:                    let scene_num: i32 = std::env::var("MEGAHLE_BTC_MAINSCREEN_START_SCENE")
+src/objc/messages.rs:3209:                        "BTC MAINSCREEN TOUCH START ACTIVE: calling REAL MainScreen {:?} setNewScene:{}",
+src/objc/messages.rs:3218:                    log!("BTC MAINSCREEN TOUCH START ACTIVE: consumed update after GameManager setNewScene");
+src/objc/messages.rs:3227:    if std::env::var("MEGAHLE_BTC_SCENE_TRACE").is_ok() {
+src/objc/messages.rs:3264:                "BTC SCENE TRACE recv={:?} class={} sel={}",
+src/objc/messages.rs:3301:                "BTC CHILD TRACE recv={:?} recv_class={} sel={} arg0={:?} arg0_class={} r3=0x{:08x}",
+src/frameworks/foundation/ns_user_defaults.rs:329:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/foundation/ns_user_defaults.rs:332:        // MEGAHLE_BTC_FORCE_BACKGROUND_KEY_ALL_METHODS
+src/frameworks/foundation/ns_user_defaults.rs:333:        let forced = std::env::var("MEGAHLE_BTC_BACKGROUND_STATE")
+src/frameworks/foundation/ns_user_defaults.rs:335:        log!("BTC NSUserDefaults forcing stringForKey:{} -> {}", key_str, forced);
+src/frameworks/foundation/ns_user_defaults.rs:341:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/foundation/ns_user_defaults.rs:344:        // MEGAHLE_BTC_FORCE_BACKGROUNDSPRITENAME
+src/frameworks/foundation/ns_user_defaults.rs:345:        let forced = std::env::var("MEGAHLE_BTC_BACKGROUND")
+src/frameworks/foundation/ns_user_defaults.rs:347:        log!("BTC NSUserDefaults forcing BackgroundSpriteName -> {}", forced);
+src/frameworks/foundation/ns_data.rs:192:    if path_str.ends_with("config.lua") {
+src/frameworks/foundation/ns_data.rs:194:        log!("BTC CONFIG DEBUG NSData path={:?} len={} first_bytes={:02x?}",
+src/frameworks/foundation/ns_data.rs:196:        log!("BTC CONFIG DEBUG NSData text_preview={:?}",
+src/frameworks/foundation/ns_invocation.rs:405:    // BTC_FORCE_WINDOWFRAME_EARLY
+src/frameworks/foundation/ns_invocation.rs:407:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/foundation/ns_invocation.rs:408:        && std::env::var("MEGAHLE_BTC_FORCE_STARTUP_FRAME").is_ok() {
+src/frameworks/foundation/ns_invocation.rs:420:            rect.size.width = std::env::var("MEGAHLE_BTC_FRAME_W").ok().and_then(|v| v.parse().ok()).unwrap_or(1024.0);
+src/frameworks/foundation/ns_invocation.rs:421:            rect.size.height = std::env::var("MEGAHLE_BTC_FRAME_H").ok().and_then(|v| v.parse().ok()).unwrap_or(768.0);
+src/frameworks/foundation/ns_invocation.rs:423:            log!("BTC FORCE WINDOWFRAME EARLY: setWindowFrame -> [env-gated] {:?}", rect);
+src/frameworks/foundation/ns_invocation.rs:427:            && std::env::var("MEGAHLE_BTC_FORCE_AUTOSCALE").is_ok()
+src/frameworks/foundation/ns_invocation.rs:432:            log!("BTC FORCE AUTOSCALE EARLY: setAutoScale -> YES [explicit env]");
+src/frameworks/foundation/ns_invocation.rs:443:            "BTC NSInvocation setArgument invocation={:?} idx={} type={:?} selector={} raw={:?} target={:?}",
+src/frameworks/foundation/ns_invocation.rs:452:        // MEGAHLE_BTC_FORCE_WINDOWFRAME_ARG
+src/frameworks/foundation/ns_invocation.rs:456:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/foundation/ns_invocation.rs:457:            && std::env::var("MEGAHLE_BTC_FORCE_WINDOWFRAME_ARG").is_ok()
+src/frameworks/foundation/ns_invocation.rs:466:            log!("BTC FORCE WINDOWFRAME ARG: setWindowFrame -> {:?}", rect);
+src/frameworks/foundation/ns_invocation.rs:469:        // MEGAHLE_BTC_FORCE_LANDSCAPE_CONFIG_ARGS
+src/frameworks/foundation/ns_invocation.rs:470:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/foundation/ns_invocation.rs:471:            && std::env::var("MEGAHLE_BTC_FORCE_LANDSCAPE_CONFIG_ARGS").is_ok()
+src/frameworks/foundation/ns_invocation.rs:477:                log!("BTC FORCE ORIENT ARG: setDeviceOrientation -> {}", v);
+src/frameworks/foundation/ns_invocation.rs:482:                log!("BTC FORCE ORIENT ARG: setAutorotationType -> {}", v);
+src/frameworks/foundation/ns_invocation.rs:487:                log!("BTC FORCE ORIENT ARG: landscape autorotate -> {}", v);
+src/frameworks/foundation/ns_invocation.rs:492:                log!("BTC FORCE ORIENT ARG: portrait autorotate -> {}", v);
+src/frameworks/foundation/ns_invocation.rs:497:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/foundation/ns_invocation.rs:506:            std::env::set_var("MEGAHLE_BTC_ACTION_TARGET", format!("{:08x}", host.target.to_bits()));
+src/frameworks/foundation/ns_invocation.rs:519:                    format!("MEGAHLE_BTC_ACTION_TARGET_{}", action_key),
+src/frameworks/foundation/ns_invocation.rs:523:                    format!("MEGAHLE_BTC_ACTION_SELECTOR_{}", action_key),
+src/frameworks/foundation/ns_invocation.rs:530:                        format!("MEGAHLE_BTC_ACTION_SENDER_{}", action_key),
+src/frameworks/foundation/ns_invocation.rs:534:                        "BTC ACTION SENDER: remembered {} target=0x{:08x} sender=0x{:08x}",
+src/frameworks/foundation/ns_invocation.rs:542:                "BTC ACTION TARGET: remembered {} target=0x{:08x}",
+src/frameworks/foundation/ns_invocation.rs:615:            if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/foundation/ns_invocation.rs:622:                if sel_name == "setAutoScale:" && std::env::var("MEGAHLE_BTC_FORCE_AUTOSCALE").is_ok() {
+src/frameworks/foundation/ns_invocation.rs:624:                    log!("BTC FORCE AUTOSCALE: setAutoScale -> YES [explicit env]");
+src/frameworks/foundation/ns_invocation.rs:640:            // Break the Cookie Sports reaches the menu but Cocos/Kobold draws it
+src/frameworks/foundation/ns_invocation.rs:643:            if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/foundation/ns_invocation.rs:644:                && std::env::var("MEGAHLE_BTC_OLD_ORIENT_HACK").is_ok()
+src/frameworks/foundation/ns_invocation.rs:645:                && std::env::var("MEGAHLE_BTC_FORCE_WINDOWFRAME").is_ok()
+src/frameworks/foundation/ns_invocation.rs:656:                    log!("BTC ORIENT CONFIG: {} {} -> {}", sel_name, old_arg, arg);
+src/frameworks/foundation/ns_invocation.rs:662:                    log!("BTC ORIENT CONFIG: {} {} -> {}", sel_name, old_arg, arg);
+src/frameworks/foundation/ns_invocation.rs:687:            // BTC_FORCE_WINDOWFRAME_1024x768
+src/frameworks/foundation/ns_invocation.rs:688:            if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") 
+src/frameworks/foundation/ns_invocation.rs:689:            && std::env::var("MEGAHLE_BTC_FORCE_WINDOWFRAME").is_ok()
+src/frameworks/foundation/ns_invocation.rs:699:                    // Tune the BTC Cocos/Kobold view frame after fixing rotation.
+src/frameworks/foundation/ns_invocation.rs:700:                    let ox = std::env::var("MEGAHLE_BTC_FRAME_X")
+src/frameworks/foundation/ns_invocation.rs:704:                    let oy = std::env::var("MEGAHLE_BTC_FRAME_Y")
+src/frameworks/foundation/ns_invocation.rs:708:                    let w = std::env::var("MEGAHLE_BTC_FRAME_W")
+src/frameworks/foundation/ns_invocation.rs:712:                    let h = std::env::var("MEGAHLE_BTC_FRAME_H")
+src/frameworks/foundation/ns_invocation.rs:721:                    log!("BTC FORCE WINDOWFRAME: setWindowFrame -> {:?}", arg);
+src/frameworks/core_motion.rs:162:// MEGAHLE_BTC_ACCEL_OVERRIDE_HELPER
+src/frameworks/core_motion.rs:164:    if env.bundle.bundle_identifier_opt() != Some("hu.BV.BTC-Olympic") {
+src/frameworks/core_motion.rs:168:    let x: f64 = std::env::var("MEGAHLE_BTC_ACCEL_X").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
+src/frameworks/core_motion.rs:169:    let y: f64 = std::env::var("MEGAHLE_BTC_ACCEL_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(-1.0);
+src/frameworks/core_motion.rs:170:    let z: f64 = std::env::var("MEGAHLE_BTC_ACCEL_Z").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
+src/frameworks/core_motion.rs:173:    log!("BTC ACCEL OVERRIDE ACTIVE -> {:?}", acc);
+src/frameworks/core_motion.rs:178:    // MEGAHLE_BTC_ACCEL_OVERRIDE_IN_READ_SDL_HELPER
+src/frameworks/core_motion.rs:179:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/core_motion.rs:180:        // Desktop fallback for Break the Cookie Sports.
+src/frameworks/core_motion.rs:182:        let x: f64 = std::env::var("MEGAHLE_BTC_ACCEL_X").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
+src/frameworks/core_motion.rs:183:        let y: f64 = std::env::var("MEGAHLE_BTC_ACCEL_Y").ok().and_then(|v| v.parse().ok()).unwrap_or(-1.0);
+src/frameworks/core_motion.rs:184:        let z: f64 = std::env::var("MEGAHLE_BTC_ACCEL_Z").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
+src/frameworks/foundation/ns_string.rs:1956:    if path_str.ends_with("config.lua") {
+src/frameworks/foundation/ns_string.rs:1958:        log!("BTC CONFIG DEBUG NSString path={:?} len={} first_bytes={:02x?}",
+src/frameworks/foundation/ns_string.rs:1960:        log!("BTC CONFIG DEBUG NSString text_preview={:?}",
+src/frameworks/foundation/ns_string.rs:1996:    if path_str.ends_with("config.lua") {
+src/frameworks/foundation/ns_string.rs:1998:        log!("BTC CONFIG DEBUG NSString path={:?} len={} first_bytes={:02x?}",
+src/frameworks/foundation/ns_string.rs:2000:        log!("BTC CONFIG DEBUG NSString text_preview={:?}",
+src/frameworks/foundation/ns_string.rs:2028:    if path_str.ends_with("config.lua") {
+src/frameworks/foundation/ns_string.rs:2030:        log!("BTC CONFIG DEBUG NSString path={:?} len={} first_bytes={:02x?}",
+src/frameworks/foundation/ns_string.rs:2032:        log!("BTC CONFIG DEBUG NSString text_preview={:?}",
+src/frameworks/opengles/eagl.rs:344:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/opengles/eagl.rs:345:            && std::env::var("MEGAHLE_BTC_FORCE_IPAD_LANDSCAPE_SURFACE").is_ok()
+src/frameworks/opengles/eagl.rs:347:            // BTC_FORCE_EAGL_RENDERBUFFER_IPAD_LANDSCAPE
+src/frameworks/opengles/eagl.rs:348:            log!("BTC FORCE EAGL: forcing renderbuffer storage to 1024x768");
+src/frameworks/opengles/eagl.rs:350:        } else if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/opengles/eagl.rs:351:            && std::env::var("MEGAHLE_BTC_FORCE_EAGL_640x480").is_ok()
+src/frameworks/opengles/eagl.rs:353:            // BTC_FORCE_EAGL_RENDERBUFFER_640x480
+src/frameworks/opengles/eagl.rs:354:            log!("BTC FORCE EAGL: forcing renderbuffer storage to 640x480");
+src/frameworks/opengles/eagl.rs:1231:    // Tune final present placement for Break the Cookie Sports after guest
+src/frameworks/opengles/eagl.rs:1233:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/eagl.rs:1236:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_X") {
+src/frameworks/opengles/eagl.rs:1239:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_Y") {
+src/frameworks/opengles/eagl.rs:1242:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_W") {
+src/frameworks/opengles/eagl.rs:1245:        if let Ok(v) = std::env::var("MEGAHLE_BTC_PRESENT_H") {
+src/frameworks/opengles/eagl.rs:1250:        log!("BTC PRESENT VIEWPORT: {:?}", viewport);
+src/frameworks/opengles/eagl.rs:1270:    let is_btc_sports = env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic");
+src/frameworks/opengles/eagl.rs:1279:    let rotation_matrix = if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/eagl.rs:1283:        let mode = std::env::var("MEGAHLE_BTC_PRESENT_ROT")
+src/frameworks/opengles/eagl.rs:1286:        log!("BTC PRESENT ROT COMPENSATED: mode={}", mode);
+src/frameworks/opengles/eagl.rs:1297:                log!("BTC PRESENT ROT: unknown mode {}, using compensated", other);
+src/frameworks/opengles/gles_guest.rs:29:    gles11::COMPRESSED_RGBA_PVRTC_2BPPV1_IMG,
+src/frameworks/opengles/gles_guest.rs:30:    gles11::COMPRESSED_RGBA_PVRTC_4BPPV1_IMG,
+src/frameworks/opengles/gles_guest.rs:31:    gles11::COMPRESSED_RGB_PVRTC_2BPPV1_IMG,
+src/frameworks/opengles/gles_guest.rs:32:    gles11::COMPRESSED_RGB_PVRTC_4BPPV1_IMG,
+src/frameworks/opengles/gles_guest.rs:275:    // BTC_FORCE_COMPRESSED_TEXTURE_FORMATS
+src/frameworks/opengles/gles_guest.rs:277:    // PVRTC constants:
+src/frameworks/opengles/gles_guest.rs:279:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/gles_guest.rs:282:            log!("BTC FORCE PVRTC FORMATS: glGetIntegerv(GL_NUM_COMPRESSED_TEXTURE_FORMATS) -> 4");
+src/frameworks/opengles/gles_guest.rs:291:            log!("BTC FORCE PVRTC FORMATS: glGetIntegerv(GL_COMPRESSED_TEXTURE_FORMATS) -> PVRTC formats");
+src/frameworks/opengles/gles_guest.rs:391:    // BTC_FORCE_PVRTC_EXTENSION_STRING
+src/frameworks/opengles/gles_guest.rs:392:    // Kobold2D/CCTexturePVR checks the GL extension string before uploading PVRTC.
+src/frameworks/opengles/gles_guest.rs:393:    // If PVRTC is not advertised, createGLTexture returns without glCompressedTexImage2D.
+src/frameworks/opengles/gles_guest.rs:394:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") && name == 0x1f03 {
+src/frameworks/opengles/gles_guest.rs:397:        log!("BTC FORCE PVRTC EXTENSIONS: glGetString(GL_EXTENSIONS) -> {}", base);
+src/frameworks/opengles/gles_guest.rs:473:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/gles_guest.rs:475:            "BTC BLEND TRACE: glBlendFunc sfactor=0x{:x} dfactor=0x{:x}",
+src/frameworks/opengles/gles_guest.rs:575:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/opengles/gles_guest.rs:576:        && std::env::var("MEGAHLE_BTC_FORCE_IPAD_LANDSCAPE_SURFACE").is_ok()
+src/frameworks/opengles/gles_guest.rs:578:        // BTC_FORCE_GLVIEWPORT_IPAD_LANDSCAPE
+src/frameworks/opengles/gles_guest.rs:579:        log!("BTC FORCE GLVIEWPORT: {}x{} -> 1024x768", width, height);
+src/frameworks/opengles/gles_guest.rs:586:    // BTC viewport modes.
+src/frameworks/opengles/gles_guest.rs:589:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/opengles/gles_guest.rs:590:        && std::env::var("MEGAHLE_BTC_FORCE_GLVIEWPORT_1024x768").is_ok()
+src/frameworks/opengles/gles_guest.rs:599:        log!("BTC FORCE GLVIEWPORT: {}x{} -> 1024x768", width, height);
+src/frameworks/opengles/gles_guest.rs:607:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/opengles/gles_guest.rs:608:        && std::env::var("MEGAHLE_BTC_FORCE_GLVIEWPORT_640x480").is_ok()
+src/frameworks/opengles/gles_guest.rs:617:        log!("BTC FORCE GLVIEWPORT: {}x{} -> 640x480", width, height);
+src/frameworks/opengles/gles_guest.rs:645:    let (x, y, width, height) = if std::env::var_os("TOUCHHLE_FORCE_IPAD_LANDSCAPE_SCREEN")
+src/frameworks/opengles/gles_guest.rs:879:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/gles_guest.rs:881:            "BTC COLOR TRACE: glColor4f red={} green={} blue={} alpha={}",
+src/frameworks/opengles/gles_guest.rs:955:    // BTC_FORCE_LOCAL_QUAD_COLORS
+src/frameworks/opengles/gles_guest.rs:956:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/opengles/gles_guest.rs:957:        && std::env::var("MEGAHLE_BTC_FORCE_LOCAL_UVS").is_ok()
+src/frameworks/opengles/gles_guest.rs:973:        log!("BTC FORCE LOCAL COLORS: wrote opaque white");
+src/frameworks/opengles/gles_guest.rs:978:    // BTC_FORCE_SCREEN_QUAD_COLOR
+src/frameworks/opengles/gles_guest.rs:979:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/opengles/gles_guest.rs:980:        && std::env::var("MEGAHLE_BTC_FORCE_SCREEN_QUADS").is_ok()
+src/frameworks/opengles/gles_guest.rs:996:        log!("BTC FORCE SCREEN QUAD: glColorPointer wrote opaque white");
+src/frameworks/opengles/gles_guest.rs:1002:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/gles_guest.rs:1004:            "BTC ARRAY TRACE: glColorPointer size={} type=0x{:x} stride={} pointer=0x{:08x}",
+src/frameworks/opengles/gles_guest.rs:1018:                "BTC ARRAY SAMPLE: color first rgba=({}, {}, {}, {})",
+src/frameworks/opengles/gles_guest.rs:1046:    // BTC_FORCE_LOCAL_QUAD_UVS
+src/frameworks/opengles/gles_guest.rs:1047:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/opengles/gles_guest.rs:1048:        && std::env::var("MEGAHLE_BTC_FORCE_LOCAL_UVS").is_ok()
+src/frameworks/opengles/gles_guest.rs:1070:        log!("BTC FORCE LOCAL UVS: wrote 0..1 quad UVs");
+src/frameworks/opengles/gles_guest.rs:1075:    // BTC_FORCE_SCREEN_QUAD_TEXCOORD
+src/frameworks/opengles/gles_guest.rs:1076:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/opengles/gles_guest.rs:1077:        && std::env::var("MEGAHLE_BTC_FORCE_SCREEN_QUADS").is_ok()
+src/frameworks/opengles/gles_guest.rs:1099:        log!("BTC FORCE SCREEN QUAD: glTexCoordPointer wrote 0..1 UVs");
+src/frameworks/opengles/gles_guest.rs:1105:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/gles_guest.rs:1107:            "BTC ARRAY TRACE: glTexCoordPointer size={} type=0x{:x} stride={} pointer=0x{:08x}",
+src/frameworks/opengles/gles_guest.rs:1131:                "BTC ARRAY STRIDE SAMPLE: texcoord first2=({}, {}) ({}, {}) stride_bytes={}",
+src/frameworks/opengles/gles_guest.rs:1152:    // BTC_FORCE_LOCAL_SIZED_QUAD_VERTEX
+src/frameworks/opengles/gles_guest.rs:1154:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/opengles/gles_guest.rs:1155:        && std::env::var("MEGAHLE_BTC_FORCE_LOCAL_QUADS").is_ok()
+src/frameworks/opengles/gles_guest.rs:1163:        let w: f32 = std::env::var("MEGAHLE_BTC_FORCE_QUAD_W")
+src/frameworks/opengles/gles_guest.rs:1168:        let h: f32 = std::env::var("MEGAHLE_BTC_FORCE_QUAD_H")
+src/frameworks/opengles/gles_guest.rs:1191:        log!("BTC FORCE LOCAL QUAD: wrote {}x{} local quad", w, h);
+src/frameworks/opengles/gles_guest.rs:1196:    // BTC_FORCE_SCREEN_QUAD_VERTEX
+src/frameworks/opengles/gles_guest.rs:1197:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/opengles/gles_guest.rs:1198:        && std::env::var("MEGAHLE_BTC_FORCE_SCREEN_QUADS").is_ok()
+src/frameworks/opengles/gles_guest.rs:1223:        log!("BTC FORCE SCREEN QUAD: glVertexPointer wrote fullscreen 640x480 quad");
+src/frameworks/opengles/gles_guest.rs:1229:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/gles_guest.rs:1231:            "BTC ARRAY TRACE: glVertexPointer size={} type=0x{:x} stride={} pointer=0x{:08x}",
+src/frameworks/opengles/gles_guest.rs:1255:                "BTC ARRAY STRIDE SAMPLE: vertex first2=({}, {}) ({}, {}) stride_bytes={}",
+src/frameworks/opengles/gles_guest.rs:1624:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/gles_guest.rs:1626:            "BTC DRAW TRACE: glDrawArrays mode=0x{:x} first={} count={}",
+src/frameworks/opengles/gles_guest.rs:1663:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/gles_guest.rs:1665:            "BTC DRAW TRACE: glDrawElements mode=0x{:x} count={} type=0x{:x} indices=0x{:08x}",
+src/frameworks/opengles/gles_guest.rs:1891:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/gles_guest.rs:1892:        log!("BTC GL TRACE: glGenTextures called");
+src/frameworks/opengles/gles_guest.rs:1930:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/gles_guest.rs:1931:        log!("BTC GL TRACE: glBindTexture called");
+src/frameworks/opengles/gles_guest.rs:2138:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/gles_guest.rs:2140:            "BTC GL TRACE: glTexImage2D target=0x{:x} level={} internalformat=0x{:x} width={} height={} border={} format=0x{:x} type=0x{:x} pixels=0x{:08x}",
+src/frameworks/opengles/gles_guest.rs:2154:        // Emergency visual mode: make BTC RGBA atlas uploads opaque/checkered.
+src/frameworks/opengles/gles_guest.rs:2156:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/opengles/gles_guest.rs:2157:            && std::env::var("MEGAHLE_BTC_FAST_VISIBLE").is_ok()
+src/frameworks/opengles/gles_guest.rs:2194:                "BTC FAST VISIBLE: forced opaque/checker texture {}x{} pixels={}",
+src/frameworks/opengles/gles_guest.rs:2239:                "BTC TEX SAMPLE: {}x{} format=0x{:x} type=0x{:x} first8=[{:02x} {:02x} {:02x} {:02x} {:02x} {:02x} {:02x} {:02x}] nonzero_4096={} alpha_nonzero={} alpha_zero={}",
+src/frameworks/opengles/gles_guest.rs:2287:                    "BTC TEX SCATTER: {}x{} sampled={} rgba_nonzero={} alpha_nonzero={} alpha_zero={}",
+src/frameworks/opengles/gles_guest.rs:2384:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/opengles/gles_guest.rs:2385:        log!("BTC GL TRACE: glCompressedTexImage2D called");
+src/frameworks/opengles/gles_guest.rs:2394:                "First glCompressedTexImage2D({}x{}, internalformat=0x{:x}, image_size={}) (app uploading PVRTC/compressed texture) [this log will only be shown once]",
+src/frameworks/opengles/gles_guest.rs:2404:        // to *this* compressed upload only. Without this, every PVRTC /
+src/frameworks/opengles/gles_guest.rs:2409:        // 256x256 PVRTC upload, both blamed on the PVRTC path).
+src/frameworks/uikit/ui_geometry.rs:80:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/uikit/ui_geometry.rs:81:        && std::env::var("MEGAHLE_BTC_GEOMETRY_TRACE").is_ok()
+src/frameworks/uikit/ui_geometry.rs:83:        log!("BTC CGPointFromString {:?} nums={:?} -> {:?}", text, nums, out);
+src/frameworks/uikit/ui_geometry.rs:103:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/uikit/ui_geometry.rs:104:        && std::env::var("MEGAHLE_BTC_GEOMETRY_TRACE").is_ok()
+src/frameworks/uikit/ui_geometry.rs:106:        log!("BTC CGSizeFromString {:?} nums={:?} -> {:?}", text, nums, out);
+src/frameworks/uikit/ui_geometry.rs:129:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/uikit/ui_geometry.rs:130:        && std::env::var("MEGAHLE_BTC_GEOMETRY_TRACE").is_ok()
+src/frameworks/uikit/ui_geometry.rs:132:        log!("BTC CGRectFromString {:?} nums={:?} -> {:?}", text, nums, out);
+src/frameworks/uikit/ui_accelerometer.rs:108:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_accelerometer.rs:109:        // MEGAHLE_BTC_UIACCEL_GETTER_OVERRIDE
+src/frameworks/uikit/ui_accelerometer.rs:110:        let v: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_X")
+src/frameworks/uikit/ui_accelerometer.rs:114:        log!("BTC UIAcceleration.x -> {}", v);
+src/frameworks/uikit/ui_accelerometer.rs:121:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_accelerometer.rs:122:        // MEGAHLE_BTC_UIACCEL_GETTER_OVERRIDE
+src/frameworks/uikit/ui_accelerometer.rs:123:        let v: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_Y")
+src/frameworks/uikit/ui_accelerometer.rs:127:        log!("BTC UIAcceleration.y -> {}", v);
+src/frameworks/uikit/ui_accelerometer.rs:134:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_accelerometer.rs:135:        // MEGAHLE_BTC_UIACCEL_GETTER_OVERRIDE
+src/frameworks/uikit/ui_accelerometer.rs:136:        let v: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_Z")
+src/frameworks/uikit/ui_accelerometer.rs:140:        log!("BTC UIAcceleration.z -> {}", v);
+src/frameworks/uikit/ui_accelerometer.rs:208:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_accelerometer.rs:209:        // MEGAHLE_BTC_UIACCEL_PAYLOAD_OVERRIDE_V2
+src/frameworks/uikit/ui_accelerometer.rs:210:        let btc_x: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_X")
+src/frameworks/uikit/ui_accelerometer.rs:214:        let btc_y: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_Y")
+src/frameworks/uikit/ui_accelerometer.rs:218:        let btc_z: UIAccelerationValue = std::env::var("MEGAHLE_BTC_ACCEL_Z")
+src/frameworks/uikit/ui_accelerometer.rs:223:        log!("BTC UIAccelerometer payload -> x={} y={} z={}", btc_x, btc_y, btc_z);
+src/frameworks/uikit/ui_touch.rs:82:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:83:        if let Ok(mode) = std::env::var("MEGAHLE_BTC_LOCATION_FIX") {
+src/frameworks/uikit/ui_touch.rs:87:            let ox = std::env::var("MEGAHLE_BTC_LOCATION_OX")
+src/frameworks/uikit/ui_touch.rs:91:            let oy = std::env::var("MEGAHLE_BTC_LOCATION_OY")
+src/frameworks/uikit/ui_touch.rs:152:                    let ax = std::env::var("MEGAHLE_BTC_AFFINE_AX").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(1.0);
+src/frameworks/uikit/ui_touch.rs:153:                    let bx = std::env::var("MEGAHLE_BTC_AFFINE_BX").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+src/frameworks/uikit/ui_touch.rs:154:                    let ay = std::env::var("MEGAHLE_BTC_AFFINE_AY").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(-1.0);
+src/frameworks/uikit/ui_touch.rs:155:                    let by = std::env::var("MEGAHLE_BTC_AFFINE_BY").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(1024.0);
+src/frameworks/uikit/ui_touch.rs:164:                    log!("BTC LOCATION FIX: unknown mode {}", other);
+src/frameworks/uikit/ui_touch.rs:171:                "BTC LOCATION FIX locationInView mode={} before=({}, {}) after=({}, {}) view={:?}",
+src/frameworks/uikit/ui_touch.rs:199:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:200:        if let Ok(mode) = std::env::var("MEGAHLE_BTC_LOCATION_FIX") {
+src/frameworks/uikit/ui_touch.rs:201:            let ox = std::env::var("MEGAHLE_BTC_LOCATION_OX")
+src/frameworks/uikit/ui_touch.rs:205:            let oy = std::env::var("MEGAHLE_BTC_LOCATION_OY")
+src/frameworks/uikit/ui_touch.rs:228:                    let ax = std::env::var("MEGAHLE_BTC_AFFINE_AX").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(1.0);
+src/frameworks/uikit/ui_touch.rs:229:                    let bx = std::env::var("MEGAHLE_BTC_AFFINE_BX").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+src/frameworks/uikit/ui_touch.rs:230:                    let ay = std::env::var("MEGAHLE_BTC_AFFINE_AY").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(-1.0);
+src/frameworks/uikit/ui_touch.rs:231:                    let by = std::env::var("MEGAHLE_BTC_AFFINE_BY").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(1024.0);
+src/frameworks/uikit/ui_touch.rs:274:    // MEGAHLE_BTC_TOUCH_ROTATE_640
+src/frameworks/uikit/ui_touch.rs:275:    // BTC is currently visually rotated/off, but the game logic is still a 640x480 Cocos world.
+src/frameworks/uikit/ui_touch.rs:277:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:278:        if let Ok(mode) = std::env::var("MEGAHLE_BTC_TOUCH_ROTATE_640") {
+src/frameworks/uikit/ui_touch.rs:311:            log!("BTC TOUCH ROTATE 640: mode={} ({}, {}) -> ({}, {})", mode, old_x, old_y, x, y);
+src/frameworks/uikit/ui_touch.rs:316:    // When BTC is visually presented as a scaled 640x480 game surface, map
+src/frameworks/uikit/ui_touch.rs:318:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/uikit/ui_touch.rs:319:        && std::env::var("MEGAHLE_BTC_PRESENT_TUNE").ok().as_deref() == Some("1")
+src/frameworks/uikit/ui_touch.rs:322:        let px = std::env::var("MEGAHLE_BTC_PRESENT_X").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(240.0);
+src/frameworks/uikit/ui_touch.rs:323:        let py = std::env::var("MEGAHLE_BTC_PRESENT_Y").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0);
+src/frameworks/uikit/ui_touch.rs:324:        let pw = std::env::var("MEGAHLE_BTC_PRESENT_W").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(1440.0);
+src/frameworks/uikit/ui_touch.rs:325:        let ph = std::env::var("MEGAHLE_BTC_PRESENT_H").ok().and_then(|v| v.parse::<f32>().ok()).unwrap_or(1080.0);
+src/frameworks/uikit/ui_touch.rs:333:        log!("BTC TOUCH REMAP: ({}, {}) -> ({}, {})", old_x, old_y, x, y);
+src/frameworks/uikit/ui_touch.rs:334:    } else if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:335:        log!("BTC TOUCH REMAP: already game coords ({}, {})", x, y);
+src/frameworks/uikit/ui_touch.rs:338:    // MEGAHLE_BTC_TOUCH_CROP_640_FROM_1024
+src/frameworks/uikit/ui_touch.rs:339:    // In BTC crop mode, subtract the 1024x768 shell's original 640x480 window offset.
+src/frameworks/uikit/ui_touch.rs:340:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/uikit/ui_touch.rs:341:        && std::env::var("MEGAHLE_BTC_TOUCH_CROP_640_FROM_1024").is_ok()
+src/frameworks/uikit/ui_touch.rs:349:        if std::env::var("MEGAHLE_BTC_TOUCH_COORD_LOG").is_ok() {
+src/frameworks/uikit/ui_touch.rs:350:            log!("BTC TOUCH CROP 640 FROM 1024: ({}, {}) -> ({}, {})", ox, oy, x, y);
+src/frameworks/uikit/ui_touch.rs:354:    // MEGAHLE_BTC_EXACT_TOUCH_RECOORD
+src/frameworks/uikit/ui_touch.rs:357:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:358:        if let Ok(mode) = std::env::var("MEGAHLE_BTC_TOUCH_COORD_MODE") {
+src/frameworks/uikit/ui_touch.rs:368:                    // BTC final presenter uses MEGAHLE_BTC_PRESENT_UV_ROT=cw.
+src/frameworks/uikit/ui_touch.rs:393:                    log!("BTC EXACT TOUCH RECOORD: unknown mode {}, using identity", other);
+src/frameworks/uikit/ui_touch.rs:401:            if std::env::var("MEGAHLE_BTC_TOUCH_COORD_LOG").is_ok() {
+src/frameworks/uikit/ui_touch.rs:402:                log!("BTC EXACT TOUCH RECOORD: mode={} ({}, {}) -> ({}, {})", mode, ox, oy, x, y);
+src/frameworks/uikit/ui_touch.rs:407:    // MEGAHLE_BTC_SAVE_LAST_TOUCH_COORDS
+src/frameworks/uikit/ui_touch.rs:408:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:409:        std::env::set_var("MEGAHLE_BTC_LAST_TOUCH_X", format!("{}", x));
+src/frameworks/uikit/ui_touch.rs:410:        std::env::set_var("MEGAHLE_BTC_LAST_TOUCH_Y", format!("{}", y));
+src/frameworks/uikit/ui_touch.rs:411:        if std::env::var("MEGAHLE_BTC_TOUCH_COORD_LOG").is_ok() {
+src/frameworks/uikit/ui_touch.rs:412:            log!("BTC TOUCH COORD SAVE: x={} y={}", x, y);
+src/frameworks/uikit/ui_touch.rs:642:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:645:            log!("BTC TOUCH DISPATCH: touchesBegan -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:714:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:717:            log!("BTC TOUCH DISPATCH: touchesMoved -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:892:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:895:            log!("BTC TOUCH DISPATCH: touchesEnded -> {} {:?}", class_name, view);
+src/frameworks/uikit/ui_touch.rs:898:            // Call the remembered BTC menu/action target immediately after a real touch end.
+src/frameworks/uikit/ui_touch.rs:899:            if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:901:                    std::env::var("MEGAHLE_BTC_TAP_ACTION"),
+src/frameworks/uikit/ui_touch.rs:902:                    std::env::var("MEGAHLE_BTC_ACTION_TARGET"),
+src/frameworks/uikit/ui_touch.rs:909:                            "BTC DIRECT ACTION TOUCHEND: calling {} on target=0x{:08x}",
+src/frameworks/uikit/ui_touch.rs:920:                        log!("BTC DIRECT ACTION TOUCHEND: bad target hex {}", target_hex);
+src/frameworks/uikit/ui_touch.rs:923:                    log!("BTC DIRECT ACTION TOUCHEND: missing MEGAHLE_BTC_TAP_ACTION or MEGAHLE_BTC_ACTION_TARGET");
+src/frameworks/uikit/ui_touch.rs:932:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:933:        if let Ok(scene_raw) = std::env::var("MEGAHLE_BTC_FORCE_SCENE") {
+src/frameworks/uikit/ui_touch.rs:946:                if let Some(gm_class_bits) = std::env::var("MEGAHLE_BTC_GAMEMANAGER_CLASS")
+src/frameworks/uikit/ui_touch.rs:965:                        "BTC GAMEMANAGER SETNEWSCENE TEST2: class=0x{:08x} scene={} classResponds={} instancesRespond={} shared=0x{:08x} sharedResponds={}",
+src/frameworks/uikit/ui_touch.rs:974:                    // BTC_FORCE_SEND_SETNEWSCENE_ANYWAY_TEST2
+src/frameworks/uikit/ui_touch.rs:979:                            "BTC GAMEMANAGER SETNEWSCENE TEST2: FORCE sent shared setNewScene:{} despite sharedResponds={}",
+src/frameworks/uikit/ui_touch.rs:986:                            "BTC GAMEMANAGER SETNEWSCENE TEST2: FORCE sent class setNewScene:{} despite classResponds={}",
+src/frameworks/uikit/ui_touch.rs:992:                    log!("BTC GAMEMANAGER SETNEWSCENE TEST2: no GameManager class remembered yet");
+src/frameworks/uikit/ui_touch.rs:1002:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:1005:        // If ns_invocation.rs remembered the real BTC menu/action target,
+src/frameworks/uikit/ui_touch.rs:1007:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_touch.rs:1009:                std::env::var("MEGAHLE_BTC_TAP_ACTION"),
+src/frameworks/uikit/ui_touch.rs:1010:                std::env::var("MEGAHLE_BTC_ACTION_TARGET"),
+src/frameworks/uikit/ui_touch.rs:1017:                        "BTC DIRECT ACTION: calling {} on remembered target=0x{:08x}",
+src/frameworks/uikit/ui_touch.rs:1030:                    log!("BTC DIRECT ACTION: bad MEGAHLE_BTC_ACTION_TARGET={}", target_hex);
+src/frameworks/uikit/ui_touch.rs:1035:        if let Ok(action_name) = std::env::var("MEGAHLE_BTC_TAP_ACTION") {
+src/frameworks/uikit/ui_touch.rs:1036:            if let Some(target_bits) = std::env::var("MEGAHLE_BTC_MAINSCREEN")
+src/frameworks/uikit/ui_touch.rs:1052:                    "BTC DIRECT ACTION TEST: target=0x{:08x} action={} responds={}",
+src/frameworks/uikit/ui_touch.rs:1064:                    log!("BTC DIRECT ACTION TEST: sent {}", action_name);
+src/frameworks/uikit/ui_touch.rs:1069:                log!("BTC DIRECT ACTION TEST: no MainScreen remembered yet");
+src/frameworks/uikit/ui_image.rs:178:        if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic") {
+src/frameworks/uikit/ui_image.rs:179:            // MEGAHLE_BTC_NULL_IMAGE_PATH_RETURNS_NIL
+src/frameworks/uikit/ui_image.rs:180:            log!("BTC UIImage initWithContentsOfFile:nil -> nil");
+src/frameworks/uikit/ui_image.rs:190:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/uikit/ui_image.rs:193:        // MEGAHLE_BTC_NULL_IMAGE_PATH_RETURNS_NIL
+src/frameworks/uikit/ui_image.rs:194:        log!("BTC UIImage rejecting bogus path {:?} -> nil", path_str);
+src/frameworks/uikit/ui_screen.rs:53:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/uikit/ui_screen.rs:54:        && std::env::var("MEGAHLE_BTC_FORCE_UISCREEN_LANDSCAPE_ONLY").is_ok()
+src/frameworks/uikit/ui_screen.rs:56:        // MEGAHLE_BTC_FORCE_UISCREEN_LANDSCAPE_ONLY
+src/frameworks/uikit/ui_screen.rs:60:                width: std::env::var("MEGAHLE_BTC_UISCREEN_W").ok().and_then(|v| v.parse().ok()).unwrap_or(1024.0),
+src/frameworks/uikit/ui_screen.rs:61:                height: std::env::var("MEGAHLE_BTC_UISCREEN_H").ok().and_then(|v| v.parse().ok()).unwrap_or(768.0),
+src/frameworks/uikit/ui_screen.rs:64:        log!("BTC FORCE UISCREEN LANDSCAPE ONLY: bounds -> {:?}", rect);
+src/frameworks/uikit/ui_screen.rs:68:    // BTC_FORCE_UISCREEN_LANDSCAPE_BOUNDS
+src/frameworks/uikit/ui_screen.rs:69:    // Break the Cookie Sports is a landscape-only Kobold2D/Cocos2D app.
+src/frameworks/uikit/ui_screen.rs:72:    if env.bundle.bundle_identifier_opt() == Some("hu.BV.BTC-Olympic")
+src/frameworks/uikit/ui_screen.rs:73:                && std::env::var("MEGAHLE_BTC_FORCE_UISCREEN_640x480").is_ok()
+src/frameworks/uikit/ui_screen.rs:75:        if std::env::var("MEGAHLE_BTC_FORCE_IPAD_LANDSCAPE_SURFACE").is_ok() {
+src/frameworks/uikit/ui_screen.rs:76:            // BTC_FORCE_UISCREEN_IPAD_LANDSCAPE
+src/frameworks/uikit/ui_screen.rs:80:                width: std::env::var("MEGAHLE_BTC_UISCREEN_W").ok().and_then(|v| v.parse().ok()).unwrap_or(1024.0),
+src/frameworks/uikit/ui_screen.rs:81:                height: std::env::var("MEGAHLE_BTC_UISCREEN_H").ok().and_then(|v| v.parse().ok()).unwrap_or(768.0),
+src/frameworks/uikit/ui_screen.rs:84:            log!("BTC FORCE UISCREEN: bounds -> {:?}", rect);
+src/frameworks/uikit/ui_screen.rs:92:        log!("BTC FORCE UISCREEN: bounds -> {:?}", rect);
+src/frameworks/uikit/ui_device.rs:178:    if std::env::var_os("TOUCHHLE_FORCE_IPAD_DEVICE_IDENTITY").is_some() {

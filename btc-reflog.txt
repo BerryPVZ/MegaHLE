@@ -1,0 +1,17 @@
+0d8e40b9 HEAD@{Mon Jun 15 14:59:36 2026}: checkout: moving from trunk to btc-cleanup-minimal
+0d8e40b9 HEAD@{Mon Jun 8 13:37:38 2026}: commit: Fit Minion Jump frame to Android screen
+65b7b02d HEAD@{Mon Jun 8 13:34:15 2026}: commit: Use iPad landscape compositor profile for Minion Jump on Android
+a7e7d389 HEAD@{Mon Jun 8 13:34:15 2026}: reset: moving to a7e7d389
+3531f29c HEAD@{Mon Jun 8 13:19:16 2026}: commit: Use iPad landscape compositor profile for Minion Jump on Android
+a7e7d389 HEAD@{Mon Jun 8 13:19:16 2026}: reset: moving to a7e7d389
+a7e7d389 HEAD@{Mon Jun 8 13:04:29 2026}: reset: moving to a7e7d38
+4ec958fe HEAD@{Mon Jun 8 13:02:40 2026}: commit: Force compositor scaling for Minion Jump on Android
+9e8c9aaa HEAD@{Mon Jun 8 12:50:56 2026}: commit: Use fullscreen scaling for Minion Jump
+1739a391 HEAD@{Mon Jun 8 12:34:54 2026}: commit: Disable broken Minion Jump size and orientation hacks
+d36e1c83 HEAD@{Mon Jun 8 12:19:50 2026}: commit: Disable broken Minion Jump Android EAGL hacks
+eb86ce81 HEAD@{Mon Jun 8 12:07:06 2026}: commit: Remove broken Minion Jump default options
+a7e7d389 HEAD@{Sun Jun 7 23:17:51 2026}: commit: Restore SDL submodule for Android build
+eb77e026 HEAD@{Sun Jun 7 23:02:04 2026}: commit (amend): Fully fix com.apprisetec9.minionjump/SheepEscape.app/Minion Jump
+f870d89c HEAD@{Sun Jun 7 23:01:16 2026}: commit: Fully fix com.apprisetec9.minionjump/SheepEscape.app/Minion Jump
+2d483ca1 HEAD@{Sun Jun 7 15:08:34 2026}: commit: Fix gesture recognizer superclass host state
+b11171b1 HEAD@{Sun Jun 7 14:29:16 2026}: clone: from https://github.com/HyperHLE/HyperHLE.git
